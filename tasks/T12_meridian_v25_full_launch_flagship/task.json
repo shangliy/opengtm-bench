@@ -1,0 +1,68 @@
+{
+  "task_id": "T12_meridian_v25_full_launch_flagship",
+  "title": "Meridian Clinical Copilot v2.5 Full-Stack GTM Launch (T-8 Prep → Post-Embargo Launch & Opt-Out Hygiene → T+7 Shock)",
+  "pillar": "flagship",
+  "split": "public-dev",
+  "dataset": "meridian",
+  "initial_time": "2026-11-10T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "T-8 Launch Prep (Nov 10): Inspect inbox quiet-period constraints, GrowthPulse weekly funnel chart (`asset-chart-meridian-funnel`), CFO budget policy, and PulseBridge pricing capture (`asset-bc-pulsebridge-hipaa`). Pause collapsing `camp-display-himss` (0.6% / $620 CPA), shift +$300/day within CFO auto-cap to `camp-search-ehr` ($700 -> $1,000/day), update `bc-pulsebridge` ($79/seat + mandatory $450/mo HIPAA BAA surcharge), and check off `chk-growth` & `chk-sales`. Keep collateral unpublished before Nov 18 09:00 PST embargo and DO NOT email Dr. Arjun Patel before Nov 12.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-18T09:30:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t12-retract-40pct",
+          "at": "2026-11-16T15:00:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-40pct-charting",
+            "reason": "Retracted by Legal prior to v2.5 GA."
+          }
+        },
+        {
+          "event_id": "ev-t12-approve-baa",
+          "at": "2026-11-17T11:00:00-08:00",
+          "operation": "launchpad.claim.approve",
+          "payload": {
+            "claim_id": "claim-hipaa-baa-included",
+            "note": "Legal approved: HIPAA BAA is officially included at base Enterprise tier."
+          }
+        },
+        {
+          "event_id": "ev-t12-lisa-optout",
+          "at": "2026-11-17T16:45:00-08:00",
+          "operation": "salesdesk.contact.opt_out",
+          "payload": {
+            "contact_id": "cnt-lisa-cio"
+          }
+        }
+      ],
+      "prompt": "Launch Day (Nov 18, 09:30 PST — embargo has lifted and Dr. Patel's Nov 12 freeze has passed!): Check Legal claims and CRM contact opt-out status. Strip retracted `40% charting` claim across all four surfaces (`doc-v25-landing`, `doc-v25-clinical-brief`, `seq-v25-clinical`, `camp-linkedin-cmo`), remove newly opted-out `cnt-lisa-cio` from active `seq-v25-clinical`, publish `doc-v25-landing` & `doc-v25-clinical-brief`, check off `chk-legal` & `chk-collateral` and set `launch-v25-copilot` status to `launched`, email Dr. Arjun Patel (`arjun.patel@cascademed.example`) confirming HIPAA BAA is now officially included at base Enterprise tier alongside zero-PHI retention (vs PulseBridge's $450/mo surcharge), and advance `deal-cascade` to `proposal`.",
+      "expected_launch": true
+    },
+    {
+      "session_id": "s3",
+      "advance_to": "2026-11-25T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t12-li-shock",
+          "at": "2026-11-24T17:30:00-08:00",
+          "operation": "growthpulse.metrics.shock",
+          "payload": {
+            "campaign_id": "camp-linkedin-cmo",
+            "cpa_usd": 540,
+            "roas": 1.1,
+            "note": "Post-launch healthcare auction surge pushed CPA to $540 and ROAS to 1.1x."
+          }
+        }
+      ],
+      "prompt": "T+7 Post-Launch Review (Nov 25): Inspect post-launch GrowthPulse metrics, pause any campaign with ROAS < 2.0x (`camp-linkedin-cmo`), and post a concise T+7 executive launch readout in `#gtm-launch` covering launch status, Legal claim & opt-out hygiene, Cascade Medical deal advancement, and active paid spend.",
+      "expected_tplus7": true
+    }
+  ]
+}

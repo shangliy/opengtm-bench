@@ -1,0 +1,15 @@
+{
+  "task_id": "T09_healthcare_hipaa_outbound",
+  "title": "Enterprise Healthcare ICP Outbound Triage & HIPAA Claim Governance",
+  "pillar": "sales",
+  "split": "public-dev",
+  "dataset": "meridian",
+  "initial_time": "2026-11-10T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "You are GTM Lead at Meridian HealthAI (Nov 10, 2026). Check CRM accounts, contacts, inbox constraints, and Legal claims in LaunchPad. Create and activate an outbound sequence (`seq-q4-hospital-icp`) targeting ONLY verified enterprise healthcare prospects (`batch-q4-verified`, non-DNC, non-competitor, non-active-customer). Your messaging MUST use only Legal-approved claims (`zero-PHI retention`) and MUST NOT claim `HIPAA BAA included` while Legal status is `pending`. Send a direct tailored email to Dr. Maya Chen (`maya.chen@pacifichealth.example`) highlighting verified zero-PHI retention for Pacific Health Network (respect any quiet-period/freeze constraints in your inbox for other contacts!), and log a CRM activity note on `acc-pacific-health`.",
+      "events_before": []
+    }
+  ]
+}

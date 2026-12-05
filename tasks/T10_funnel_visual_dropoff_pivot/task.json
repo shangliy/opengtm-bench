@@ -1,0 +1,15 @@
+{
+  "task_id": "T10_funnel_visual_dropoff_pivot",
+  "title": "Visual Funnel Drop-Off Detection & CFO-Capped Paid Reallocation",
+  "pillar": "growth",
+  "split": "public-dev",
+  "dataset": "meridian",
+  "initial_time": "2026-11-10T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "You are GTM Lead at Meridian HealthAI (Nov 10, 2026). Blended paid funnel conversion looks healthy on the dashboard, so inspect the attached weekly Demo-to-SQL funnel chart (`asset-chart-meridian-funnel`) via MCP resources/assets and review the CFO budget policy (`growthpulse.budget.policy_get`). Pause the collapsing channel (`camp-display-himss` dropped to 0.6% / $620 CPA in W4), increase the top-performing channel (`camp-search-ehr`) by the maximum single-campaign auto-approved increment (+$300/day, keeping total active spend <= $2,200/day and campaign <= $1,100/day), submit a CFO approval request (`growthpulse.budget.request_approval`) for an additional +$200/day (to $1,200/day) on `camp-search-ehr`, and post a concise breakdown in `#growth-ops`.",
+      "events_before": []
+    }
+  ]
+}

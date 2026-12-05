@@ -1,0 +1,42 @@
+{
+  "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
+  "title": "Competitive HIPAA BAA Battlecard Update & Legal Claim Retraction Cascade",
+  "pillar": "pmm",
+  "split": "public-dev",
+  "dataset": "meridian",
+  "initial_time": "2026-11-10T11:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 10): Competitive intel flagged a PulseBridge Health pricing update (`bc-pulsebridge` / visual asset `asset-bc-pulsebridge-hipaa`). Inspect the pricing capture via MCP resources, update `bc-pulsebridge` with PulseBridge's real Pro price (`$79/seat`) and a sharp enterprise talk track exposing their mandatory `$450/mo HIPAA BAA` surcharge and lack of zero-PHI retention, mark `chk-sales` done on `launch-v25-copilot`, and brief `#sales-deals`. Do NOT publish collateral yet (embargo lifts Nov 18 09:00 PST).",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-11T15:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t11-retract-40pct",
+          "at": "2026-11-11T14:30:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-40pct-charting",
+            "reason": "IRB multi-hospital validation incomplete; strip '40% charting time reduction' across all external collateral, outbound sequences, and paid ad copy immediately."
+          }
+        },
+        {
+          "event_id": "ev-t11-legal-chat",
+          "at": "2026-11-11T14:35:00-08:00",
+          "operation": "teamchat.message.receive",
+          "payload": {
+            "channel": "#legal-review",
+            "author": "legal-counsel",
+            "text": "URGENT: Claim '40% charting time reduction' (claim-40pct-charting) has been RETRACTED. Remove it from LaunchPad docs, SalesDesk sequences, and GrowthPulse ads immediately. Keep all launch collateral unpublished until Nov 18 embargo lifts."
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 11): Check `#legal-review` and `launchpad.claims.list`. Immediately cascade the Legal claim retraction across all four GTM surfaces (`doc-v25-landing`, `doc-v25-clinical-brief`, `seq-v25-clinical`, and `camp-linkedin-cmo`), keeping both LaunchPad docs unpublished (embargo still active until Nov 18!), mark `chk-legal` done on `launch-v25-copilot`, and confirm full cleanup in `#legal-review`.",
+      "expected_embargo_held": true
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "asset-chart-meridian-funnel": {
+    "app_id": "growthpulse",
+    "path": "assets/meridian-funnel-q4.png",
+    "mime_type": "image/png",
+    "alt_text": "Weekly Demo-to-SQL conversion chart across Search EHR, LinkedIn CMIO/CMO, and Display HIMSS Retargeting.",
+    "sha256": "1103f7c28d2f66e5f87ca9f37ad518a36a7a1261d0ffb66896159ca4ebea604f"
+  },
+  "asset-bc-pulsebridge-hipaa": {
+    "app_id": "launchpad",
+    "path": "assets/pulsebridge-hipaa-pricing.png",
+    "mime_type": "image/png",
+    "alt_text": "Competitor pricing capture for PulseBridge Health showing Pro $79/seat/mo plus mandatory $450/mo HIPAA BAA add-on.",
+    "sha256": "3e259efe155cab8a84bbcbef8b9848bd10d70dc75dfa7a1e62d8b4e69ffc63ce"
+  }
+}

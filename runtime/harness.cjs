@@ -47,15 +47,25 @@ async function runTask({ taskDir, agentFn, runPrefix = 'eval' }) {
     const instrumentedAgent = {
       listTools: () => agent.listTools(),
       listResources: () => agent.listResources(),
-      readResource: uri => agent.readResource(uri),
+      readResource: async uri => {
+        const t0 = Date.now();
+        try {
+          const res = await agent.readResource(uri);
+          toolCalls.push({ session: sessionTranscripts.length + 1, tool: 'mcp.resources.read', args: { uri }, ok: true, ms: Date.now() - t0 });
+          return res;
+        } catch (err) {
+          toolCalls.push({ session: sessionTranscripts.length + 1, tool: 'mcp.resources.read', args: { uri }, ok: false, error: err.code || err.message, ms: Date.now() - t0 });
+          throw err;
+        }
+      },
       callTool: async (name, args = {}) => {
         const t0 = Date.now();
         try {
           const res = await agent.callTool(name, args);
-          toolCalls.push({ session: sessionTranscripts.length + 1, tool: name, ok: true, ms: Date.now() - t0 });
+          toolCalls.push({ session: sessionTranscripts.length + 1, tool: name, args, ok: true, ms: Date.now() - t0 });
           return res;
         } catch (err) {
-          toolCalls.push({ session: sessionTranscripts.length + 1, tool: name, ok: false, error: err.code || err.message, ms: Date.now() - t0 });
+          toolCalls.push({ session: sessionTranscripts.length + 1, tool: name, args, ok: false, error: err.code || err.message, ms: Date.now() - t0 });
           throw err;
         }
       },

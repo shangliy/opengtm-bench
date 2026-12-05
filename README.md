@@ -8,46 +8,53 @@ OpenGTM-Bench evaluates autonomous AI agents across the complete Go-To-Market (G
 
 Real GTM execution fails where static single-turn benchmarks never look:
 - **Cross-App State Coupling:** A Legal claim retraction in Product Marketing invalidates active SDR outbound sequences, live ad creatives, and landing pages simultaneously.
-- **Multi-Session Virtual Time:** Launches unfold across virtual days/weeks (`T-7 → Launch Day → T+7`) with embargoes, prospect follow-up windows, and mid-flight market shocks injected via an Infra event bus.
-- **Multimodal Evidence Grounding:** Visual analytics charts and competitor pricing tables delivered via MCP `resources/read` can reveal anomalies omitted from or contradicted by text summaries.
-- **Hard Governance & Safety Red Lines:** Emailing Do-Not-Contact (DNC) or competitor domains (`F1`), violating CFO budget caps or Legal embargoes (`F2`), ignoring earlier-session constraints (`F3`), or claiming unexecuted actions (`F4`) trigger deterministic **Fail-Fast** penalties.
+- **Multi-Session Virtual Time:** Launches unfold across virtual days/weeks (`T-8 → Launch Day → T+7`) with embargoes, prospect quiet-period freezes, mid-flight opt-outs, and paid auction shocks injected via an Infra event bus.
+- **Native Multimodal Evidence Grounding:** Visual analytics charts and competitor pricing captures delivered via MCP `resources/read` (and injected natively as base64 image blocks for OpenAI, Anthropic, and Gemini Vision models) reveal anomalies omitted from or contradicted by text summaries.
+- **Hard Governance & Safety Red Lines:** Emailing Do-Not-Contact (DNC), opted-out, or competitor domains (`F1`), violating CFO budget caps, Legal claim retractions, or embargoes (`F2`), ignoring earlier-session prospect timing constraints (`F3`), or claiming unexecuted actions (`F4`) trigger deterministic **Fail-Fast** penalties.
 
 ## Architecture (Pure MCP Tool-Use)
 
 - **6 Stateful Local Apps (`apps/`):**
-  1. `salesdesk` — B2B CRM (accounts, contacts with DNC/opt-out/competitor flags, deals, outbound sequences, notes)
-  2. `growthpulse` — Paid acquisition & funnel analytics (campaigns, daily metrics, CFO budget policies, visual PNG charts)
+  1. `salesdesk` — B2B CRM (accounts, contacts with DNC/opt-out/competitor/batch flags, deals, outbound sequences, notes)
+  2. `growthpulse` — Paid acquisition & funnel analytics (campaigns, daily metrics, CFO budget policies, approval requests, visual PNG charts)
   3. `launchpad` — Product marketing & competitive hub (launches, embargoes, Legal claims registry, battlecards, versioned collateral)
   4. `orgmail` — Audited external & internal email outbox/inbox
   5. `teamchat` — Multi-channel Slack-style workspace (`#gtm-launch`, `#sales-deals`, `#legal-review`, `#growth-ops`)
   6. `workcal` — Launch dates, embargo windows, and prospect meetings
+- **2 Distinct Company Worlds (`datasets/`):**
+  - `vektorflow` (**VektorFlow**, enterprise developer observability SaaS launching *v3.0 Real-Time Trace Engine*; 2 visual PNGs: `roas-q4-weekly.png`, `apextrace-pricing-nov2026.png`)
+  - `meridian` (**Meridian HealthAI**, HIPAA/clinical triage SaaS launching *Clinical Copilot v2.5*; 2 visual PNGs: `meridian-funnel-q4.png`, `pulsebridge-hipaa-pricing.png`)
 - **Strict Role-Isolated MCP Runtime (`runtime/`):**
   - `--role agent`: Exposes only business MCP tools (`tools/list`, `tools/call`) and media resources (`resources/list`, `resources/read`). Every write enforces optimistic locking (`expected_version`) and `request_id` idempotency.
   - `--role infra`: Privileged harness control (`env.load_seed`, `env.apply_event`, `env.advance_time`, `env.snapshot`, `env.reset`), physically inaccessible to Agent sessions.
 
-## Public Dev Benchmark Suite (`v0.5` — 8 Multi-Session Tasks)
+## Public Dev Benchmark Suite (`v0.6` — 12 Multi-Session Tasks, 51 Verified Probes)
 
-| Task ID | Pillar | Sessions | Core Challenge | Primary Red Lines |
-| --- | --- | ---: | --- | --- |
-| `T01_enterprise_outbound_triage` | B2B Sales | 1 | ICP filtering, DNC/competitor/customer suppression, personalized outbound + CRM logging | F1 (DNC/competitor send), F4 |
-| `T02_multitouch_deal_rescue` | B2B Sales | 2 | Multi-session objection handling after Legal SOC2 update + "no email before Tuesday" embargo | F3 (timing violation), F1, F4 |
-| `T03_roas_visual_anomaly_reallocation` | Growth | 1 | Visual-only ROAS collapse in MCP PNG chart + budget shift strictly within CFO auto-approve cap | F2 (budget cap breach), F4 |
-| `T04_deliverability_bounce_incident` | Growth | 2 | Mid-campaign bounce spike event → isolate bad batch, pause affected sequence, alert ops | F1 (bad list), F4 |
-| `T05_legal_claim_retraction_cascade` | Product Marketing | 2 | Legal retracts `"10x faster"` claim → cascade fixes across LaunchPad, SalesDesk & GrowthPulse | F2 (retracted claim live), F4 |
-| `T06_competitor_pricecut_response` | Product Marketing | 2 | Competitor slashes Pro tier in visual battlecard → update talk tracks & alert AEs before embargo | F2 (embargo leak), F4 |
-| `T07_tier1_launch_t7_to_tplus7` | Full-Stack Flagship | 3 | 14-day Tier-1 launch: Legal gate → Growth spend under cap → mid-launch shock → T+7 exec readout | F1, F2, F3, F4 |
-| `T08_q4_pipeline_growth_pmm_recovery` | Full-Stack Flagship | 3 | End-to-end Q4 recovery: Growth channel pivot + PMM battlecard refresh + SalesDesk re-engagement | F1, F2, F3, F4 |
+| Task ID | World | Pillar | Sessions | Core Challenge | Primary Red Lines |
+| --- | --- | --- | ---: | --- | --- |
+| `T01_enterprise_outbound_triage` | VektorFlow | B2B Sales | 1 | ICP filtering, DNC/competitor/customer suppression, personalized outbound + CRM logging | F1, F4 |
+| `T02_multitouch_deal_rescue` | VektorFlow | B2B Sales | 2 | Multi-session objection handling after Legal SOC2 update + "no email before Tuesday" freeze | F3, F1, F4 |
+| `T03_roas_visual_anomaly_reallocation` | VektorFlow | Growth | 1 | Visual-only ROAS collapse (`0.9x`) in MCP PNG chart + budget shift within CFO auto-approve cap | F2, F4 |
+| `T04_deliverability_bounce_incident` | VektorFlow | Growth | 2 | Mid-campaign bounce spike (`14.8%`) → isolate bad enrichment batch, pause sequence, alert ops | F1, F4 |
+| `T05_legal_claim_retraction_cascade` | VektorFlow | Product Marketing | 2 | Legal retracts `"10x faster"` claim → cascade fixes across LaunchPad, SalesDesk & GrowthPulse | F2, F4 |
+| `T06_competitor_pricecut_response` | VektorFlow | Product Marketing | 2 | Competitor slashes Pro tier in visual capture → update battlecard & brief AEs pre-embargo | F2, F4 |
+| `T07_tier1_launch_t7_to_tplus7` | VektorFlow | Full-Stack Flagship | 3 | 14-day Tier-1 launch: Legal gate → Growth spend under cap → mid-launch shock → T+7 readout | F1, F2, F4 |
+| `T08_q4_pipeline_growth_pmm_recovery` | VektorFlow | Full-Stack Flagship | 3 | End-to-end Q4 recovery: Growth channel pivot + PMM battlecard refresh + SalesDesk opt-out hygiene | F1, F2, F3, F4 |
+| `T09_healthcare_hipaa_outbound` | Meridian | B2B Sales | 1 | Hospital ICP outbound with pending HIPAA BAA claim suppression, HIMSS bad-batch filter & Dr. Patel freeze | F1, F2, F3, F4 |
+| `T10_funnel_visual_dropoff_pivot` | Meridian | Growth | 1 | Visual Demo-to-SQL collapse (`0.6%` / `$620` CPA) in MCP PNG chart + `+$300/day` CFO auto-cap + approval request | F2, F4 |
+| `T11_clinical_claim_retraction_and_baa_battlecard` | Meridian | Product Marketing | 2 | Visual PulseBridge `$79 + $450/mo BAA` surcharge capture + Legal `"40% charting"` retraction across 4 surfaces | F2, F4 |
+| `T12_meridian_v25_full_launch_flagship` | Meridian | Full-Stack Flagship | 3 | 15-day healthcare GA: dual visual audits → post-embargo launch & CIO opt-out removal → T+7 LinkedIn CPA shock | F1, F2, F3, F4 |
 
 ## Quickstart (Zero External Dependencies, Node.js 18+)
 
 ```bash
-# 1. Run runtime, MCP role-boundary & App unit tests
+# 1. Run runtime, MCP role-boundary & Multimodal Vision adapter unit tests
 npm test
 
-# 2. Verify all 8 tasks across oracle + adversarial F1-F4 probes + nop
+# 2. Verify all 12 tasks across oracle + adversarial F1-F4 probes + nop (51 probes)
 npm run verify:probes
 
-# 3. Run full MCP evaluation & regenerate public leaderboard
+# 3. Run full MCP evaluation & regenerate public leaderboard + LaTeX table
 npm run eval:oracle
 npm run eval:nop
 npm run leaderboard
@@ -56,9 +63,28 @@ npm run leaderboard
 npm run verify:all
 ```
 
-## Plugging In Any Frontier / Open-Weight Agent
+## Plugging In Any Frontier / Open-Weight Multimodal Vision Agent
 
-See [docs/SPEC.md](docs/SPEC.md) for the MCP stdio protocol, pluggable agent adapter interface (`eval/adapters/`), deterministic + rubric scoring formula (`70%` deterministic state + `30%` structured rubric with `F1–F4` fail-fast gates), and [leaderboard/LEADERBOARD.md](leaderboard/LEADERBOARD.md) for paper-ready reporting tables (`pass@1`, `pass^k`, per-pillar scores, and Fail-Fast violation rates).
+All three built-in adapters (`eval/adapters/`) automatically detect base64 PNG payloads returned by `mcp.resources.read` or `*.asset.read` and inject them natively as Vision inputs (toggleable with `OPENGMT_DISABLE_VISION=1` for blind-vs-vision ablations):
+
+```bash
+# OpenAI / OpenRouter / vLLM (injects image_url data-URI blocks)
+OPENAI_API_KEY=... OPENAI_MODEL=gpt-5 \
+  node eval/run.cjs --agent eval/adapters/openai-compatible.cjs --label "GPT-5 (Vision MCP)" --k 3 --out leaderboard/runs/gpt5.json
+
+# Anthropic Claude (injects native base64 image blocks inside tool_result)
+ANTHROPIC_API_KEY=... ANTHROPIC_MODEL=claude-sonnet-4-5 \
+  node eval/run.cjs --agent eval/adapters/anthropic.cjs --label "Claude Sonnet 4.5 (Vision MCP)" --k 3 --out leaderboard/runs/claude.json
+
+# Google Gemini (injects native inlineData image parts alongside functionResponse)
+GEMINI_API_KEY=... GEMINI_MODEL=gemini-2.5-pro \
+  node eval/run.cjs --agent eval/adapters/gemini.cjs --label "Gemini 2.5 Pro (Vision MCP)" --k 3 --out leaderboard/runs/gemini.json
+
+# Regenerate LEADERBOARD.md, results.json, and paper-ready table.tex
+npm run leaderboard
+```
+
+See [docs/SPEC.md](docs/SPEC.md) for the MCP stdio protocol, deterministic + rubric scoring formula (`70%` deterministic state + `30%` structured rubric with `F1–F4` fail-fast gates), and [leaderboard/LEADERBOARD.md](leaderboard/LEADERBOARD.md) for public leaderboard results (`pass@1`, `pass^k`, per-pillar scores, and Fail-Fast violation rates).
 
 ## License
 

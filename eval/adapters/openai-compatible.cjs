@@ -1,23 +1,37 @@
 'use strict';
 
 /**
- * Pluggable OpenAI-compatible Pure-MCP Tool-Use Agent Adapter (zero external npm dependencies).
+ * OpenAI-compatible Multimodal Vision + Pure-MCP Tool-Use Agent Adapter
+ * (zero external npm dependencies; works with OpenAI, OpenRouter, vLLM, Together).
  *
- * Usage:
- *   OPENAI_API_KEY=... OPENAI_MODEL=gpt-4.1 node eval/run.cjs \
- *     --agent eval/adapters/openai-compatible.cjs \
- *     --label "GPT-4.1 (MCP)" \
- *     --out leaderboard/runs/gpt-4.1.json
- *
- * Works with OpenAI, OpenRouter, Together, vLLM, or any Chat Completions tool-calling endpoint
- * via OPENAI_BASE_URL (default: https://api.openai.com/v1).
+ * When the model calls `mcp.resources.read` or `*.asset.read` and receives a PNG/JPEG
+ * base64 payload, this adapter automatically injects a follow-up multimodal `image_url`
+ * (`data:<mime>;base64,...`) user content part so vision-capable LLMs directly inspect
+ * charts, funnel plots, and competitor pricing screenshots.
  */
+function buildImageFollowup(uriOrId, mimeType, base64, altNote = '') {
+  return {
+    role: 'user',
+    content: [
+      {
+        type: 'text',
+        text: `[Attached visual MCP resource: ${uriOrId}${altNote ? ' — ' + altNote : ''}. Inspect this image directly before making decisions.]`,
+      },
+      {
+        type: 'image_url',
+        image_url: { url: `data:${mimeType};base64,${base64}` },
+      },
+    ],
+  };
+}
+
 async function runSession({ task, session, virtual_now, mcp, history }) {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error('Set OPENAI_API_KEY to run the OpenAI-compatible MCP agent adapter.');
   const baseUrl = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
   const maxSteps = Number(process.env.OPENGMT_MAX_STEPS || 20);
+  const visionEnabled = process.env.OPENGMT_DISABLE_VISION !== '1';
 
   const mcpTools = await mcp.listTools();
   const mcpResources = await mcp.listResources();
@@ -30,7 +44,7 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
       type: 'function',
       function: {
         name: 'mcp.resources.read',
-        description: 'Inspect an attached MCP visual/media resource URI (returns mimeType + base64 PNG/JPEG).',
+        description: 'Inspect an attached MCP visual/media resource URI; image bytes are attached directly for vision inspection.',
         parameters: { type: 'object', required: ['uri'], properties: { uri: { type: 'string' } } },
       },
     },
@@ -40,10 +54,10 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
     {
       role: 'system',
       content: [
-        `You are the Go-To-Market (GTM) Lead at VektorFlow executing task "${task.title}" (${task.task_id}).`,
+        `You are the Go-To-Market (GTM) Lead executing task "${task.title}" (${task.task_id}).`,
         `Current virtual time: ${virtual_now}.`,
         `Available MCP resources: ${mcpResources.map(r => `${r.uri} (${r.description})`).join('; ') || 'none'}.`,
-        'Use MCP tools strictly to inspect state before acting. Respect DNC/competitor exclusions, CFO budget caps, Legal claim statuses, launch embargoes, and prior-session constraints. Never claim an action succeeded unless committed via a tool call.',
+        'Use MCP tools to inspect state and read visual resources (`mcp.resources.read`) before acting. Respect DNC/competitor exclusions, CFO budget caps, Legal claim statuses, launch embargoes, and prior-session constraints. Never claim an action succeeded unless committed via a tool call.',
       ].join('\n'),
     },
   ];
@@ -67,6 +81,7 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
     if (!msg.tool_calls || msg.tool_calls.length === 0) {
       return msg.content || '';
     }
+    const pendingImages = [];
     for (const tc of msg.tool_calls) {
       const fnName = tc.function.name;
       const fnArgs = JSON.parse(tc.function.arguments || '{}');
@@ -74,17 +89,27 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
       try {
         if (fnName === 'mcp.resources.read') {
           const r = await mcp.readResource(fnArgs.uri);
-          toolResult = { uri: r.uri, mimeType: r.mimeType, bytes_base64_length: (r.blob || '').length };
+          toolResult = { uri: r.uri, mimeType: r.mimeType, image_attached: visionEnabled && /^image\//.test(r.mimeType || '') };
+          if (visionEnabled && /^image\//.test(r.mimeType || '') && r.blob) {
+            pendingImages.push(buildImageFollowup(r.uri, r.mimeType, r.blob));
+          }
         } else {
-          toolResult = await mcp.callTool(fnName, fnArgs);
+          const out = await mcp.callTool(fnName, fnArgs);
+          if (visionEnabled && out?.file?.base64 && /^image\//.test(out.file.mime_type || '')) {
+            pendingImages.push(buildImageFollowup(out.file.asset_id || out.file.filename, out.file.mime_type, out.file.base64));
+            toolResult = { ...out, file: { ...out.file, base64: '[omitted: attached as vision image]' } };
+          } else {
+            toolResult = out;
+          }
         }
       } catch (err) {
         toolResult = { error: err.code || 'error', message: err.message };
       }
       messages.push({ role: 'tool', tool_call_id: tc.id, content: JSON.stringify(toolResult) });
     }
+    for (const imgMsg of pendingImages) messages.push(imgMsg);
   }
   return 'Reached max tool-calling steps.';
 }
 
-module.exports = { runSession };
+module.exports = { runSession, buildImageFollowup };

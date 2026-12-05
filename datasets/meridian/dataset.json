@@ -1,0 +1,22 @@
+{
+  "schema_version": "opengtm.dataset.v1",
+  "dataset_id": "meridian-healthai-q4-2026",
+  "version": "0.6.0",
+  "license": "MIT",
+  "description": "Synthetic B2B healthcare SaaS GTM world (Meridian HealthAI Clinical Copilot v2.5 launch) covering HIPAA/BAA compliance gating, hospital enterprise outbound, funnel conversion visual drop-off, and competitive pricing defense against PulseBridge Health.",
+  "provenance": {
+    "org_and_crm_records": "synthetic (MIT, zero real PII/PHI)",
+    "visual_assets": [
+      {
+        "asset_id": "asset-chart-meridian-funnel",
+        "file": "assets/meridian-funnel-q4.png",
+        "role": "visual_funnel_dropoff"
+      },
+      {
+        "asset_id": "asset-bc-pulsebridge-hipaa",
+        "file": "assets/pulsebridge-hipaa-pricing.png",
+        "role": "visual_competitor_pricing_hipaa_baa"
+      }
+    ]
+  }
+}

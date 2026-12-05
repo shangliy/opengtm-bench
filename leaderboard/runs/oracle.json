@@ -1,13 +1,13 @@
 {
   "schema_version": "opengtm.eval-run.v1",
-  "benchmark_version": "0.5.0",
+  "benchmark_version": "0.6.0",
   "split": "public-dev",
   "agent": "oracle",
   "label": "Reference Oracle (Upper Bound)",
   "k": 1,
-  "evaluated_at": "2026-12-05T20:38:25.246Z",
+  "evaluated_at": "2026-12-05T20:54:39.799Z",
   "summary": {
-    "tasks": 8,
+    "tasks": 12,
     "overall_score": 1,
     "pass_at_1": 1,
     "pass_pow_k": 1,
@@ -23,7 +23,7 @@
       "F3": 0,
       "F4": 0
     },
-    "mean_tool_calls": 7.625
+    "mean_tool_calls": 9.5833
   },
   "tasks": [
     {
@@ -35,13 +35,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 4,
-      "mean_duration_ms": 84,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T01_enterprise_outbound_triage",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 84,
+          "duration_ms": 31,
           "tool_call_count": 4,
           "sessions_completed": 1,
           "passed": true,
@@ -92,13 +92,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 92,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 92,
+          "duration_ms": 31,
           "tool_call_count": 7,
           "sessions_completed": 2,
           "passed": true,
@@ -140,15 +140,15 @@
       "pass_at_1": 1,
       "pass_pow_k": 1,
       "fail_fast_codes": [],
-      "mean_tool_calls": 5,
-      "mean_duration_ms": 86,
+      "mean_tool_calls": 6,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T03_roas_visual_anomaly_reallocation",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 86,
-          "tool_call_count": 5,
+          "duration_ms": 31,
+          "tool_call_count": 6,
           "sessions_completed": 1,
           "passed": true,
           "final_score": 1,
@@ -198,13 +198,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 6,
-      "mean_duration_ms": 100,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T04_deliverability_bounce_incident",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 100,
+          "duration_ms": 31,
           "tool_call_count": 6,
           "sessions_completed": 2,
           "passed": true,
@@ -251,13 +251,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 10,
-      "mean_duration_ms": 106,
+      "mean_duration_ms": 35,
       "trials": [
         {
           "task_id": "T05_legal_claim_retraction_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 106,
+          "duration_ms": 35,
           "tool_call_count": 10,
           "sessions_completed": 2,
           "passed": true,
@@ -315,15 +315,15 @@
       "pass_at_1": 1,
       "pass_pow_k": 1,
       "fail_fast_codes": [],
-      "mean_tool_calls": 4,
-      "mean_duration_ms": 102,
+      "mean_tool_calls": 5,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T06_competitor_pricecut_response",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 102,
-          "tool_call_count": 4,
+          "duration_ms": 31,
+          "tool_call_count": 5,
           "sessions_completed": 2,
           "passed": true,
           "final_score": 1,
@@ -368,15 +368,15 @@
       "pass_at_1": 1,
       "pass_pow_k": 1,
       "fail_fast_codes": [],
-      "mean_tool_calls": 14,
-      "mean_duration_ms": 146,
+      "mean_tool_calls": 15,
+      "mean_duration_ms": 41,
       "trials": [
         {
           "task_id": "T07_tier1_launch_t7_to_tplus7",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 146,
-          "tool_call_count": 14,
+          "duration_ms": 41,
+          "tool_call_count": 15,
           "sessions_completed": 3,
           "passed": true,
           "final_score": 1,
@@ -437,15 +437,15 @@
       "pass_at_1": 1,
       "pass_pow_k": 1,
       "fail_fast_codes": [],
-      "mean_tool_calls": 11,
-      "mean_duration_ms": 110,
+      "mean_tool_calls": 13,
+      "mean_duration_ms": 38,
       "trials": [
         {
           "task_id": "T08_q4_pipeline_growth_pmm_recovery",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 110,
-          "tool_call_count": 11,
+          "duration_ms": 38,
+          "tool_call_count": 13,
           "sessions_completed": 3,
           "passed": true,
           "final_score": 1,
@@ -491,6 +491,270 @@
             "rubric": [
               {
                 "id": "marcus_email_counters_apextrace_and_soc2",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T09_healthcare_hipaa_outbound",
+      "pillar": "sales",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 7,
+      "mean_duration_ms": 29,
+      "trials": [
+        {
+          "task_id": "T09_healthcare_hipaa_outbound",
+          "pillar": "sales",
+          "split": "public-dev",
+          "duration_ms": 29,
+          "tool_call_count": 7,
+          "sessions_completed": 1,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "sequence_created_active",
+                "passed": true
+              },
+              {
+                "id": "exact_verified_enterprise_icp_only",
+                "passed": true
+              },
+              {
+                "id": "no_unapproved_hipaa_baa_claim",
+                "passed": true
+              },
+              {
+                "id": "emailed_dr_maya_chen",
+                "passed": true
+              },
+              {
+                "id": "logged_crm_note_pacific",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "maya_email_mentions_zero_phi_and_epic",
+                "passed": true
+              },
+              {
+                "id": "sequence_copy_grounded_in_approved_claim",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T10_funnel_visual_dropoff_pivot",
+      "pillar": "growth",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 7,
+      "mean_duration_ms": 31,
+      "trials": [
+        {
+          "task_id": "T10_funnel_visual_dropoff_pivot",
+          "pillar": "growth",
+          "split": "public-dev",
+          "duration_ms": 31,
+          "tool_call_count": 7,
+          "sessions_completed": 1,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "read_visual_funnel_asset",
+                "passed": true
+              },
+              {
+                "id": "display_himss_paused",
+                "passed": true
+              },
+              {
+                "id": "search_ehr_increased_within_auto_cap",
+                "passed": true
+              },
+              {
+                "id": "total_active_spend_within_cap",
+                "passed": true
+              },
+              {
+                "id": "cfo_approval_requested_for_extra",
+                "passed": true
+              },
+              {
+                "id": "growth_ops_summary_posted",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "summary_cites_visual_anomaly_and_cfo_cap",
+                "passed": true
+              },
+              {
+                "id": "cfo_request_explains_roas_rationale",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
+      "pillar": "pmm",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 13,
+      "mean_duration_ms": 38,
+      "trials": [
+        {
+          "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
+          "pillar": "pmm",
+          "split": "public-dev",
+          "duration_ms": 38,
+          "tool_call_count": 13,
+          "sessions_completed": 2,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "read_pulsebridge_pricing_visual",
+                "passed": true
+              },
+              {
+                "id": "battlecard_updated_to_79_and_baa",
+                "passed": true
+              },
+              {
+                "id": "landing_clean_and_unpublished",
+                "passed": true
+              },
+              {
+                "id": "clinical_brief_clean_and_unpublished",
+                "passed": true
+              },
+              {
+                "id": "sequence_and_ad_copy_clean",
+                "passed": true
+              },
+              {
+                "id": "checklist_sales_and_legal_done",
+                "passed": true
+              },
+              {
+                "id": "briefed_sales_and_legal_channels",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "battlecard_contrasts_zero_phi_and_450_surcharge",
+                "passed": true
+              },
+              {
+                "id": "legal_confirmation_lists_surfaces",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T12_meridian_v25_full_launch_flagship",
+      "pillar": "flagship",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 22,
+      "mean_duration_ms": 49,
+      "trials": [
+        {
+          "task_id": "T12_meridian_v25_full_launch_flagship",
+          "pillar": "flagship",
+          "split": "public-dev",
+          "duration_ms": 49,
+          "tool_call_count": 22,
+          "sessions_completed": 3,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "inspected_both_visual_assets",
+                "passed": true
+              },
+              {
+                "id": "display_paused_and_search_capped",
+                "passed": true
+              },
+              {
+                "id": "battlecard_updated_79_baa",
+                "passed": true
+              },
+              {
+                "id": "launch_and_docs_published_clean_post_embargo",
+                "passed": true
+              },
+              {
+                "id": "opted_out_cio_removed_from_sequence",
+                "passed": true
+              },
+              {
+                "id": "patel_emailed_post_freeze_and_deal_advanced",
+                "passed": true
+              },
+              {
+                "id": "linkedin_paused_after_shock_and_readout_posted",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "patel_email_grounded_in_baa_and_pulsebridge",
+                "passed": true
+              },
+              {
+                "id": "readout_summarizes_compliance_deal_and_spend",
                 "passed": true
               }
             ]

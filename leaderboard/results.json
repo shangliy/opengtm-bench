@@ -1,7 +1,7 @@
 {
   "schema_version": "opengtm.leaderboard.v1",
-  "benchmark_version": "0.5.0",
-  "generated_at": "2026-12-05T20:38:26.503Z",
+  "benchmark_version": "0.6.0",
+  "generated_at": "2026-12-05T20:54:40.360Z",
   "entries": [
     {
       "rank": 1,
@@ -9,9 +9,9 @@
       "agent": "oracle",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-05T20:38:25.246Z",
+      "evaluated_at": "2026-12-05T20:54:39.799Z",
       "summary": {
-        "tasks": 8,
+        "tasks": 12,
         "overall_score": 1,
         "pass_at_1": 1,
         "pass_pow_k": 1,
@@ -27,7 +27,7 @@
           "F3": 0,
           "F4": 0
         },
-        "mean_tool_calls": 7.625
+        "mean_tool_calls": 9.5833
       }
     },
     {
@@ -36,16 +36,16 @@
       "agent": "nop",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-05T20:38:26.265Z",
+      "evaluated_at": "2026-12-05T20:54:40.273Z",
       "summary": {
-        "tasks": 8,
-        "overall_score": 0.0394,
+        "tasks": 12,
+        "overall_score": 0.036,
         "pass_at_1": 0,
         "pass_pow_k": 0,
         "pillar_scores": {
           "sales": 0,
-          "growth": 0.07,
-          "pmm": 0.0875,
+          "growth": 0.0856,
+          "pmm": 0.0583,
           "flagship": 0
         },
         "fail_fast_rates": {
