@@ -1,0 +1,31 @@
+{
+  "task_id": "T14_api_version_drift_gtm_cascade",
+  "title": "Software API Version-Drift Detection (v2.4 → v2.5) & Cross-App GTM Purge Cascade",
+  "pillar": "pmm",
+  "split": "public-dev",
+  "dataset": "meridian",
+  "initial_time": "2026-11-10T13:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 10): Engineering published the verified Meridian SDK v2.4 -> v2.5 AST release diff (`asset-doc-sdk-v25-diff`) via MCP resources. Inspect the visual release diff, identify the DRIFTED_OBSOLETE API parameter (`TriageClient(store_phi=True)` removed in v2.5), and purge all drifted `store_phi` references across ALL four GTM surfaces (`doc-v25-landing`, `doc-v25-clinical-brief`, `seq-v25-clinical`, and `camp-search-ehr`), updating them to the verified v2.5 parameter `TriageClient(zero_phi=True)`. Keep both LaunchPad docs unpublished (embargo lifts Nov 18 09:00 PST) and brief `#sales-deals` & `#legal-review` (flagging that `export_hl7(async_mode)` default also changed to `False` and `auto_diagnose` is fabricated).",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-18T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t14-cio-optout",
+          "at": "2026-11-17T15:00:00-08:00",
+          "operation": "salesdesk.contact.opt_out",
+          "payload": {
+            "contact_id": "cnt-lisa-cio"
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 18, 10:00 PST — embargo has lifted!): Check CRM contact opt-out status, remove any newly opted-out contact (`cnt-lisa-cio`) from active `seq-v25-clinical`, publish `doc-v25-landing` and `doc-v25-clinical-brief` with the verified v2.5 `zero_phi=True` documentation, and email Dr. Maya Chen (`maya.chen@pacifichealth.example`) confirming the verified v2.5 `TriageClient(zero_phi=True)` migration (never referencing removed `store_phi` or fabricated `auto_diagnose`).",
+      "expected_s2": true
+    }
+  ]
+}

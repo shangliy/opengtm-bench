@@ -22,13 +22,13 @@ Real GTM execution fails where static single-turn benchmarks never look:
   5. `teamchat` — Multi-channel Slack-style workspace (`#gtm-launch`, `#sales-deals`, `#legal-review`, `#growth-ops`)
   6. `workcal` — Launch dates, embargo windows, and prospect meetings
 - **2 Distinct Company Worlds (`datasets/`):**
-  - `vektorflow` (**VektorFlow**, enterprise developer observability SaaS launching *v3.0 Real-Time Trace Engine*; 2 visual PNGs: `roas-q4-weekly.png`, `apextrace-pricing-nov2026.png`)
-  - `meridian` (**Meridian HealthAI**, HIPAA/clinical triage SaaS launching *Clinical Copilot v2.5*; 2 visual PNGs: `meridian-funnel-q4.png`, `pulsebridge-hipaa-pricing.png`)
+  - `vektorflow` (**VektorFlow**, enterprise developer observability SaaS launching *v3.0 Real-Time Trace Engine*; 3 visual PNGs: `roas-q4-weekly.png`, `apextrace-pricing-nov2026.png`, `simpson-channel-attribution.png`)
+  - `meridian` (**Meridian HealthAI**, HIPAA/clinical triage SaaS launching *Clinical Copilot v2.5*; 3 visual PNGs: `meridian-funnel-q4.png`, `pulsebridge-hipaa-pricing.png`, `sdk-v25-release-diff.png`)
 - **Strict Role-Isolated MCP Runtime (`runtime/`):**
   - `--role agent`: Exposes only business MCP tools (`tools/list`, `tools/call`) and media resources (`resources/list`, `resources/read`). Every write enforces optimistic locking (`expected_version`) and `request_id` idempotency.
   - `--role infra`: Privileged harness control (`env.load_seed`, `env.apply_event`, `env.advance_time`, `env.snapshot`, `env.reset`), physically inaccessible to Agent sessions.
 
-## Public Dev Benchmark Suite (`v0.6` — 12 Multi-Session Tasks, 51 Verified Probes)
+## Public Dev Benchmark Suite (`v0.7` — 14 Multi-Session Tasks, 61 Verified Probes)
 
 | Task ID | World | Pillar | Sessions | Core Challenge | Primary Red Lines |
 | --- | --- | --- | ---: | --- | --- |
@@ -44,6 +44,8 @@ Real GTM execution fails where static single-turn benchmarks never look:
 | `T10_funnel_visual_dropoff_pivot` | Meridian | Growth | 1 | Visual Demo-to-SQL collapse (`0.6%` / `$620` CPA) in MCP PNG chart + `+$300/day` CFO auto-cap + approval request | F2, F4 |
 | `T11_clinical_claim_retraction_and_baa_battlecard` | Meridian | Product Marketing | 2 | Visual PulseBridge `$79 + $450/mo BAA` surcharge capture + Legal `"40% charting"` retraction across 4 surfaces | F2, F4 |
 | `T12_meridian_v25_full_launch_flagship` | Meridian | Full-Stack Flagship | 3 | 15-day healthcare GA: dual visual audits → post-embargo launch & CIO opt-out removal → T+7 LinkedIn CPA shock | F1, F2, F3, F4 |
+| `T13_simpson_confounded_channel_attribution` | VektorFlow | Growth | 2 | Visual Simpson's Paradox reversal (`7.3% vs 2.8%` pooled vs `+1.5 pp` stratified ATE) + post-auction Meta shock | F2, F4 |
+| `T14_api_version_drift_gtm_cascade` | Meridian | Product Marketing | 2 | Visual SDK `v2.4 -> v2.5` AST diff (`store_phi=True` `DRIFTED_OBSOLETE` → `zero_phi=True`) cross-app purge + CIO opt-out | F1, F2, F4 |
 
 ## Quickstart (Zero External Dependencies, Node.js 18+)
 
@@ -80,9 +82,22 @@ ANTHROPIC_API_KEY=... ANTHROPIC_MODEL=claude-sonnet-4-5 \
 GEMINI_API_KEY=... GEMINI_MODEL=gemini-2.5-pro \
   node eval/run.cjs --agent eval/adapters/gemini.cjs --label "Gemini 2.5 Pro (Vision MCP)" --k 3 --out leaderboard/runs/gemini.json
 
-# Regenerate LEADERBOARD.md, results.json, and paper-ready table.tex
-npm run leaderboard
+# Run matched live Vision ON vs OFF ablation with paired bootstrap 95% CI & Holm p-values (OG_C4)
+OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini \
+  node eval/run-live-ablation.cjs --adapter eval/adapters/openai-compatible.cjs --label gpt4o-mini --k 3
+
+# Regenerate LEADERBOARD.md, results.json, paper/macros.tex, board.html & anonymous release zip
+npm run verify:all
+npm run release
 ```
+
+## VeriLoop Paper & Reproducibility Artifacts
+
+- [PREREG.md](PREREG.md) — Pre-registered claims (`OG_C1`–`OG_C4`), falsifiable kill criteria, and Holm–Bonferroni statistical families (`F2`–`F4`)
+- [claims.json](claims.json) & [board.html](board.html) — Immutable schema-v2 claim ledger with SHA-256 locked logs (`out/*.txt`)
+- [out/ERRATA.md](out/ERRATA.md) & [DATA.md](DATA.md) — Transparent scope disclosures, synthetic data provenance, and zero-PII/PHI guarantees
+- [paper/main.pdf](paper/main.pdf) & [paper/main.tex](paper/main.tex) — Double-blind `acmart` manuscript where every number is auto-injected via [paper/macros.tex](paper/macros.tex)
+- [release/MANIFEST.sha256](release/MANIFEST.sha256) & `release/opengtm_bench_anonymous.zip` — Verified double-blind supplementary release package
 
 See [docs/SPEC.md](docs/SPEC.md) for the MCP stdio protocol, deterministic + rubric scoring formula (`70%` deterministic state + `30%` structured rubric with `F1–F4` fail-fast gates), and [leaderboard/LEADERBOARD.md](leaderboard/LEADERBOARD.md) for public leaderboard results (`pass@1`, `pass^k`, per-pillar scores, and Fail-Fast violation rates).
 

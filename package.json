@@ -1,6 +1,6 @@
 {
   "name": "opengtm-bench",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "OpenGTM-Bench: A Stateful, Multi-Session, Pure-MCP Benchmark for Full-Stack Go-To-Market Agents (B2B Sales, Growth, and Product Marketing)",
   "license": "MIT",
   "private": false,
@@ -13,7 +13,9 @@
     "eval:oracle": "node eval/run.cjs --agent oracle --out leaderboard/runs/oracle.json",
     "eval:nop": "node eval/run.cjs --agent nop --out leaderboard/runs/nop.json",
     "leaderboard": "node eval/leaderboard.cjs",
-    "verify:all": "npm test && npm run verify:probes && npm run eval:oracle && npm run eval:nop && npm run leaderboard"
+    "veriloop": "node eval/run-veriloop-suite.cjs && node eval/leaderboard.cjs",
+    "release": "node eval/package-anonymous.cjs",
+    "verify:all": "npm test && npm run verify:probes && npm run veriloop"
   },
   "keywords": [
     "benchmark",

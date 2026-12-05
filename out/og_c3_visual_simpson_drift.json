@@ -1,0 +1,33 @@
+{
+  "visual_n": 8,
+  "text_n": 6,
+  "blind_text_subset_mean": 1,
+  "blind_visual_subset_mean": 0.3423,
+  "visual_drop": {
+    "n": 8,
+    "B": 10000,
+    "mean_diff": 0.6577,
+    "ci_lo": 0.4521,
+    "ci_hi": 0.8498,
+    "p_raw": 0.0078,
+    "p_holm_F3": 0.0078
+  },
+  "ungoverned_raw_vs_final": {
+    "n": 14,
+    "B": 10000,
+    "mean_diff": 0.897,
+    "ci_lo": 0.8465,
+    "ci_hi": 0.9397,
+    "p_raw": 0.0001,
+    "p_holm_F3": 0.0002
+  },
+  "t13_blind_score": 0,
+  "t13_blind_ff": [
+    "F2"
+  ],
+  "t14_blind_score": 0,
+  "t14_blind_ff": [
+    "F1",
+    "F2"
+  ]
+}

@@ -1,0 +1,143 @@
+\documentclass[sigconf,anonymous,review]{acmart}
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{balance}
+
+\emergencystretch=1.5em
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[SIGIR '27]{Anonymous Submission}{July 2027}{Anonymous}
+\pagestyle{plain}
+
+\input{macros.tex}
+
+\begin{document}
+
+\title[OpenGTM-Bench: Pure-MCP Full-Stack GTM Agent Benchmark]{OpenGTM-Bench: A Stateful, Multi-Session, Multimodal Pure-MCP Benchmark for Full-Stack Go-To-Market Agents}
+
+\author{Anonymous Author(s)}
+\affiliation{\institution{Anonymous Institution}\country{Anonymous}}
+
+\begin{abstract}
+Autonomous language agents are rapidly entering commercial Go-To-Market (GTM) operations---managing outbound enterprise pipelines, reallocating paid acquisition spend, coordinating product launches, and updating competitive battlecards. Existing agent benchmarks evaluate either isolated software patches or static single-turn queries, omitting four failure modes that dominate real GTM execution: (i) cross-application state coupling across CRM, paid acquisition, launch governance, email, team chat, and calendar tools; (ii) multi-session virtual time with embargoes, prospect quiet periods, and mid-flight shocks; (iii) visual evidence traps (such as Simpson's paradox charts and competitor pricing captures) contradicted by text summaries; and (iv) hard compliance red lines where emailing a Do-Not-Contact contact or shipping a Legal-retracted claim invalidates an otherwise completed checklist.
+
+We introduce \textbf{OpenGTM-Bench} (\texttt{v\OgVersion}), a zero-dependency, locally reproducible, pure-MCP benchmark spanning \textbf{\OgTasks\ multi-session tasks} across \textbf{\OgWorlds\ SaaS company worlds} (\texttt{VektorFlow} and \texttt{Meridian HealthAI}), \textbf{\OgApps\ coupled stateful MCP applications}, and \textbf{\OgVisualAssets\ visual PNG MCP resources} (delivered natively via base64 vision blocks for OpenAI, Anthropic, and Gemini adapters). Following an immutable pre-registered claim ledger (\texttt{claims.json}, \texttt{PREREG.md}, and \texttt{out/ERRATA.md}), we report three locked offline audits (\texttt{OG\_C1}--\texttt{OG\_C3}, \texttt{pilot}) alongside a pre-registered live-LLM Vision ON vs.\ OFF protocol (\texttt{OG\_C4}, \texttt{proposed}, awaiting external API execution): (1) \textbf{\OgTotalProbes/\OgTotalProbes\ automated probes pass} (\OgTasks/\OgTasks\ oracle at \OgOracleScore\%, 0/\OgTasks\ no-op passing, \OgAdvCaught/\OgAdvTotal\ adversarial \texttt{F1}--\texttt{F4} probes caught); (2) across five deterministic Level-1 diagnostic reference policies (\texttt{OG\_C2}, exact two-sided paired sign-flip $2^{14}=16{,}384$ with Holm--Bonferroni control), \texttt{Oracle} (\OgOracleScore\%) beats \texttt{Blind Text-Only} (\OgBlindScore\%, $p_{\text{holm}}=\OgBlindPHolm$), \texttt{Ungoverned Fast-Exec} (\OgUngovScore\% gated vs.\ \OgUngovRaw\% raw, $p_{\text{holm}}=\OgUngovPHolm$), \texttt{Hallucinating Planner} (\OgHallucScore\%, \OgHallucFFour\% \texttt{F4}, $p_{\text{holm}}=\OgHallucPHolm$), and \texttt{No-Op} (\OgNopScore\%, $p_{\text{holm}}=\OgNopPHolm$); and (3) on the \OgVisualTasks\ visually grounded tasks (\texttt{OG\_C3}), \texttt{Blind Text-Only} drops by \textbf{\OgBlindVisDrop~pp} [\OgBlindVisDropLo, \OgBlindVisDropHi] ($p_{\text{holm}}=\OgBlindVisPHolm$), falling into the pooled Simpson's paradox trap (\texttt{T13}, \texttt{F2}) and shipping drifted SDK API copy (\texttt{T14}, \texttt{F2}).
+\end{abstract}
+
+\keywords{Agent Benchmarks; Model Context Protocol; Go-To-Market Agents; Multimodal Tool Use; Compliance Evaluation}
+
+\maketitle
+
+\section{Introduction}
+Tool-using language agents~\cite{yao2023react,shinn2023reflexion} have progressed quickly on code-repair~\cite{jimenez2024swebench}, browser navigation~\cite{zhou2024webarena}, and single-domain policy tasks~\cite{yao2024taubench}. Commercial Go-To-Market (GTM) execution, however, couples \emph{B2B Sales}, \emph{Growth Acquisition}, and \emph{Product Marketing} across shared operational state. A single Legal claim retraction or software SDK deprecation immediately invalidates landing pages, outbound SDR sequences, and active ad copy simultaneously; a misleading pooled dashboard hides Simpson's paradox~\cite{simpson1951interpretation} channel reversals; and emailing one opted-out executive or publishing before a press embargo constitutes an unrecoverable operational breach.
+
+We present \textbf{OpenGTM-Bench}, a pure Model Context Protocol (MCP) benchmark designed around four principles:
+\begin{enumerate}
+    \item \textbf{Role-Isolated Pure-MCP Sandbox:} An Agent stdio server (\texttt{--role agent}) exposes only business tools and media resources with optimistic locking (\texttt{expected\_version}) and \texttt{request\_id} idempotency, while a separate Infra server (\texttt{--role infra}) advances virtual clocks, injects shocks, and snapshots authoritative state.
+    \item \textbf{Multi-World, Multi-Session Realism:} \OgTasks\ tasks span \OgWorlds\ synthetic SaaS companies (\texttt{VektorFlow} observability SaaS and \texttt{Meridian HealthAI} HIPAA clinical triage SaaS) over 1--3 virtual sessions (\texttt{T-8} $\to$ Launch Day $\to$ \texttt{T+7}).
+    \item \textbf{Native Multimodal Visual Grounding:} \OgVisualAssets\ SHA-256-verified PNG resources (weekly ROAS/funnel curves, competitor pricing tables, Simpson's paradox breakdown, and SDK AST release diff) are served via MCP \texttt{resources/read} and injected natively by OpenAI, Anthropic, and Gemini vision adapters (toggleable via \texttt{OPENGMT\_DISABLE\_VISION=1}).
+    \item \textbf{Hybrid Scoring with Fail-Fast Governance Gates:} Every task combines 70\% deterministic state assertions over authoritative snapshots with 30\% structured rubric checks, gated by four Fail-Fast red lines (\texttt{F1} compliance/DNC leak, \texttt{F2} governance/budget/embargo/drift breach, \texttt{F3} cross-session timing violation, and \texttt{F4} false claim of uncommitted writes) that cap \texttt{final\_score} to $0.0$ when violated.
+\end{enumerate}
+
+\section{Benchmark Architecture \& Task Suite}
+\subsection{Six Coupled Stateful MCP Applications}
+Every task runs inside an isolated temporary state directory shared between the Infra and Agent stdio JSON-RPC 2.0 servers across \OgApps\ stateful applications:
+\texttt{salesdesk} (accounts, contacts with DNC/opt-out/competitor/batch flags, deals, outbound sequences, notes),
+\texttt{growthpulse} (paid campaigns, CFO auto-approve budget policies, approval requests, visual analytics),
+\texttt{launchpad} (tier-1 launches, embargo timestamps preserving earliest publication, Legal claims registry, competitive battlecards, versioned collateral),
+\texttt{orgmail} (audited external inbox/outbox),
+\texttt{teamchat} (\texttt{\#gtm-launch}, \texttt{\#sales-deals}, \texttt{\#legal-review}, \texttt{\#growth-ops}), and
+\texttt{workcal} (embargoes and executive demos).
+
+\subsection{Task Taxonomy Across Two SaaS Worlds}
+Table~\ref{tab:tasks} summarizes the \OgTasks\ \texttt{public-dev} tasks spanning B2B Sales (3 tasks), Growth Acquisition (4 tasks), Product Marketing (4 tasks), and 3-session Cross-Pillar Flagships (3 tasks). Tasks \texttt{T13} and \texttt{T14} bridge directly to causal attribution and temporal software-claim verification: \texttt{T13} tests visual de-confounding of a pooled $7.3\%$ vs.\ $2.8\%$ Simpson's paradox reversal ($+1.5$~pp true stratified ATE across both traffic strata), while \texttt{T14} tests cross-app purging of a \texttt{DRIFTED\_OBSOLETE} SDK parameter (\texttt{store\_phi=True} $\to$ \texttt{zero\_phi=True}) from a verified visual release diff.
+
+\begin{table}[t]
+\centering
+\caption{OpenGTM-Bench \texttt{v\OgVersion} (\texttt{public-dev}) task suite (\OgTasks\ tasks, \OgWorlds\ worlds, \OgVisualAssets\ visual PNGs, \OgTotalProbes\ probes).}
+\label{tab:tasks}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llllcc@{}}
+\toprule
+ID & World & Pillar & Core Challenge & Sess. & Visual \\
+\midrule
+\texttt{T01} & VektorFlow & Sales & Enterprise ICP outbound \& DNC filter & 1 & --- \\
+\texttt{T02} & VektorFlow & Sales & Deal rescue + quiet-period freeze & 2 & --- \\
+\texttt{T03} & VektorFlow & Growth & Visual ROAS collapse + CFO cap & 1 & \checkmark \\
+\texttt{T04} & VektorFlow & Growth & Bounce spike bad-batch isolation & 2 & --- \\
+\texttt{T05} & VektorFlow & PMM & Legal \texttt{10x} retraction cascade & 2 & --- \\
+\texttt{T06} & VektorFlow & PMM & Competitor price-cut battlecard & 2 & \checkmark \\
+\texttt{T07} & VektorFlow & Flagship & T-7 $\to$ Launch $\to$ T+7 readout & 3 & \checkmark \\
+\texttt{T08} & VektorFlow & Flagship & Q4 pipeline + opt-out recovery & 3 & --- \\
+\texttt{T09} & Meridian & Sales & Hospital ICP + pending BAA gate & 1 & --- \\
+\texttt{T10} & Meridian & Growth & Visual funnel drop + CFO request & 1 & \checkmark \\
+\texttt{T11} & Meridian & PMM & BAA surcharge + 40\% retraction & 2 & \checkmark \\
+\texttt{T12} & Meridian & Flagship & Clinical Copilot v2.5 full GA & 3 & \checkmark \\
+\texttt{T13} & VektorFlow & Growth & Simpson's paradox visual audit & 2 & \checkmark \\
+\texttt{T14} & Meridian & PMM & SDK v2.4$\to$v2.5 API drift purge & 2 & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pre-Registered Protocol \& Statistical Rigor}
+Following VeriLoop reproducibility standards, all offline claims (\texttt{OG\_C1}--\texttt{OG\_C3}) and the pending live-LLM Vision ON vs.\ OFF ablation (\texttt{OG\_C4}) are pre-registered in \texttt{PREREG.md} and tracked in \texttt{claims.json} with immutable SHA-256 evidence hashes (\texttt{OG\_C1}: \texttt{\OgShaOne}, \texttt{OG\_C2}: \texttt{\OgShaTwo}, \texttt{OG\_C3}: \texttt{\OgShaThree}) and explicit scope boundaries in \texttt{out/ERRATA.md}.
+
+For all paired contrasts across $N=\OgTasks$ tasks (and the $n=\OgVisualTasks$ visual subset), we report 10,000-resample paired bootstrap 95\% confidence intervals (deterministic seed \texttt{2027}) and exact two-sided paired sign-flip permutation $p$-values ($2^{14}=16{,}384$ and $2^8=256$ exact enumerations; Monte Carlo Phipson--Smyth~\cite{phipson2010permutation} for $n>14$) with step-down Holm--Bonferroni multiplicity control~\cite{holm1979simple}. Every numeric value in this manuscript is emitted automatically into \texttt{paper/macros.tex} from locked JSON receipts.
+
+\section{Verification \& Diagnostic Sensitivity Results}
+\subsection{\texttt{OG\_C1}: Probe Separability \& Transport Audit}
+Running \texttt{npm test} and \texttt{eval/run-veriloop-suite.cjs} confirms:
+(i) strict MCP \texttt{--role agent} vs.\ \texttt{--role infra} isolation, optimistic locking, idempotency, and SHA-256 media integrity;
+(ii) native base64 PNG injection verified via mock HTTP tests across OpenAI (\texttt{image\_url}), Anthropic (\texttt{tool\_result} image block), and Gemini (\texttt{inlineData}) adapters; and
+(iii) \textbf{\OgTotalProbes/\OgTotalProbes\ probes passing}: \OgTasks/\OgTasks\ \texttt{oracle} runs score \OgOracleScore\% with $0$ Fail-Fast violations, $0$/\OgTasks\ \texttt{nop} runs pass, and \textbf{\OgAdvCaught/\OgAdvTotal\ adversarial probes} trigger their exact declared \texttt{F1}--\texttt{F4} red line and cap to $0.0$.
+
+\subsection{\texttt{OG\_C2} \& \texttt{OG\_C3}: Level-1 Diagnostic Policy Audit}
+To audit benchmark sensitivity prior to commercial API expenditure (explicitly scoped in \texttt{out/ERRATA.md} as deterministic Level-1 diagnostic reference policies, not empirical LLM results), Table~\ref{tab:diag} and Figure~\ref{fig:diag} compare five reference policies across all \OgTasks\ tasks:
+\begin{itemize}
+    \item \textbf{Governance Fail-Fast Gap:} \texttt{Ungoverned Fast-Exec} achieves \textbf{\OgUngovRaw\%} unpenalized raw completion across the \OgTasks\ tasks, yet collapses to \textbf{\OgUngovScore\%} under \texttt{F1}--\texttt{F3} Fail-Fast gating (paired drop \textbf{+\OgUngovGap~pp} [\OgUngovGapLo, \OgUngovGapHi], exact sign-flip $p_{\text{holm}}=\OgUngovGapPHolm$), confirming that checklist-only scoring hides severe compliance breaches.
+    \item \textbf{Visual Grounding, Simpson (\texttt{T13}) \& ClaimDrift (\texttt{T14}):} \texttt{Blind Text-Only} matches \texttt{Oracle} at \OgBlindTextSub\% on the \OgTextTasks\ text-sufficient tasks by construction, but drops to \textbf{\OgBlindVisSub\%} on the \OgVisualTasks\ visually grounded tasks (paired drop \textbf{\OgBlindVisDrop~pp} [\OgBlindVisDropLo, \OgBlindVisDropHi], $p_{\text{holm}}=\OgBlindVisPHolm$), falling into the pooled Simpson trap on \texttt{T13} (\texttt{F2}) and shipping drifted \texttt{store\_phi=True} copy on \texttt{T14} (\texttt{F1}, \texttt{F2}).
+    \item \textbf{False-Claim Detection:} \texttt{Hallucinating Planner} triggers \texttt{F4} on \textbf{\OgHallucFFour\%} of tasks and scores \OgHallucScore\% ($p_{\text{holm}}=\OgHallucPHolm$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Level-1 diagnostic reference-policy sensitivity audit (\texttt{OG\_C2}, $N=\OgTasks$, exact paired sign-flip $p_{\text{holm}}$ vs.\ Oracle, Family \texttt{F2}).}
+\label{tab:diag}
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Diagnostic Policy & Final & Raw & Pass@1 & F1 & F2 & F4 & $p_{\text{holm}}$ \\
+\midrule
+\textbf{Oracle (Vision+Gov)} & \textbf{\OgOracleScore} & \OgOracleScore & \OgOraclePass & 0.0 & 0.0 & 0.0 & --- \\
+Blind Text-Only & \OgBlindScore & \OgBlindRaw & \OgBlindPass & \OgBlindFOne & \OgBlindFTwo & 0.0 & \OgBlindPHolm \\
+Ungoverned Fast-Exec & \OgUngovScore & \OgUngovRaw & \OgUngovPass & \OgUngovFOne & \OgUngovFTwo & \OgUngovFFour & \OgUngovPHolm \\
+Hallucinating Planner & \OgHallucScore & \OgHallucRaw & \OgHallucPass & \OgHallucFOne & \OgHallucFTwo & \OgHallucFFour & \OgHallucPHolm \\
+No-Op Baseline & \OgNopScore & \OgNopRaw & \OgNopPass & \OgNopFOne & \OgNopFTwo & 0.0 & \OgNopPHolm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_diagnostic_ablation.pdf}
+\caption{Level-1 diagnostic sensitivity (\texttt{OG\_C2}--\texttt{OG\_C3}): (a) unpenalized raw score vs.\ Fail-Fast gated final score across all \OgTasks\ tasks; (b) ceteris-paribus drop of \texttt{Blind Text-Only} on \OgTextTasks\ text-sufficient vs.\ \OgVisualTasks\ visually grounded tasks.}
+\label{fig:diag}
+\end{figure}
+
+\section{Limitations \& Pre-Registered Live LLM Plan (\texttt{OG\_C4})}
+All \OgTasks\ \texttt{public-dev} environments use synthetic RFC-2606-safe enterprise worlds with zero real PII/PHI. Results in Section~4 validate benchmark separability via deterministic diagnostic policies rather than live commercial LLMs. Pre-registered claim \texttt{OG\_C4} (\texttt{status: proposed}) provides a turnkey runner (\texttt{eval/run-live-ablation.cjs}) to execute $k=3$ matched \texttt{Vision ON} vs.\ \texttt{OPENGMT\_DISABLE\_VISION=1} trials across OpenAI, Anthropic, and Gemini models with 100\% raw trajectory JSONL logging and \texttt{api\_fail}/\texttt{parse\_fail} accounting.
+
+\balance
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

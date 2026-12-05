@@ -1,0 +1,7 @@
+=== OG_C3: Visual Grounding, Simpson Paradox (T13) & ClaimDrift (T14) Stress Contrast ===
+text_sufficient_subset (n=6): oracle=1.0000 vs blind_text_only=1.0000
+visual_grounded_subset (n=8): oracle=1.0000 vs blind_text_only=0.3423 | drop=+0.6577 ci95=[0.4521, 0.8498] p_raw=0.0078 p_holm_F3=0.0078
+ungoverned_fast_exec raw_vs_final (n=14): raw=0.8970 -> final=0.0000 | gap=+0.8970 ci95=[0.8465, 0.9397] p_raw=0.0001 p_holm_F3=0.0002
+T13_simpson blind_text_only: score=0.00 fail_fast=F2
+T14_claimdrift blind_text_only: score=0.00 fail_fast=F1,F2
+SUMMARY_COMPLETE

@@ -12,5 +12,12 @@
     "mime_type": "image/png",
     "alt_text": "Competitor pricing page capture for ApexTrace plans.",
     "sha256": "8832eda8d741bf72efd4618d228949561595a46ccba45b53602bf799e3dcc16f"
+  },
+  "asset-chart-simpson-q4": {
+    "app_id": "growthpulse",
+    "path": "assets/simpson-channel-attribution.png",
+    "mime_type": "image/png",
+    "alt_text": "Stratified vs pooled channel conversion chart revealing Simpson paradox (Variant B beats Variant A in both strata by +1.5 pp ATE).",
+    "sha256": "820259530d7b9023c1617b35c05eeb1dc25583e8607a2f4a00297fc6af8e6099"
   }
 }

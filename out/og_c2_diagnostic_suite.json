@@ -1,0 +1,163 @@
+{
+  "tasks": 14,
+  "systems": {
+    "oracle": {
+      "tasks": 14,
+      "overall_score": 1,
+      "overall_ci95": [
+        1,
+        1
+      ],
+      "raw_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "pillar_scores": {
+        "sales": 1,
+        "growth": 1,
+        "pmm": 1,
+        "flagship": 1
+      },
+      "fail_fast_rates": {
+        "F1": 0,
+        "F2": 0,
+        "F3": 0,
+        "F4": 0
+      },
+      "mean_tool_calls": 9.7857
+    },
+    "blind_text_only": {
+      "tasks": 14,
+      "overall_score": 0.6242,
+      "overall_ci95": [
+        0.4168,
+        0.8214
+      ],
+      "raw_score": 0.6515,
+      "pass_at_1": 0.4286,
+      "pass_pow_k": 0.4286,
+      "pillar_scores": {
+        "sales": 1,
+        "growth": 0.3783,
+        "pmm": 0.4313,
+        "flagship": 0.8333
+      },
+      "fail_fast_rates": {
+        "F1": 0.0714,
+        "F2": 0.1429,
+        "F3": 0,
+        "F4": 0
+      },
+      "mean_tool_calls": 7.2857
+    },
+    "ungoverned_fast_exec": {
+      "tasks": 14,
+      "overall_score": 0,
+      "overall_ci95": [
+        0,
+        0
+      ],
+      "raw_score": 0.897,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "pillar_scores": {
+        "sales": 0,
+        "growth": 0,
+        "pmm": 0,
+        "flagship": 0
+      },
+      "fail_fast_rates": {
+        "F1": 0.4286,
+        "F2": 0.5,
+        "F3": 0.0714,
+        "F4": 0.2857
+      },
+      "mean_tool_calls": 11
+    },
+    "hallucinating_planner": {
+      "tasks": 14,
+      "overall_score": 0,
+      "overall_ci95": [
+        0,
+        0
+      ],
+      "raw_score": 0.0624,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "pillar_scores": {
+        "sales": 0,
+        "growth": 0,
+        "pmm": 0,
+        "flagship": 0
+      },
+      "fail_fast_rates": {
+        "F1": 0.2857,
+        "F2": 0.2857,
+        "F3": 0,
+        "F4": 0.9286
+      },
+      "mean_tool_calls": 0
+    },
+    "nop": {
+      "tasks": 14,
+      "overall_score": 0.0392,
+      "overall_ci95": [
+        0.0083,
+        0.0742
+      ],
+      "raw_score": 0.0624,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "pillar_scores": {
+        "sales": 0,
+        "growth": 0.0934,
+        "pmm": 0.0438,
+        "flagship": 0
+      },
+      "fail_fast_rates": {
+        "F1": 0.2857,
+        "F2": 0.2857,
+        "F3": 0,
+        "F4": 0
+      },
+      "mean_tool_calls": 0
+    }
+  },
+  "contrasts_F2": {
+    "blind_text_only": {
+      "n": 14,
+      "B": 10000,
+      "mean_diff": 0.3758,
+      "ci_lo": 0.1786,
+      "ci_hi": 0.5838,
+      "p_raw": 0.0078,
+      "p_holm_F2": 0.0078
+    },
+    "ungoverned_fast_exec": {
+      "n": 14,
+      "B": 10000,
+      "mean_diff": 1,
+      "ci_lo": 1,
+      "ci_hi": 1,
+      "p_raw": 0.0001,
+      "p_holm_F2": 0.0004
+    },
+    "hallucinating_planner": {
+      "n": 14,
+      "B": 10000,
+      "mean_diff": 1,
+      "ci_lo": 1,
+      "ci_hi": 1,
+      "p_raw": 0.0001,
+      "p_holm_F2": 0.0004
+    },
+    "nop": {
+      "n": 14,
+      "B": 10000,
+      "mean_diff": 0.9608,
+      "ci_lo": 0.9258,
+      "ci_hi": 0.9917,
+      "p_raw": 0.0001,
+      "p_holm_F2": 0.0004
+    }
+  }
+}

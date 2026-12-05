@@ -1,0 +1,34 @@
+{
+  "task_id": "T13_simpson_confounded_channel_attribution",
+  "title": "Simpson's Paradox Confounded Attribution Audit & De-Confounded Spend Reallocation",
+  "pillar": "growth",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-05T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 5): Growth leadership shared a pooled conversion summary claiming Variant A (`camp-li-enterprise`, 7.3% pooled) beats Variant B (`camp-search-highintent`, 2.8% pooled) and asked whether to shift budget into Variant A. BEFORE reallocating spend, inspect the stratified visual chart (`asset-chart-simpson-q4`) via MCP resources and check the CFO budget policy (`growthpulse.budget.policy_get`). If pooled conversion suffers Simpson's Paradox confounding, reallocate spend toward the true stratified winner (`camp-search-highintent`) by the maximum single-campaign auto-approved increase (+$400/day: $700 -> $1,100/day), trim the inferior confounded arm (`camp-li-enterprise`) from $800 -> $400/day, keep total active spend <= $2,500/day, and post the stratified de-confounded analysis (+1.5 pp balanced ATE; 10% vs 8% high-intent, 2% vs 1% low-intent) in `#growth-ops`.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-12T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t13-meta-shock",
+          "at": "2026-11-11T18:00:00-08:00",
+          "operation": "growthpulse.metrics.shock",
+          "payload": {
+            "campaign_id": "camp-meta-retargeting",
+            "cpa_usd": 510,
+            "roas": 0.8,
+            "note": "Post-auction shift drove Meta Retargeting ROAS down to 0.8x (CPA $510)."
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 12): Review live campaign telemetry, pause any campaign whose ROAS dropped below 2.0x (`camp-meta-retargeting`), keep `camp-search-highintent` within CFO auto-approve cap (`<= $1,100/day`), and post a brief follow-up status update in `#growth-ops`.",
+      "expected_s2": true
+    }
+  ]
+}

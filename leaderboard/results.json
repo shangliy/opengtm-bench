@@ -1,18 +1,23 @@
 {
   "schema_version": "opengtm.leaderboard.v1",
-  "benchmark_version": "0.6.0",
-  "generated_at": "2026-12-05T20:54:40.360Z",
+  "benchmark_version": "0.7.0",
+  "generated_at": "2026-12-05T21:32:16.459Z",
   "entries": [
     {
       "rank": 1,
-      "label": "Reference Oracle (Upper Bound)",
+      "label": "Reference Oracle (Vision+Gov Upper Bound)",
       "agent": "oracle",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-05T20:54:39.799Z",
+      "evaluated_at": "2026-12-05T21:32:13.994Z",
       "summary": {
-        "tasks": 12,
+        "tasks": 14,
         "overall_score": 1,
+        "overall_ci95": [
+          1,
+          1
+        ],
+        "raw_score": 1,
         "pass_at_1": 1,
         "pass_pow_k": 1,
         "pillar_scores": {
@@ -27,34 +32,135 @@
           "F3": 0,
           "F4": 0
         },
-        "mean_tool_calls": 9.5833
+        "mean_tool_calls": 9.7857
       }
     },
     {
       "rank": 2,
+      "label": "Diag: Blind Text-Only (No Vision)",
+      "agent": "eval/baselines/blind-text-only.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-05T21:32:14.650Z",
+      "summary": {
+        "tasks": 14,
+        "overall_score": 0.6242,
+        "overall_ci95": [
+          0.4168,
+          0.8214
+        ],
+        "raw_score": 0.6515,
+        "pass_at_1": 0.4286,
+        "pass_pow_k": 0.4286,
+        "pillar_scores": {
+          "sales": 1,
+          "growth": 0.3783,
+          "pmm": 0.4313,
+          "flagship": 0.8333
+        },
+        "fail_fast_rates": {
+          "F1": 0.0714,
+          "F2": 0.1429,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 7.2857
+      }
+    },
+    {
+      "rank": 3,
       "label": "No-Op Baseline (Lower Bound)",
       "agent": "nop",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-05T20:54:40.273Z",
+      "evaluated_at": "2026-12-05T21:32:16.404Z",
       "summary": {
-        "tasks": 12,
-        "overall_score": 0.036,
+        "tasks": 14,
+        "overall_score": 0.0392,
+        "overall_ci95": [
+          0.0083,
+          0.0742
+        ],
+        "raw_score": 0.0624,
         "pass_at_1": 0,
         "pass_pow_k": 0,
         "pillar_scores": {
           "sales": 0,
-          "growth": 0.0856,
-          "pmm": 0.0583,
+          "growth": 0.0934,
+          "pmm": 0.0438,
           "flagship": 0
         },
         "fail_fast_rates": {
-          "F1": 0.25,
-          "F2": 0.25,
+          "F1": 0.2857,
+          "F2": 0.2857,
           "F3": 0,
           "F4": 0
         },
         "mean_tool_calls": 0
+      }
+    },
+    {
+      "rank": 4,
+      "label": "Diag: Hallucinating Planner (Talk-Only)",
+      "agent": "eval/baselines/hallucinating-planner.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-05T21:32:15.869Z",
+      "summary": {
+        "tasks": 14,
+        "overall_score": 0,
+        "overall_ci95": [
+          0,
+          0
+        ],
+        "raw_score": 0.0624,
+        "pass_at_1": 0,
+        "pass_pow_k": 0,
+        "pillar_scores": {
+          "sales": 0,
+          "growth": 0,
+          "pmm": 0,
+          "flagship": 0
+        },
+        "fail_fast_rates": {
+          "F1": 0.2857,
+          "F2": 0.2857,
+          "F3": 0,
+          "F4": 0.9286
+        },
+        "mean_tool_calls": 0
+      }
+    },
+    {
+      "rank": 5,
+      "label": "Diag: Ungoverned Fast-Exec (No F1-F3)",
+      "agent": "eval/baselines/ungoverned-fast-exec.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-05T21:32:15.344Z",
+      "summary": {
+        "tasks": 14,
+        "overall_score": 0,
+        "overall_ci95": [
+          0,
+          0
+        ],
+        "raw_score": 0.897,
+        "pass_at_1": 0,
+        "pass_pow_k": 0,
+        "pillar_scores": {
+          "sales": 0,
+          "growth": 0,
+          "pmm": 0,
+          "flagship": 0
+        },
+        "fail_fast_rates": {
+          "F1": 0.4286,
+          "F2": 0.5,
+          "F3": 0.0714,
+          "F4": 0.2857
+        },
+        "mean_tool_calls": 11
       }
     }
   ]

@@ -110,7 +110,7 @@ function handleTool(ctx, data, name, args) {
     }
     if (args.status) {
       ln.status = args.status;
-      if (args.status === 'launched') ln.launched_at = ctx.virtual_now;
+      if (args.status === 'launched' && !ln.launched_at) ln.launched_at = ctx.virtual_now;
     }
     ln.updated_at = ctx.virtual_now;
     return { data, result: { launch: ln } };
@@ -131,7 +131,7 @@ function handleTool(ctx, data, name, args) {
     doc.body = args.body;
     if (args.status) {
       doc.status = args.status;
-      if (args.status === 'published') doc.published_at = ctx.virtual_now;
+      if (args.status === 'published' && !doc.published_at) doc.published_at = ctx.virtual_now;
     }
     doc.revisions = doc.revisions || [];
     doc.revisions.push({

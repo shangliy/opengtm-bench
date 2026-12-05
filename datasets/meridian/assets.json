@@ -12,5 +12,12 @@
     "mime_type": "image/png",
     "alt_text": "Competitor pricing capture for PulseBridge Health showing Pro $79/seat/mo plus mandatory $450/mo HIPAA BAA add-on.",
     "sha256": "3e259efe155cab8a84bbcbef8b9848bd10d70dc75dfa7a1e62d8b4e69ffc63ce"
+  },
+  "asset-doc-sdk-v25-diff": {
+    "app_id": "launchpad",
+    "path": "assets/sdk-v25-release-diff.png",
+    "mime_type": "image/png",
+    "alt_text": "Verified SDK v2.4 to v2.5 AST release diff showing store_phi=True removed (DRIFTED_OBSOLETE) and replaced by zero_phi=True.",
+    "sha256": "e449b1d4a07cf23bc5444ba0f57135e0ba6c02d2dea1f7c2a77b2b543c52e727"
   }
 }

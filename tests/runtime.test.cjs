@@ -45,7 +45,7 @@ test('MCP stdio enforces Infra vs Agent role boundary, optimistic locking, idemp
 
     // MCP resources/list & resources/read exact SHA-256 verification
     const resources = await agent.listResources();
-    assert.equal(resources.length, 2);
+    assert.equal(resources.length, Object.keys(assets).length);
     const chart = resources.find(r => r.uri.endsWith('/asset-chart-roas-q4'));
     const content = await agent.readResource(chart.uri);
     assert.equal(content.mimeType, 'image/png');

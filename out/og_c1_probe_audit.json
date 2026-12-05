@@ -1,0 +1,10 @@
+{
+  "tasks": 14,
+  "worlds": 2,
+  "visual_assets": 6,
+  "total_probes": 61,
+  "oracle_passed": 14,
+  "nop_passed": 0,
+  "adv_total": 33,
+  "adv_caught": 33
+}

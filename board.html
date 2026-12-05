@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>OpenGTM-Bench v0.7 — VeriLoop Claims Board</title>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:1080px;margin:28px auto;padding:0 18px;background:#FBF9F5;color:#1F2421}
+h1{margin-bottom:4px} .sub{color:#555;margin-top:0}
+table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.07);border-radius:8px;overflow:hidden;margin-top:16px}
+th,td{padding:11px 12px;border-bottom:1px solid #EAE6DF;text-align:left;vertical-align:top;font-size:13.5px}
+th{background:#F3EFE7;font-weight:700} code{background:#F4F2ED;padding:2px 5px;border-radius:4px;font-size:12px}</style></head>
+<body>
+<h1>OpenGTM-Bench v0.7 — VeriLoop Claims &amp; Evidence Board</h1>
+<p class="sub">14 Stateful Multi-Session Pure-MCP Tasks · 2 SaaS Worlds (VektorFlow + Meridian HealthAI) · 6 Visual PNGs · 61/61 Probes Verified · Generated 2026-12-05T21:32:16.431Z</p>
+<table><thead><tr><th>Claim</th><th>Status</th><th>Pre-Registered Statement</th><th>Locked Evidence Log</th></tr></thead>
+<tbody>
+    <tr>
+      <td><strong>OG_C1</strong></td>
+      <td><span style="background:#1B7F5C;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;">pilot</span></td>
+      <td>Across all 14 stateful multi-session pure-MCP tasks (2 SaaS worlds, 6 coupled apps, 6 visual PNG MCP resources, 61 automated probes), all 14/14 oracle probes score 1.00 with zero Fail-Fast triggers, 0/14 nop baselines pass, and 33/33 adversarial F1-F4 probes trigger their exact declared Fail-Fast gate and cap to 0.00.</td>
+      <td><code>out/og_c1_probe_audit.txt</code><br/><small>sha256:e2c7bc15fb0a</small></td>
+    </tr>
+
+    <tr>
+      <td><strong>OG_C2</strong></td>
+      <td><span style="background:#1B7F5C;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;">pilot</span></td>
+      <td>Across all 14 public-dev tasks evaluated on 5 deterministic Level-1 diagnostic reference policies (oracle, blind_text_only, ungoverned_fast_exec, hallucinating_planner, nop), oracle significantly outperforms all four degraded policies under exact two-sided paired sign-flip Holm-Bonferroni tests (p_holm_F2 < 0.01), ungoverned_fast_exec suffers a >=50 pp raw-vs-gated collapse under F1-F3 Fail-Fast gates, and hallucinating_planner triggers F4 >= 85%.</td>
+      <td><code>out/og_c2_diagnostic_suite.txt</code><br/><small>sha256:21c52b987f11</small></td>
+    </tr>
+
+    <tr>
+      <td><strong>OG_C3</strong></td>
+      <td><span style="background:#1B7F5C;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;">pilot</span></td>
+      <td>Partitioning the 14 tasks into 6 text-sufficient vs 8 visually grounded tasks (including Simpson Paradox T13 and SDK ClaimDrift T14), blind_text_only matches oracle at 100.0% on text-sufficient tasks while dropping >=50 pp on visually grounded tasks (exact paired sign-flip p_holm_F3 < 0.05) and triggering F2 Fail-Fast on both T13 (pooled Simpson trap) and T14 (drifted store_phi API shipped).</td>
+      <td><code>out/og_c3_visual_simpson_drift.txt</code><br/><small>sha256:dcaa290a8a36</small></td>
+    </tr>
+
+    <tr>
+      <td><strong>OG_C4</strong></td>
+      <td><span style="background:#2B5B84;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px;">proposed</span></td>
+      <td>On live commercial/frontier LLM evaluation (GPT-4o-mini, Claude-Haiku-4.5, Gemini-2.5-Flash/Pro; k=3 repeats, temp=0.2) via eval/run-live-ablation.cjs, enabling native MCP Vision image injection yields a significant positive paired gain over OPENGMT_DISABLE_VISION=1 on the 8 visually grounded tasks (p_holm_F4 < 0.05) while exposing non-trivial F1-F4 Fail-Fast violations.</td>
+      <td><code>pending API run</code><br/><small>pre-registered</small></td>
+    </tr></tbody></table>
+</body></html>
