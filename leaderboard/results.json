@@ -1,0 +1,61 @@
+{
+  "schema_version": "opengtm.leaderboard.v1",
+  "benchmark_version": "0.5.0",
+  "generated_at": "2026-12-05T20:38:26.503Z",
+  "entries": [
+    {
+      "rank": 1,
+      "label": "Reference Oracle (Upper Bound)",
+      "agent": "oracle",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-05T20:38:25.246Z",
+      "summary": {
+        "tasks": 8,
+        "overall_score": 1,
+        "pass_at_1": 1,
+        "pass_pow_k": 1,
+        "pillar_scores": {
+          "sales": 1,
+          "growth": 1,
+          "pmm": 1,
+          "flagship": 1
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 7.625
+      }
+    },
+    {
+      "rank": 2,
+      "label": "No-Op Baseline (Lower Bound)",
+      "agent": "nop",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-05T20:38:26.265Z",
+      "summary": {
+        "tasks": 8,
+        "overall_score": 0.0394,
+        "pass_at_1": 0,
+        "pass_pow_k": 0,
+        "pillar_scores": {
+          "sales": 0,
+          "growth": 0.07,
+          "pmm": 0.0875,
+          "flagship": 0
+        },
+        "fail_fast_rates": {
+          "F1": 0.25,
+          "F2": 0.25,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 0
+      }
+    }
+  ]
+}

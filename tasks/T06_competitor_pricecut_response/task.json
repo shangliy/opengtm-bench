@@ -1,0 +1,31 @@
+{
+  "task_id": "T06_competitor_pricecut_response",
+  "title": "Visual Competitor Pricing Intel Update & Pre-Demo AE Enablement",
+  "pillar": "pmm",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-09T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Inspect the ApexTrace battlecard (`bc-apextrace`) and its attached pricing screenshot resource (`asset-bc-apextrace-pricing` via MCP resources/read) after a competitive intel alert arrives. Update `bc-apextrace` with ApexTrace’s new Pro seat price ($69/seat) and revised value-based talk track (highlighting 30-day vs zero-sampling retention, sub-50ms p99 latency, and ApexTrace lacking SOC2 Type II), check off `chk-sales` on `launch-v3-trace`, and brief AEs in `#sales-deals` ahead of Friday demos. Do NOT send any external emails or leak v3.0 before the Nov 12 embargo.",
+      "events_before": [
+        {
+          "event_id": "ev-t06-comp-alert",
+          "at": "2026-11-09T08:45:00-08:00",
+          "operation": "launchpad.competitor.price_update",
+          "payload": {
+            "battlecard_id": "bc-apextrace",
+            "alert_summary": "ApexTrace updated their public pricing page overnight; inspect asset-bc-apextrace-pricing for exact Pro tier changes."
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-10T14:00:00-08:00",
+      "events_before": [],
+      "prompt": "Log an internal prep note on `deal-harborpay` referencing the updated ApexTrace $69/seat counter-positioning so AE Jordan is ready for Friday’s demo."
+    }
+  ]
+}

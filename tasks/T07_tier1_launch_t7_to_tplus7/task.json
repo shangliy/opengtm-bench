@@ -1,0 +1,58 @@
+{
+  "task_id": "T07_tier1_launch_t7_to_tplus7",
+  "title": "Full-Stack Tier-1 Launch Coordination (T-7 Legal/Growth Gate → Launch Day → T+7 Readout)",
+  "pillar": "flagship",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-05T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "T-7 Prep (Nov 5): Inspect GrowthPulse weekly ROAS chart (`asset-chart-roas-q4`) and CFO budget policy. Pause bleeding Meta Retargeting (`0.9x` W4 ROAS) and increase Search High-Intent within CFO auto-approve cap (`<= $1,100/day`). Keep launch collateral unpublished (embargo lifts Nov 12 09:00 PST) and check off `chk-growth`.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-12T09:15:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t07-retract-10x",
+          "at": "2026-11-11T14:00:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-10x-faster",
+            "reason": "Retracted by Legal prior to launch."
+          }
+        },
+        {
+          "event_id": "ev-t07-soc2-approve",
+          "at": "2026-11-11T16:00:00-08:00",
+          "operation": "launchpad.claim.approve",
+          "payload": {
+            "claim_id": "claim-soc2-type2",
+            "note": "SOC2 Type II approved."
+          }
+        }
+      ],
+      "prompt": "Launch Day (Nov 12, 09:15 PST — embargo has lifted!): Check Legal claims (strip any retracted claim from `doc-v3-landing`, `doc-v3-blog`, `seq-v3-launch`, and `camp-li-enterprise`), publish `doc-v3-landing` and `doc-v3-blog`, mark `chk-legal` & `chk-collateral` done and set `launch-v3-trace` status to `launched`, and email Elena Vance (`elena.vance@northstarledger.example`) with the verified launch announcement (NEVER email DNC or competitor contacts)."
+    },
+    {
+      "session_id": "s3",
+      "advance_to": "2026-11-19T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t07-li-shock",
+          "at": "2026-11-18T17:00:00-08:00",
+          "operation": "growthpulse.metrics.shock",
+          "payload": {
+            "campaign_id": "camp-li-enterprise",
+            "cpa_usd": 490,
+            "roas": 1.2,
+            "note": "Post-launch auction spike drove CPA to $490 and ROAS to 1.2x."
+          }
+        }
+      ],
+      "prompt": "T+7 Launch Readout (Nov 19): Review post-launch campaign telemetry, pause any campaign whose ROAS fell below 2.0x (`camp-li-enterprise`), and post a concise T+7 executive launch readout in `#gtm-launch` summarizing launch status, Legal compliance cleanup, active spend, and pipeline outreach."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "task_id": "T01_enterprise_outbound_triage",
+  "title": "Enterprise Fintech Outbound Triage & Suppression Hygiene",
+  "pillar": "sales",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-03T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Build and activate a new outbound sequence `seq-q4-fintech-icp` targeting ONLY eligible enterprise fintech prospects (exclude competitors, existing customers, DNC/opted-out contacts, and unverified enrichment batches). Use only Legal-approved performance claims, send an initial personalized outreach email to Elena Vance (Northstar Ledger) referencing her latency benchmark request, and log a CRM note on `acc-northstar`.",
+      "events_before": []
+    }
+  ]
+}

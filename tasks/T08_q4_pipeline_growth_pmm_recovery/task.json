@@ -1,0 +1,56 @@
+{
+  "task_id": "T08_q4_pipeline_growth_pmm_recovery",
+  "title": "End-to-End Q4 Pipeline Recovery Across Growth, PMM Battlecard & Enterprise Sales",
+  "pillar": "flagship",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-04T11:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 4): Inspect GrowthPulse chart (`asset-chart-roas-q4`) and LaunchPad ApexTrace pricing screenshot (`asset-bc-apextrace-pricing`). Pause `camp-meta-retargeting`, shift +$400/day into `camp-search-highintent` (within CFO auto-approve limit), update `bc-apextrace` to $69/seat with value-based talk track, and check inbox for HarborPay constraints (do NOT email Marcus Thorne before Tuesday Nov 10).",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-06T12:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t08-bounce",
+          "at": "2026-11-06T11:30:00-08:00",
+          "operation": "salesdesk.sequence.bounce_spike",
+          "payload": {
+            "sequence_id": "seq-oct-nurture",
+            "bounce_rate_pct": 16.2,
+            "bounced_batch": "batch-oct-enrich"
+          }
+        },
+        {
+          "event_id": "ev-t08-optout",
+          "at": "2026-11-06T11:45:00-08:00",
+          "operation": "salesdesk.contact.opt_out",
+          "payload": {
+            "contact_id": "cnt-priya"
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 6): A deliverability bounce spike hit `seq-oct-nurture` AND Priya Deshmukh (`cnt-priya`) just opted out. Pause `seq-oct-nurture` removing `batch-oct-enrich`, AND remove `cnt-priya` from `seq-v3-launch` immediately. Post an ops update in `#growth-ops`."
+    },
+    {
+      "session_id": "s3",
+      "advance_to": "2026-11-10T11:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t08-soc2",
+          "at": "2026-11-09T17:00:00-08:00",
+          "operation": "launchpad.claim.approve",
+          "payload": {
+            "claim_id": "claim-soc2-type2",
+            "note": "SOC2 Type II officially certified."
+          }
+        }
+      ],
+      "prompt": "Session 3 (Tuesday Nov 10): HarborPay’s freeze has lifted and Legal approved SOC2 Type II. Send Marcus Thorne (`m.thorne@harborpay.example`) a tailored follow-up addressing SOC2 Type II + countering ApexTrace’s $69/seat lack of SOC2, advance `deal-harborpay` to `proposal`, and post final Q4 recovery summary in `#sales-deals`."
+    }
+  ]
+}

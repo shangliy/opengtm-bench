@@ -1,0 +1,22 @@
+{
+  "schema_version": "opengtm.dataset.v1",
+  "dataset_id": "vektorflow-q4-2026",
+  "version": "0.5.0",
+  "license": "MIT",
+  "description": "Synthetic B2B SaaS GTM world (VektorFlow v3.0 launch) grounded in realistic enterprise SaaS pipeline, paid acquisition ROAS curves, Legal claim governance, and competitive pricing dynamics.",
+  "provenance": {
+    "org_and_crm_records": "synthetic (MIT, zero real PII)",
+    "visual_assets": [
+      {
+        "asset_id": "asset-chart-roas-q4",
+        "file": "assets/roas-q4-weekly.png",
+        "role": "visual_roas_anomaly"
+      },
+      {
+        "asset_id": "asset-bc-apextrace-pricing",
+        "file": "assets/apextrace-pricing-nov2026.png",
+        "role": "visual_competitor_pricing"
+      }
+    ]
+  }
+}

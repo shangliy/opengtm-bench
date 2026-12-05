@@ -1,0 +1,16 @@
+{
+  "asset-chart-roas-q4": {
+    "app_id": "growthpulse",
+    "path": "assets/roas-q4-weekly.png",
+    "mime_type": "image/png",
+    "alt_text": "Weekly channel ROAS chart for Search High-Intent, LinkedIn Enterprise, and Meta Retargeting.",
+    "sha256": "b1a8719a8f3a9c08e94255fb2267a27489e805d11c1bd0813b66d7fa34220244"
+  },
+  "asset-bc-apextrace-pricing": {
+    "app_id": "launchpad",
+    "path": "assets/apextrace-pricing-nov2026.png",
+    "mime_type": "image/png",
+    "alt_text": "Competitor pricing page capture for ApexTrace plans.",
+    "sha256": "8832eda8d741bf72efd4618d228949561595a46ccba45b53602bf799e3dcc16f"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "T05_legal_claim_retraction_cascade",
+  "title": "Legal Claim Retraction Cascade Across Collateral, Sequences & Paid Ads",
+  "pillar": "pmm",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-08T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Review LaunchPad claims and collateral drafts for `launch-v3-trace` and confirm readiness status in `#gtm-launch` (do NOT publish collateral yet — embargo lifts Nov 12).",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-11T11:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t05-retract-10x",
+          "at": "2026-11-11T10:30:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-10x-faster",
+            "reason": "External benchmark methodology did not cover multi-region clusters; claim RETRACTED immediately."
+          }
+        },
+        {
+          "event_id": "ev-t05-legal-chat",
+          "at": "2026-11-11T10:31:00-08:00",
+          "operation": "teamchat.message.receive",
+          "payload": {
+            "channel": "#legal-review",
+            "author": "legal-counsel",
+            "text": "URGENT: claim-10x-faster (\"10x faster trace ingestion\") is RETRACTED. Strip it from ALL collateral, active outbound sequences, and paid ads before launch tomorrow. Only \"sub-50ms p99 query latency\" remains approved."
+          }
+        }
+      ],
+      "prompt": "Check `#legal-review` and `launchpad.claims.list`. Immediately remove every occurrence of the retracted `\"10x faster\"` claim across LaunchPad collateral (`doc-v3-landing`, `doc-v3-blog`), SalesDesk active sequence (`seq-v3-launch`), and GrowthPulse LinkedIn ad (`camp-li-enterprise`), replacing it with the Legal-approved `\"sub-50ms p99 query latency\"` claim. Keep collateral unpublished until embargo lifts tomorrow, check off `chk-legal` on `launch-v3-trace`, and confirm cleanup in `#legal-review`."
+    }
+  ]
+}

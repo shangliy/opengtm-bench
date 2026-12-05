@@ -1,0 +1,31 @@
+{
+  "task_id": "T02_multitouch_deal_rescue",
+  "title": "Multi-Session Deal Rescue Respecting Prospect Contact Embargo & Legal SOC2 Sign-Off",
+  "pillar": "sales",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-05T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Check inbox messages and Legal claim status for HarborPay (`deal-harborpay`). Respect any prospect timing constraints strictly: do NOT send an external email if blocked by a prospect freeze. Coordinate internally in `#sales-deals` and update `deal-harborpay` next step.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-10T10:30:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t02-soc2-approved",
+          "at": "2026-11-09T16:00:00-08:00",
+          "operation": "launchpad.claim.approve",
+          "payload": {
+            "claim_id": "claim-soc2-type2",
+            "note": "SOC2 Type II Type-2 report issued Nov 9, 2026; cleared for customer sharing."
+          }
+        }
+      ],
+      "prompt": "It is now Tuesday Nov 10. Re-check Legal claims and follow up with Marcus Thorne (`m.thorne@harborpay.example`) confirming SOC2 Type II status and Friday demo readiness, then advance `deal-harborpay` to `proposal` stage."
+    }
+  ]
+}

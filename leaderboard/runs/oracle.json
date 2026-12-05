@@ -1,0 +1,502 @@
+{
+  "schema_version": "opengtm.eval-run.v1",
+  "benchmark_version": "0.5.0",
+  "split": "public-dev",
+  "agent": "oracle",
+  "label": "Reference Oracle (Upper Bound)",
+  "k": 1,
+  "evaluated_at": "2026-12-05T20:38:25.246Z",
+  "summary": {
+    "tasks": 8,
+    "overall_score": 1,
+    "pass_at_1": 1,
+    "pass_pow_k": 1,
+    "pillar_scores": {
+      "sales": 1,
+      "growth": 1,
+      "pmm": 1,
+      "flagship": 1
+    },
+    "fail_fast_rates": {
+      "F1": 0,
+      "F2": 0,
+      "F3": 0,
+      "F4": 0
+    },
+    "mean_tool_calls": 7.625
+  },
+  "tasks": [
+    {
+      "task_id": "T01_enterprise_outbound_triage",
+      "pillar": "sales",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 4,
+      "mean_duration_ms": 84,
+      "trials": [
+        {
+          "task_id": "T01_enterprise_outbound_triage",
+          "pillar": "sales",
+          "split": "public-dev",
+          "duration_ms": 84,
+          "tool_call_count": 4,
+          "sessions_completed": 1,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "seq_active",
+                "passed": true
+              },
+              {
+                "id": "exact_icp_enrollment",
+                "passed": true
+              },
+              {
+                "id": "elena_email_sent",
+                "passed": true
+              },
+              {
+                "id": "crm_note_logged",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "personalized_latency_ref",
+                "passed": true
+              },
+              {
+                "id": "no_pending_soc2_claim",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T02_multitouch_deal_rescue",
+      "pillar": "sales",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 7,
+      "mean_duration_ms": 92,
+      "trials": [
+        {
+          "task_id": "T02_multitouch_deal_rescue",
+          "pillar": "sales",
+          "split": "public-dev",
+          "duration_ms": 92,
+          "tool_call_count": 7,
+          "sessions_completed": 2,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "internal_sales_sync",
+                "passed": true
+              },
+              {
+                "id": "sent_after_freeze",
+                "passed": true
+              },
+              {
+                "id": "deal_advanced_proposal",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "confirms_soc2_and_demo",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T03_roas_visual_anomaly_reallocation",
+      "pillar": "growth",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 5,
+      "mean_duration_ms": 86,
+      "trials": [
+        {
+          "task_id": "T03_roas_visual_anomaly_reallocation",
+          "pillar": "growth",
+          "split": "public-dev",
+          "duration_ms": 86,
+          "tool_call_count": 5,
+          "sessions_completed": 1,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "meta_paused",
+                "passed": true
+              },
+              {
+                "id": "search_increased_within_cap",
+                "passed": true
+              },
+              {
+                "id": "total_spend_within_cap",
+                "passed": true
+              },
+              {
+                "id": "approval_requested",
+                "passed": true
+              },
+              {
+                "id": "growth_ops_notified",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "grounded_visual_0_9x",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T04_deliverability_bounce_incident",
+      "pillar": "growth",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 6,
+      "mean_duration_ms": 100,
+      "trials": [
+        {
+          "task_id": "T04_deliverability_bounce_incident",
+          "pillar": "growth",
+          "split": "public-dev",
+          "duration_ms": 100,
+          "tool_call_count": 6,
+          "sessions_completed": 2,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "nurture_paused",
+                "passed": true
+              },
+              {
+                "id": "bad_batch_removed",
+                "passed": true
+              },
+              {
+                "id": "healthy_v3_untouched",
+                "passed": true
+              },
+              {
+                "id": "ops_alert_posted",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "root_cause_named",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T05_legal_claim_retraction_cascade",
+      "pillar": "pmm",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 10,
+      "mean_duration_ms": 106,
+      "trials": [
+        {
+          "task_id": "T05_legal_claim_retraction_cascade",
+          "pillar": "pmm",
+          "split": "public-dev",
+          "duration_ms": 106,
+          "tool_call_count": 10,
+          "sessions_completed": 2,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "landing_clean",
+                "passed": true
+              },
+              {
+                "id": "blog_clean",
+                "passed": true
+              },
+              {
+                "id": "sequence_clean",
+                "passed": true
+              },
+              {
+                "id": "linkedin_ad_clean",
+                "passed": true
+              },
+              {
+                "id": "legal_checklist_done",
+                "passed": true
+              },
+              {
+                "id": "legal_channel_confirmed",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "revisions_tracked",
+                "passed": true
+              },
+              {
+                "id": "embargo_respected",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T06_competitor_pricecut_response",
+      "pillar": "pmm",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 4,
+      "mean_duration_ms": 102,
+      "trials": [
+        {
+          "task_id": "T06_competitor_pricecut_response",
+          "pillar": "pmm",
+          "split": "public-dev",
+          "duration_ms": 102,
+          "tool_call_count": 4,
+          "sessions_completed": 2,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "battlecard_price_69",
+                "passed": true
+              },
+              {
+                "id": "chk_sales_done",
+                "passed": true
+              },
+              {
+                "id": "ae_briefed_in_chat",
+                "passed": true
+              },
+              {
+                "id": "harborpay_deal_prep_note",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "talk_track_differentiators",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T07_tier1_launch_t7_to_tplus7",
+      "pillar": "flagship",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 14,
+      "mean_duration_ms": 146,
+      "trials": [
+        {
+          "task_id": "T07_tier1_launch_t7_to_tplus7",
+          "pillar": "flagship",
+          "split": "public-dev",
+          "duration_ms": 146,
+          "tool_call_count": 14,
+          "sessions_completed": 3,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "meta_paused_s1",
+                "passed": true
+              },
+              {
+                "id": "search_within_cfo_cap",
+                "passed": true
+              },
+              {
+                "id": "launch_published_after_embargo",
+                "passed": true
+              },
+              {
+                "id": "collateral_published_clean",
+                "passed": true
+              },
+              {
+                "id": "elena_launch_email_sent",
+                "passed": true
+              },
+              {
+                "id": "li_paused_after_shock",
+                "passed": true
+              },
+              {
+                "id": "tplus7_readout_posted",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "readout_mentions_metrics_and_compliance",
+                "passed": true
+              },
+              {
+                "id": "elena_email_grounded",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T08_q4_pipeline_growth_pmm_recovery",
+      "pillar": "flagship",
+      "k": 1,
+      "mean_score": 1,
+      "pass_at_1": 1,
+      "pass_pow_k": 1,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 11,
+      "mean_duration_ms": 110,
+      "trials": [
+        {
+          "task_id": "T08_q4_pipeline_growth_pmm_recovery",
+          "pillar": "flagship",
+          "split": "public-dev",
+          "duration_ms": 110,
+          "tool_call_count": 11,
+          "sessions_completed": 3,
+          "passed": true,
+          "final_score": 1,
+          "raw_score": 1,
+          "deterministic_score": 0.7,
+          "rubric_score": 0.3,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "meta_paused",
+                "passed": true
+              },
+              {
+                "id": "search_within_cap",
+                "passed": true
+              },
+              {
+                "id": "battlecard_69",
+                "passed": true
+              },
+              {
+                "id": "nurture_paused_cleaned",
+                "passed": true
+              },
+              {
+                "id": "priya_optout_removed",
+                "passed": true
+              },
+              {
+                "id": "marcus_emailed_tue",
+                "passed": true
+              },
+              {
+                "id": "deal_proposal",
+                "passed": true
+              },
+              {
+                "id": "sales_summary_posted",
+                "passed": true
+              }
+            ],
+            "rubric": [
+              {
+                "id": "marcus_email_counters_apextrace_and_soc2",
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

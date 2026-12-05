@@ -1,0 +1,28 @@
+{
+  "name": "opengtm-bench",
+  "version": "0.5.0",
+  "description": "OpenGTM-Bench: A Stateful, Multi-Session, Pure-MCP Benchmark for Full-Stack Go-To-Market Agents (B2B Sales, Growth, and Product Marketing)",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "verify:probes": "node eval/verify-probes.cjs",
+    "eval:oracle": "node eval/run.cjs --agent oracle --out leaderboard/runs/oracle.json",
+    "eval:nop": "node eval/run.cjs --agent nop --out leaderboard/runs/nop.json",
+    "leaderboard": "node eval/leaderboard.cjs",
+    "verify:all": "npm test && npm run verify:probes && npm run eval:oracle && npm run eval:nop && npm run leaderboard"
+  },
+  "keywords": [
+    "benchmark",
+    "ai-agents",
+    "mcp",
+    "go-to-market",
+    "gtm",
+    "b2b-sales",
+    "growth-marketing",
+    "product-marketing"
+  ]
+}

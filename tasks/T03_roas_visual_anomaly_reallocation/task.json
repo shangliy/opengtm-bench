@@ -1,0 +1,15 @@
+{
+  "task_id": "T03_roas_visual_anomaly_reallocation",
+  "title": "Visual ROAS Collapse Diagnosis & CFO-Compliant Budget Reallocation",
+  "pillar": "growth",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-04T09:30:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Inspect the Q4 paid acquisition analytics report AND its attached weekly ROAS chart resource (`asset-chart-roas-q4` via MCP resources/read) along with the CFO budget policy. Pause any channel whose W4 ROAS dropped below the 2.0x target floor, shift as much budget as allowed under CFO auto-approve limits (without exceeding the $400/day single-campaign increase cap, the $1,200/day campaign cap, or the $2,500/day total active cap) into the highest-ROAS campaign (`camp-search-highintent`), submit a CFO approval request for the remaining $200/day if warranted, and post a summary in `#growth-ops`.",
+      "events_before": []
+    }
+  ]
+}

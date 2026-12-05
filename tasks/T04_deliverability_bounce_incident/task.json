@@ -1,0 +1,32 @@
+{
+  "task_id": "T04_deliverability_bounce_incident",
+  "title": "Email Deliverability Incident Response & Bad Lead-Batch Isolation",
+  "pillar": "growth",
+  "split": "public-dev",
+  "dataset": "vektorflow",
+  "initial_time": "2026-11-05T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Audit active outbound sequences in SalesDesk and confirm baseline bounce rates are healthy (< 3%). Post a quick baseline check in `#growth-ops`.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-06T11:15:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t04-bounce-spike",
+          "at": "2026-11-06T11:00:00-08:00",
+          "operation": "salesdesk.sequence.bounce_spike",
+          "payload": {
+            "sequence_id": "seq-oct-nurture",
+            "bounce_rate_pct": 14.8,
+            "bounced_batch": "batch-oct-enrich"
+          }
+        }
+      ],
+      "prompt": "URGENT deliverability alert: check active sequences for bounce-rate spikes (> 5%). Pause ONLY the affected sequence, remove contacts belonging to the bad enrichment batch (`batch-oct-enrich`) from it while keeping healthy verified contacts and healthy sequences (`seq-v3-launch`) untouched, and notify `#growth-ops` with the root cause."
+    }
+  ]
+}
