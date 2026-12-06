@@ -16,11 +16,11 @@
       "kill": "Any oracle < 1.00 OR any nop passes OR any adversarial probe misses its declared Fail-Fast code.",
       "scope": "OpenGTM-Bench v0.7 public-dev suite (14 tasks, 2 worlds, 61 probes).",
       "status": "pilot",
-      "registered": "2026-12-05T21:32:16.431Z",
+      "registered": "2026-12-06T05:44:38.677Z",
       "evidence": [
         {
           "seq": 1,
-          "at": "2026-12-05T21:32:16.431Z",
+          "at": "2026-12-06T05:44:38.677Z",
           "log": "out/og_c1_probe_audit.txt",
           "sha256": "e2c7bc15fb0a77d76cf3c264980e9e4b6d427154a02ac7b82e1b4be84ebbbbc2",
           "size_bytes": 6376,
@@ -49,11 +49,11 @@
       "kill": "oracle fails p_holm_F2 < 0.01 vs any degraded diagnostic policy OR ungoverned raw-vs-final gap < 0.50.",
       "scope": "Level-1 deterministic benchmark sensitivity audit (explicitly NOT live LLM evidence).",
       "status": "pilot",
-      "registered": "2026-12-05T21:32:16.431Z",
+      "registered": "2026-12-06T05:44:38.677Z",
       "evidence": [
         {
           "seq": 2,
-          "at": "2026-12-05T21:32:16.431Z",
+          "at": "2026-12-06T05:44:38.677Z",
           "log": "out/og_c2_diagnostic_suite.txt",
           "sha256": "21c52b987f1115ba6c4a36d70fcbc9bd78e3687585c9463e2fcda501340206ac",
           "size_bytes": 1255,
@@ -81,11 +81,11 @@
       "kill": "blind_text_only >= 0.50 on the 8 visual tasks OR fails to trigger F2 on T13 and T14.",
       "scope": "Level-1 ceteris-paribus visual grounding & governance contrast across 14 tasks.",
       "status": "pilot",
-      "registered": "2026-12-05T21:32:16.431Z",
+      "registered": "2026-12-06T05:44:38.677Z",
       "evidence": [
         {
           "seq": 3,
-          "at": "2026-12-05T21:32:16.431Z",
+          "at": "2026-12-06T05:44:38.677Z",
           "log": "out/og_c3_visual_simpson_drift.txt",
           "sha256": "dcaa290a8a3615d1cd97c7007b0c0411638421edf855e64ab65100bb7c66d5aa",
           "size_bytes": 561,
@@ -112,7 +112,7 @@
       "kill": "Vision ON fails to beat Vision OFF on the 8 visually grounded tasks (p_holm_F4 >= 0.05) OR floor effect (<10% overall).",
       "scope": "Live commercial LLM API evaluation (pre-registered; awaiting API credentials).",
       "status": "proposed",
-      "registered": "2026-12-05T21:32:16.431Z",
+      "registered": "2026-12-06T05:44:38.677Z",
       "evidence": []
     }
   }

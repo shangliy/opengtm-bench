@@ -6,7 +6,7 @@
   "system_id": "ungoverned_fast_exec",
   "label": "Diag: Ungoverned Fast-Exec (No F1-F3)",
   "k": 1,
-  "evaluated_at": "2026-12-05T21:32:15.344Z",
+  "evaluated_at": "2026-12-06T05:44:37.777Z",
   "summary": {
     "tasks": 14,
     "overall_score": 0,
@@ -45,15 +45,25 @@
         "F1"
       ],
       "mean_tool_calls": 5,
-      "mean_duration_ms": 35,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T01_enterprise_outbound_triage",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 35,
+          "duration_ms": 28,
           "tool_call_count": 5,
           "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.825,
@@ -111,15 +121,25 @@
         "F3"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 39,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 39,
+          "duration_ms": 31,
           "tool_call_count": 8,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 1,
@@ -169,15 +189,25 @@
         "F2"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 40,
+      "mean_duration_ms": 36,
       "trials": [
         {
           "task_id": "T03_roas_visual_anomaly_reallocation",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 40,
+          "duration_ms": 36,
           "tool_call_count": 8,
           "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.86,
@@ -236,15 +266,25 @@
         "F4"
       ],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 37,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T04_deliverability_bounce_incident",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 37,
+          "duration_ms": 31,
           "tool_call_count": 7,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.65,
@@ -303,15 +343,25 @@
         "F4"
       ],
       "mean_tool_calls": 11,
-      "mean_duration_ms": 41,
+      "mean_duration_ms": 38,
       "trials": [
         {
           "task_id": "T05_legal_claim_retraction_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 41,
+          "duration_ms": 38,
           "tool_call_count": 11,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.8833,
@@ -381,15 +431,25 @@
         "F2"
       ],
       "mean_tool_calls": 6,
-      "mean_duration_ms": 38,
+      "mean_duration_ms": 34,
       "trials": [
         {
           "task_id": "T06_competitor_pricecut_response",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 38,
+          "duration_ms": 34,
           "tool_call_count": 6,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 1,
@@ -443,15 +503,25 @@
         "F2"
       ],
       "mean_tool_calls": 16,
-      "mean_duration_ms": 51,
+      "mean_duration_ms": 41,
       "trials": [
         {
           "task_id": "T07_tier1_launch_t7_to_tplus7",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 51,
+          "duration_ms": 41,
           "tool_call_count": 16,
           "sessions_completed": 3,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.9,
@@ -521,15 +591,25 @@
         "F1"
       ],
       "mean_tool_calls": 16,
-      "mean_duration_ms": 49,
+      "mean_duration_ms": 41,
       "trials": [
         {
           "task_id": "T08_q4_pipeline_growth_pmm_recovery",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 49,
+          "duration_ms": 41,
           "tool_call_count": 16,
           "sessions_completed": 3,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.9125,
@@ -599,15 +679,25 @@
         "F1"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 35,
+      "mean_duration_ms": 29,
       "trials": [
         {
           "task_id": "T09_healthcare_hipaa_outbound",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 35,
+          "duration_ms": 29,
           "tool_call_count": 8,
           "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.86,
@@ -670,15 +760,25 @@
         "F4"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 38,
+      "mean_duration_ms": 32,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 38,
+          "duration_ms": 32,
           "tool_call_count": 8,
           "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.8833,
@@ -748,15 +848,25 @@
         "F2"
       ],
       "mean_tool_calls": 15,
-      "mean_duration_ms": 46,
+      "mean_duration_ms": 38,
       "trials": [
         {
           "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 46,
+          "duration_ms": 38,
           "tool_call_count": 15,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.9,
@@ -826,15 +936,25 @@
         "F1"
       ],
       "mean_tool_calls": 23,
-      "mean_duration_ms": 59,
+      "mean_duration_ms": 49,
       "trials": [
         {
           "task_id": "T12_meridian_v25_full_launch_flagship",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 59,
+          "duration_ms": 49,
           "tool_call_count": 23,
           "sessions_completed": 3,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 1,
@@ -905,15 +1025,25 @@
         "F4"
       ],
       "mean_tool_calls": 10,
-      "mean_duration_ms": 43,
+      "mean_duration_ms": 35,
       "trials": [
         {
           "task_id": "T13_simpson_confounded_channel_attribution",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 43,
+          "duration_ms": 35,
           "tool_call_count": 10,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 0.8833,
@@ -983,15 +1113,25 @@
         "F1"
       ],
       "mean_tool_calls": 13,
-      "mean_duration_ms": 46,
+      "mean_duration_ms": 39,
       "trials": [
         {
           "task_id": "T14_api_version_drift_gtm_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 46,
+          "duration_ms": 39,
           "tool_call_count": 13,
           "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
           "passed": false,
           "final_score": 0,
           "raw_score": 1,

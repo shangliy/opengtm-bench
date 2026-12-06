@@ -21,12 +21,15 @@ function main() {
     a.label.localeCompare(b.label)
   );
 
-  fs.writeFileSync(path.join(OUT_DIR, 'results.json'), JSON.stringify({
+  const resultsPayload = JSON.stringify({
     schema_version: 'opengtm.leaderboard.v1',
     benchmark_version: '0.7.0',
     generated_at: new Date().toISOString(),
     entries: entries.map((e, idx) => ({ rank: idx + 1, label: e.label, agent: e.agent, split: e.split, k: e.k, evaluated_at: e.evaluated_at, summary: e.summary })),
-  }, null, 2) + '\n');
+  }, null, 2) + '\n';
+  fs.writeFileSync(path.join(OUT_DIR, 'results.json'), resultsPayload);
+  fs.mkdirSync(path.join(ROOT, 'docs'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'docs', 'leaderboard-data.json'), resultsPayload);
 
   const lines = [
     '# OpenGTM-Bench Public Leaderboard (`v0.7` — `public-dev` Split)',

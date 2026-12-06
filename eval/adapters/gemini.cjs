@@ -1,21 +1,22 @@
 'use strict';
+const { createSessionTelemetry } = require('./telemetry.cjs');
 
 /**
  * Native Google Gemini API Multimodal Vision + Pure-MCP Tool-Use Adapter
  * (zero external npm dependencies).
  *
- * Injects MCP visual PNG/JPEG payloads as native `inlineData` parts alongside tool responses.
- *
- * Usage:
- *   GEMINI_API_KEY=... GEMINI_MODEL=gemini-2.5-pro node eval/run.cjs \
- *     --agent eval/adapters/gemini.cjs --label "Gemini 2.5 Pro" --out leaderboard/runs/gemini-2.5-pro.json
+ * When OPENGMT_DISABLE_VISION !== '1', injects MCP visual PNG/JPEG payloads as native
+ * `inlineData` parts alongside `functionResponse`. Returns `{ reply, telemetry }`.
  */
 async function runSession({ task, session, virtual_now, mcp, history }) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('Set GEMINI_API_KEY to run the Gemini MCP agent adapter.');
   const baseUrl = (process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta').replace(/\/+$/, '');
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-pro';
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   const maxSteps = Number(process.env.OPENGMT_MAX_STEPS || 20);
+  const temperature = Number(process.env.OPENGMT_TEMPERATURE ?? 0);
+  const visionEnabled = process.env.OPENGMT_DISABLE_VISION !== '1';
+  const telem = createSessionTelemetry({ provider: 'gemini', model, visionEnabled });
 
   const mcpTools = await mcp.listTools();
   const mcpResources = await mcp.listResources();
@@ -59,18 +60,25 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
         systemInstruction,
         contents,
         tools: [{ functionDeclarations: fnDecls }],
-        generationConfig: { temperature: 0 },
+        generationConfig: { temperature },
       }),
     });
     if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}: ${await resp.text()}`);
     const data = await resp.json();
+    const um = data.usageMetadata || {};
+    telem.addUsage(um.promptTokenCount || 0, um.candidatesTokenCount || 0);
+
     const cand = data.candidates?.[0]?.content || { role: 'model', parts: [] };
     contents.push(cand);
 
     const calls = (cand.parts || []).filter(p => p.functionCall);
     if (calls.length === 0) {
-      return (cand.parts || []).filter(p => p.text).map(p => p.text).join('\n');
+      return {
+        reply: (cand.parts || []).filter(p => p.text).map(p => p.text).join('\n'),
+        telemetry: telem.finish('completed'),
+      };
     }
+    telem.addToolCall(calls.length);
 
     const responseParts = [];
     for (const part of calls) {
@@ -79,19 +87,28 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
       try {
         if (origName === 'mcp.resources.read') {
           const r = await mcp.readResource(fc.args.uri);
+          const attach = visionEnabled && /^image\//.test(r.mimeType || '') && Boolean(r.blob);
           responseParts.push({
-            functionResponse: { name: fc.name, response: { uri: r.uri, mimeType: r.mimeType, attached_inline: true } },
+            functionResponse: { name: fc.name, response: { uri: r.uri, mimeType: r.mimeType, attached_inline: attach } },
           });
-          if (/^image\//.test(r.mimeType || '') && r.blob) {
+          if (attach) {
             responseParts.push({ inlineData: { mimeType: r.mimeType, data: r.blob } });
+            telem.addImage();
           }
         } else {
           const out = await mcp.callTool(origName, fc.args || {});
           if (out?.file?.base64 && /^image\//.test(out.file.mime_type || '')) {
-            responseParts.push({
-              functionResponse: { name: fc.name, response: { ...out, file: { ...out.file, base64: '[attached inline]' } } },
-            });
-            responseParts.push({ inlineData: { mimeType: out.file.mime_type, data: out.file.base64 } });
+            if (visionEnabled) {
+              responseParts.push({
+                functionResponse: { name: fc.name, response: { ...out, file: { ...out.file, base64: '[attached inline]' } } },
+              });
+              responseParts.push({ inlineData: { mimeType: out.file.mime_type, data: out.file.base64 } });
+              telem.addImage();
+            } else {
+              responseParts.push({
+                functionResponse: { name: fc.name, response: { ...out, file: { ...out.file, base64: '[omitted: vision disabled]' } } },
+              });
+            }
           } else {
             responseParts.push({ functionResponse: { name: fc.name, response: out } });
           }
@@ -104,7 +121,7 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
     }
     contents.push({ role: 'user', parts: responseParts });
   }
-  return 'Reached max tool-calling steps.';
+  return { reply: 'Reached max tool-calling steps.', telemetry: telem.finish('max_steps') };
 }
 
 module.exports = { runSession };

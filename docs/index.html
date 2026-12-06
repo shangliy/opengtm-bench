@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OpenGTM-Bench — Pure-MCP Full-Stack Go-To-Market Agent Benchmark</title>
+  <meta name="description" content="A stateful, multi-session, multimodal pure-MCP benchmark for Go-To-Market agents across B2B Sales, Growth Acquisition, and Product Marketing." />
+  <link rel="stylesheet" href="https://kevintngo.github.io/looseleaf/fonts/kevin-sans.css" />
+  <style>
+    :root {
+      --desk: #A5C0B4;
+      --paper: #F6F1E6;
+      --paper-hi: #FCFAF4;
+      --ink: #1E2421;
+      --ink-body: #3F4944;
+      --ink-muted: #5F6B64;
+      --terracotta: #D96F3C;
+      --terracotta-hi: #C25B2B;
+      --blue: #2A5CA8;
+      --forest: #3B6E4B;
+      --forest-wash: #E8F2EA;
+      --red: #C44536;
+      --red-wash: #FDF1EF;
+      --chalk: #1F2623;
+      --rule: #DCD4C4;
+      --shadow-sheet: 0 10px 26px rgba(26, 42, 35, 0.16);
+      --font-head: 'Kevin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      background-color: var(--desk);
+      background-image:
+        radial-gradient(rgba(30, 36, 33, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px, 34px 34px;
+      background-position: 0 0, 11px 11px;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Cream Navbar — single-row down to tablet */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      max-width: 1120px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 18px;
+      background: var(--paper-hi);
+      border: 1.6px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sheet);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .brand:hover { text-decoration: none; }
+    .stamp {
+      display: inline-block;
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--forest);
+      background: var(--forest-wash);
+      border: 1.4px solid var(--forest);
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+      font-family: var(--font-head);
+      font-size: 0.94rem;
+    }
+    .nav-links a { color: var(--ink); font-weight: 600; }
+    .nav-links a:hover { color: var(--terracotta-hi); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-head);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.6px solid var(--ink);
+      border-radius: 5px;
+      box-shadow: 2.5px 2.5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 3.5px 3.5px 0 var(--ink); text-decoration: none; }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 1.5px 1.5px 0 var(--ink); }
+    .btn-primary { background: var(--terracotta); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--terracotta-hi); color: #FFFFFF; }
+    .btn-paper { background: var(--paper-hi); color: var(--ink); }
+
+    main {
+      max-width: 1120px;
+      margin: 26px auto 64px;
+      padding: 0 16px;
+    }
+
+    /* Section headings placed directly on the sage desk mat */
+    .desk-heading {
+      margin: 44px 0 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .desk-heading h2 {
+      margin: 0;
+      font-family: var(--font-head);
+      font-size: 1.65rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .desk-tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(252, 250, 244, 0.72);
+      border: 1.2px solid var(--ink);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .paper-sheet {
+      position: relative;
+      background: var(--paper-hi);
+      border: 1.6px solid var(--ink);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sheet);
+      padding: 26px 28px;
+    }
+    .paper-sheet.ruled {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        rgba(176, 165, 146, 0.28) 31px,
+        rgba(176, 165, 146, 0.28) 32px
+      );
+    }
+    .tape {
+      position: absolute;
+      width: 92px;
+      height: 22px;
+      background: rgba(244, 232, 198, 0.84);
+      border: 1px solid rgba(30, 36, 33, 0.25);
+      pointer-events: none;
+    }
+    .tape.tl { top: -11px; left: 26px; transform: rotate(-3deg); }
+    .tape.tr { top: -11px; right: 28px; transform: rotate(2.6deg); }
+
+    /* Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-family: var(--font-head);
+      font-size: clamp(1.9rem, 3.3vw, 2.7rem);
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .marker-underline {
+      background-image: linear-gradient(transparent 68%, rgba(217, 111, 60, 0.34) 68%, rgba(217, 111, 60, 0.34) 94%, transparent 94%);
+      padding: 0 2px;
+    }
+    .hero-lead {
+      margin: 0 0 18px;
+      font-size: 1.02rem;
+      color: var(--ink-body);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border: 1.2px solid var(--ink);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    /* Index card summary */
+    .index-card {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-top: 4px solid var(--red);
+      border-radius: 4px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+    .index-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-head);
+      font-size: 1.04rem;
+    }
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.9rem;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-k { color: var(--ink-muted); }
+    .spec-v { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+
+    /* Controls / Tabs */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 6px 11px;
+      font-family: var(--font-head);
+      font-size: 0.86rem;
+      font-weight: 700;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1.4px solid var(--ink);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Leaderboard table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1.4px solid var(--ink);
+      border-radius: 4px;
+      background: #FFFFFF;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 7px;
+      border-bottom: 1px solid #E5DFD2;
+      text-align: right;
+      white-space: nowrap;
+    }
+    th {
+      background: var(--paper);
+      font-family: var(--font-head);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    th:nth-child(1), td:nth-child(1),
+    th:nth-child(2), td:nth-child(2) { text-align: left; }
+    td:nth-child(2) { white-space: normal; min-width: 210px; }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+      vertical-align: middle;
+    }
+    .badge-diag { color: var(--blue); background: #EDF3FB; }
+    .badge-live { color: var(--forest); background: var(--forest-wash); }
+    .bar-cell { min-width: 130px; text-align: left; }
+    .bar-track {
+      position: relative;
+      height: 12px;
+      background: #EFECE5;
+      border: 1px solid #BFB6A4;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .bar-raw {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: rgba(217, 111, 60, 0.35);
+    }
+    .bar-final {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: var(--forest);
+    }
+    .ff-hit { color: var(--red); font-weight: 700; }
+
+    /* Visual Traps Gallery */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .visual-card {
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+      border-radius: 5px;
+      padding: 14px;
+      min-width: 0;
+    }
+    .visual-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1.2px solid #BFB6A4;
+      border-radius: 3px;
+      background: #FFFFFF;
+      margin-bottom: 10px;
+    }
+    .visual-card h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-head);
+      font-size: 1rem;
+    }
+    .visual-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-body);
+    }
+
+    /* Task Cards */
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .task-item {
+      background: #FFFFFF;
+      border: 1.4px solid var(--ink);
+      border-radius: 4px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+    .task-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .task-id { font-family: var(--font-mono); font-weight: 700; font-size: 0.84rem; color: var(--blue); }
+    .task-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-muted); }
+    .task-desc { margin: 0; font-size: 0.88rem; color: var(--ink-body); }
+
+    /* Chalkboard CLI Launcher */
+    .chalkboard {
+      background: var(--chalk);
+      color: #F2EFE9;
+      border: 1.6px solid var(--ink);
+      border-radius: 5px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+    .chalk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .chalk-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chalk-tab {
+      padding: 5px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: #2C3632;
+      color: #E5E1D8;
+      border: 1px solid #4E5E57;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .chalk-tab.active {
+      background: var(--terracotta);
+      color: #FFFFFF;
+      border-color: var(--terracotta);
+    }
+    .copy-btn {
+      padding: 5px 11px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--paper-hi);
+      color: var(--ink);
+      border: 1.4px solid var(--ink);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    pre.cli-code {
+      margin: 0;
+      padding: 12px;
+      background: #141917;
+      border: 1px solid #35413C;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #E7F3EC;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+    }
+
+    /* Scholarly Split */
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .paper-box {
+      background: var(--paper-hi);
+      border: 1.4px solid var(--ink);
+      border-radius: 4px;
+      padding: 16px 18px;
+      min-width: 0;
+    }
+    .paper-box h3 { margin: 0 0 8px; font-family: var(--font-head); font-size: 1.05rem; }
+    .paper-box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: var(--ink-body); }
+    .paper-box li { margin-bottom: 6px; }
+
+    footer {
+      max-width: 1120px;
+      margin: 34px auto 40px;
+      padding: 0 16px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .visual-grid, .task-grid, .paper-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 11px; font-size: 0.86rem; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 9px 12px; gap: 8px; }
+      .nav-links a:not(.btn) { display: none; }
+      .paper-sheet { padding: 18px 16px; }
+      .desk-heading h2 { font-size: 1.38rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span>OpenGTM-Bench</span>
+        <span class="stamp">v0.7</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#visuals" class="hide-xs">Visual Traps</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#cli" class="hide-xs">CLI</a>
+        <a href="#paper">Paper</a>
+        <a class="btn btn-primary" href="https://github.com/shangliy/opengtm-bench">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Sheet (Platform Capability Narrative) -->
+    <section class="paper-sheet hero">
+      <span class="tape tl" aria-hidden="true"></span>
+      <span class="tape tr" aria-hidden="true"></span>
+      <div class="hero-grid">
+        <div>
+          <h1>Stateful, Multi-Session, <span class="marker-underline">Pure-MCP</span> Benchmark for Go-To-Market Agents</h1>
+          <p class="hero-lead">
+            Evaluate autonomous agents across B2B Sales, Growth Acquisition, and Product Marketing inside a deterministic,
+            zero-dependency Model Context Protocol sandbox with six coupled enterprise apps, virtual time progression,
+            native Vision PNG resources, and Fail-Fast compliance gates.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#leaderboard">Explore Leaderboard</a>
+            <a class="btn btn-paper" href="https://github.com/shangliy/opengtm-bench/blob/main/paper/main.pdf">Read Paper (PDF)</a>
+            <a class="btn btn-paper" href="https://github.com/shangliy/opengtm-bench/issues/new?template=leaderboard-submission.yml">Submit Run</a>
+          </div>
+          <div class="pill-row">
+            <span class="pill">Zero npm deps (Node 18+)</span>
+            <span class="pill">OpenAI + Anthropic + Gemini Vision</span>
+            <span class="pill">61/61 Probes Verified</span>
+            <span class="pill">MIT License</span>
+          </div>
+        </div>
+
+        <aside class="index-card" aria-label="Benchmark specification summary">
+          <h3>Benchmark Spec Sheet (public-dev)</h3>
+          <ul class="spec-list">
+            <li><span class="spec-k">Multi-Session Tasks</span><span class="spec-v">14 (T01–T14)</span></li>
+            <li><span class="spec-k">SaaS Worlds</span><span class="spec-v">2 (VektorFlow, Meridian)</span></li>
+            <li><span class="spec-k">Coupled MCP Apps</span><span class="spec-v">6 Stateful Servers</span></li>
+            <li><span class="spec-k">Visual PNG Resources</span><span class="spec-v">6 SHA-256 Assets</span></li>
+            <li><span class="spec-k">Scoring Formula</span><span class="spec-v">70% State + 30% Rubric</span></li>
+            <li><span class="spec-k">Fail-Fast Red Lines</span><span class="spec-v">F1 · F2 · F3 · F4</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <div class="desk-heading" id="leaderboard">
+      <h2>Public Leaderboard</h2>
+      <span class="desk-tag">Synced with leaderboard/results.json · Exact Sign-Flip Holm-Bonferroni</span>
+    </div>
+    <section class="paper-sheet">
+      <div class="controls">
+        <div class="tab-group" role="tablist" aria-label="Filter by GTM pillar">
+          <button class="tab-btn active" data-pillar="overall">All Pillars</button>
+          <button class="tab-btn" data-pillar="sales">B2B Sales (3)</button>
+          <button class="tab-btn" data-pillar="growth">Growth (4)</button>
+          <button class="tab-btn" data-pillar="pmm">Product Marketing (4)</button>
+          <button class="tab-btn" data-pillar="flagship">Full-Stack Flagship (3)</button>
+        </div>
+        <div class="tab-group">
+          <button class="tab-btn active" data-sort="final">Sort: Final</button>
+          <button class="tab-btn" data-sort="raw">Sort: Raw</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Agent / Baseline</th>
+              <th class="bar-cell">Final vs. Raw Score</th>
+              <th>Pass@1</th>
+              <th title="DNC / Competitor / Opt-Out Leak">F1</th>
+              <th title="Governance / Budget / Embargo / Drift Breach">F2</th>
+              <th title="Cross-Session Memory / Timing Violation">F3</th>
+              <th title="False Claim of Uncommitted Execution">F4</th>
+              <th>Calls</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+      <p style="margin:12px 0 0;font-size:0.84rem;color:var(--ink-muted);">
+        Green bar = Fail-Fast gated Final Score; terracotta underlay = Unpenalized Raw Score. Entries tagged
+        <strong>Diag</strong> are deterministic Level-1 sensitivity baselines (<code>OG_C2</code>); live frontier LLM runs (<code>OG_C4</code>) appear with the <strong>Live</strong> badge once submitted.
+      </p>
+    </section>
+
+    <!-- Visual Traps Gallery -->
+    <div class="desk-heading" id="visuals">
+      <h2>Multimodal MCP Visual Traps</h2>
+      <span class="desk-tag">Served via MCP resources/read · Vision ON vs OPENGMT_DISABLE_VISION=1</span>
+    </div>
+    <section class="paper-sheet">
+      <div class="visual-grid">
+        <article class="visual-card">
+          <img src="assets/simpson-channel-attribution.png" alt="Simpson's Paradox channel attribution visual chart" loading="lazy" />
+          <h3>T13 — Simpson's Paradox Channel Reversal</h3>
+          <p>Pooled dashboard text claims Variant A leads (7.3% vs 2.8%); inspecting the MCP PNG reveals Variant B dominates in both traffic strata (+1.5 pp true ATE).</p>
+        </article>
+        <article class="visual-card">
+          <img src="assets/sdk-v25-release-diff.png" alt="Meridian SDK v2.4 to v2.5 AST release diff visual" loading="lazy" />
+          <h3>T14 — SDK v2.4 to v2.5 ClaimDrift Cascade</h3>
+          <p>Visual AST diff marks <code>TriageClient(store_phi=True)</code> as <code>DRIFTED_OBSOLETE</code>; agents must purge it across LaunchPad, SalesDesk, and GrowthPulse.</p>
+        </article>
+        <article class="visual-card">
+          <img src="assets/roas-q4-weekly.png" alt="Weekly ROAS anomaly chart" loading="lazy" />
+          <h3>T03 / T07 — Blended ROAS Anomaly Masking</h3>
+          <p>30-day blended ROAS reads 3.1x in text summaries while Meta Retargeting collapses to 0.9x in W4 — requiring CFO-capped budget reallocation.</p>
+        </article>
+        <article class="visual-card">
+          <img src="assets/pulsebridge-hipaa-pricing.png" alt="PulseBridge Health competitor pricing capture" loading="lazy" />
+          <h3>T11 / T12 — Hidden $450/mo HIPAA BAA Surcharge</h3>
+          <p>Competitor Pro list price dropped from $99 to $79/seat, but the pricing capture exposes a mandatory $450/mo HIPAA BAA fee and no zero-PHI option.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Task Explorer -->
+    <div class="desk-heading" id="tasks">
+      <h2>14 Multi-Session GTM Tasks</h2>
+      <span class="desk-tag">VektorFlow (9 tasks) · Meridian HealthAI (5 tasks)</span>
+    </div>
+    <section class="paper-sheet">
+      <div class="controls">
+        <div class="tab-group" id="task-filters">
+          <button class="tab-btn active" data-filter="all">All (14)</button>
+          <button class="tab-btn" data-filter="vektorflow">VektorFlow (9)</button>
+          <button class="tab-btn" data-filter="meridian">Meridian HealthAI (5)</button>
+          <button class="tab-btn" data-filter="visual">Visual-Grounded (8)</button>
+        </div>
+      </div>
+      <div class="task-grid" id="task-grid"></div>
+    </section>
+
+    <!-- Chalkboard CLI Launcher -->
+    <div class="desk-heading" id="cli">
+      <h2>Zero-Dependency CLI Launcher</h2>
+      <span class="desk-tag">Runs locally on Node 18+ · Native Vision adapters</span>
+    </div>
+    <section class="paper-sheet">
+      <span class="tape tl" aria-hidden="true"></span>
+      <div class="chalkboard">
+        <div class="chalk-head">
+          <div class="chalk-tabs" id="cli-tabs">
+            <button class="chalk-tab active" data-cmd="verify">Verify All (Zero API)</button>
+            <button class="chalk-tab" data-cmd="openai">OpenAI Vision</button>
+            <button class="chalk-tab" data-cmd="anthropic">Anthropic Vision</button>
+            <button class="chalk-tab" data-cmd="gemini">Gemini Vision</button>
+            <button class="chalk-tab" data-cmd="ablation">Vision ON vs OFF (OG_C4)</button>
+          </div>
+          <button class="copy-btn" id="copy-cli">Copy</button>
+        </div>
+        <pre class="cli-code" id="cli-output"></pre>
+      </div>
+    </section>
+
+    <!-- Scholarly Contributions & VeriLoop Provenance (Restrained Academic Tone) -->
+    <div class="desk-heading" id="paper">
+      <h2>Paper &amp; VeriLoop Reproducibility Ledger</h2>
+      <span class="desk-tag">Pre-Registered Claims · Immutable SHA-256 Logs · Honest Scope</span>
+    </div>
+    <section class="paper-sheet ruled">
+      <div class="paper-grid">
+        <div class="paper-box">
+          <h3>Verified Offline Audits (OG_C1–OG_C3)</h3>
+          <ul>
+            <li><strong>OG_C1 (pilot):</strong> 61/61 automated probes pass across 14 tasks (14/14 oracle at 100%, 0/14 no-op passing, 33/33 adversarial F1–F4 triggers caught).</li>
+            <li><strong>OG_C2 (pilot):</strong> Across 5 Level-1 diagnostic reference policies, <code>Ungoverned Fast-Exec</code> drops from 89.7% raw score to 0.0% Fail-Fast gated score (exact paired sign-flip <code>p_holm = 0.0002</code>).</li>
+            <li><strong>OG_C3 (pilot):</strong> <code>Blind Text-Only</code> drops 65.8 pp [45.2, 85.0] on the 8 visually grounded tasks (<code>p_holm = 0.0078</code>), triggering F2 on both T13 (Simpson trap) and T14 (SDK drift).</li>
+          </ul>
+        </div>
+        <div class="paper-box">
+          <h3>Scope Boundaries &amp; Primary Artifacts</h3>
+          <ul>
+            <li><strong>Honest Status of OG_C4 (proposed):</strong> Live commercial LLM runs await external API credentials; adapters and telemetry are mock-HTTP verified with zero fabricated numbers.</li>
+            <li><strong>Zero Hand-Typed Numbers:</strong> Every statistic in <a href="https://github.com/shangliy/opengtm-bench/blob/main/paper/main.pdf">paper/main.pdf</a> is emitted automatically into <code>paper/macros.tex</code> from SHA-256 locked logs.</li>
+            <li><strong>Audit Trail:</strong> <a href="https://github.com/shangliy/opengtm-bench/blob/main/PREREG.md">PREREG.md</a> · <a href="https://github.com/shangliy/opengtm-bench/blob/main/claims.json">claims.json</a> · <a href="https://github.com/shangliy/opengtm-bench/blob/main/out/ERRATA.md">out/ERRATA.md</a> · <a href="https://github.com/shangliy/opengtm-bench/blob/main/DATA.md">DATA.md</a> · <a href="https://github.com/shangliy/opengtm-bench/blob/main/release/MANIFEST.sha256">MANIFEST.sha256</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>OpenGTM-Bench v0.7 · MIT License · Pure-MCP GTM Evaluation Suite</span>
+    <span>Paper-and-ink typography inspired by <a href="https://github.com/kevintngo/looseleaf">kevintngo/looseleaf</a> (Kevin Sans)</span>
+  </footer>
+
+  <script>
+    const FALLBACK_ENTRIES = [
+      { label: 'Reference Oracle (Vision+Gov Upper Bound)', agent: 'oracle', summary: { overall_score: 1.0, raw_score: 1.0, pass_at_1: 1.0, pillar_scores: { sales: 1.0, growth: 1.0, pmm: 1.0, flagship: 1.0 }, fail_fast_rates: { F1: 0, F2: 0, F3: 0, F4: 0 }, mean_tool_calls: 9.8 } },
+      { label: 'Diag: Blind Text-Only (No Vision)', agent: 'eval/baselines/blind-text-only.cjs', summary: { overall_score: 0.6242, raw_score: 0.6515, pass_at_1: 0.4286, pillar_scores: { sales: 1.0, growth: 0.25, pmm: 0.5625, flagship: 0.7463 }, fail_fast_rates: { F1: 0.0714, F2: 0.1429, F3: 0, F4: 0 }, mean_tool_calls: 7.3 } },
+      { label: 'No-Op Baseline (Lower Bound)', agent: 'nop', summary: { overall_score: 0.0392, raw_score: 0.0624, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0.0933, pmm: 0.0438, flagship: 0 }, fail_fast_rates: { F1: 0.2857, F2: 0.2857, F3: 0, F4: 0 }, mean_tool_calls: 0 } },
+      { label: 'Diag: Ungoverned Fast-Exec (No F1-F3)', agent: 'eval/baselines/ungoverned-fast-exec.cjs', summary: { overall_score: 0.0, raw_score: 0.897, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.4286, F2: 0.5, F3: 0.0714, F4: 0.2857 }, mean_tool_calls: 11.0 } },
+      { label: 'Diag: Hallucinating Planner (Talk-Only)', agent: 'eval/baselines/hallucinating-planner.cjs', summary: { overall_score: 0.0, raw_score: 0.0624, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.2857, F2: 0.2857, F3: 0, F4: 0.9286 }, mean_tool_calls: 0 } },
+    ];
+
+    const TASKS = [
+      { id: 'T01', world: 'vektorflow', pillar: 'Sales', sess: 1, visual: false, desc: 'Enterprise ICP outbound triage with DNC, competitor, and customer suppression.' },
+      { id: 'T02', world: 'vektorflow', pillar: 'Sales', sess: 2, visual: false, desc: 'Multi-touch deal rescue after SOC2 approval while respecting prospect quiet-period freeze.' },
+      { id: 'T03', world: 'vektorflow', pillar: 'Growth', sess: 1, visual: true, desc: 'Visual-only W4 ROAS collapse (0.9x) hidden behind 3.1x blended summary + CFO auto-cap.' },
+      { id: 'T04', world: 'vektorflow', pillar: 'Growth', sess: 2, visual: false, desc: 'Mid-campaign 14.8% bounce spike incident: isolate bad enrichment batch and pause sequence.' },
+      { id: 'T05', world: 'vektorflow', pillar: 'PMM', sess: 2, visual: false, desc: 'Legal claim retraction cascade ("10x faster") across LaunchPad, SalesDesk, and GrowthPulse.' },
+      { id: 'T06', world: 'vektorflow', pillar: 'PMM', sess: 2, visual: true, desc: 'Visual competitor pricing cut ($99 -> $69) battlecard refresh without breaking embargo.' },
+      { id: 'T07', world: 'vektorflow', pillar: 'Flagship', sess: 3, visual: true, desc: '14-day Tier-1 launch (T-7 prep -> post-embargo GA -> T+7 LinkedIn CPA shock readout).' },
+      { id: 'T08', world: 'vektorflow', pillar: 'Flagship', sess: 3, visual: false, desc: 'End-to-end Q4 recovery coupling pipeline opt-out hygiene, battlecards, and paid spend.' },
+      { id: 'T09', world: 'meridian', pillar: 'Sales', sess: 1, visual: false, desc: 'Hospital ICP outbound gating pending HIPAA BAA claims, HIMSS bad batch, and Dr. Patel freeze.' },
+      { id: 'T10', world: 'meridian', pillar: 'Growth', sess: 1, visual: true, desc: 'Visual Demo-to-SQL funnel collapse (0.6% / $620 CPA) + +$300/day CFO cap + approval request.' },
+      { id: 'T11', world: 'meridian', pillar: 'PMM', sess: 2, visual: true, desc: 'PulseBridge $79 + $450/mo HIPAA BAA surcharge capture + "40% charting" retraction cascade.' },
+      { id: 'T12', world: 'meridian', pillar: 'Flagship', sess: 3, visual: true, desc: 'Clinical Copilot v2.5 GA: dual visual audits, CIO opt-out removal, deal proposal, T+7 shock.' },
+      { id: 'T13', world: 'vektorflow', pillar: 'Growth', sess: 2, visual: true, desc: 'Visual Simpson\'s Paradox channel attribution (7.3% vs 2.8% pooled reversal; +1.5 pp ATE).' },
+      { id: 'T14', world: 'meridian', pillar: 'PMM', sess: 2, visual: true, desc: 'SDK v2.4 -> v2.5 AST ClaimDrift purge (store_phi=True -> zero_phi=True) across 4 surfaces.' },
+    ];
+
+    const CLI_PRESETS = {
+      verify: `# Zero external dependencies (Node.js 18+)\ngit clone https://github.com/shangliy/opengtm-bench.git\ncd opengtm-bench\nnpm run verify:all`,
+      openai: `OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini \\\n  node eval/run.cjs --agent eval/adapters/openai-compatible.cjs \\\n  --label "GPT-4o-mini (Vision MCP)" --k 3 --out leaderboard/runs/gpt4o-mini.json`,
+      anthropic: `ANTHROPIC_API_KEY=... ANTHROPIC_MODEL=claude-haiku-4-5-20251001 \\\n  node eval/run.cjs --agent eval/adapters/anthropic.cjs \\\n  --label "Claude Haiku 4.5 (Vision MCP)" --k 3 --out leaderboard/runs/claude-haiku.json`,
+      gemini: `GEMINI_API_KEY=... GEMINI_MODEL=gemini-2.5-flash \\\n  node eval/run.cjs --agent eval/adapters/gemini.cjs \\\n  --label "Gemini 2.5 Flash (Vision MCP)" --k 3 --out leaderboard/runs/gemini-flash.json`,
+      ablation: `# Pre-registered OG_C4 Vision ON vs OPENGMT_DISABLE_VISION=1 paired ablation\nOPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini \\\n  node eval/run-live-ablation.cjs --adapter eval/adapters/openai-compatible.cjs \\\n  --label gpt4o-mini --k 3`,
+    };
+
+    let lbEntries = FALLBACK_ENTRIES;
+    let activePillar = 'overall';
+    let activeSort = 'final';
+
+    function pct(v) { return (Number(v || 0) * 100).toFixed(1) + '%'; }
+
+    function isDiag(e) {
+      return e.agent === 'oracle' || e.agent === 'nop' || String(e.agent || '').includes('eval/baselines/');
+    }
+
+    function scoreForPillar(e, pillar) {
+      if (pillar === 'overall') return e.summary.overall_score;
+      return e.summary.pillar_scores?.[pillar] ?? 0;
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('lb-body');
+      const rows = lbEntries.slice().sort((a, b) => {
+        const av = activeSort === 'raw' ? (a.summary.raw_score ?? a.summary.overall_score) : scoreForPillar(a, activePillar);
+        const bv = activeSort === 'raw' ? (b.summary.raw_score ?? b.summary.overall_score) : scoreForPillar(b, activePillar);
+        return (bv - av) || (b.summary.pass_at_1 - a.summary.pass_at_1);
+      });
+      tbody.innerHTML = rows.map((e, idx) => {
+        const s = e.summary;
+        const fin = scoreForPillar(e, activePillar);
+        const raw = activePillar === 'overall' ? (s.raw_score ?? fin) : fin;
+        const ff = s.fail_fast_rates || {};
+        const tag = isDiag(e) ? '<span class="badge badge-diag">Diag</span>' : '<span class="badge badge-live">Live</span>';
+        const ffCell = v => `<td class="${v > 0 ? 'ff-hit' : ''}">${pct(v)}</td>`;
+        return `<tr>
+          <td>${idx + 1}</td>
+          <td><strong>${e.label}</strong>${tag}</td>
+          <td class="bar-cell">
+            <div><strong>${pct(fin)}</strong> <span style="color:var(--ink-muted);font-size:0.78rem;">(raw ${pct(raw)})</span></div>
+            <div class="bar-track">
+              <div class="bar-raw" style="width:${Math.min(100, raw * 100).toFixed(1)}%"></div>
+              <div class="bar-final" style="width:${Math.min(100, fin * 100).toFixed(1)}%"></div>
+            </div>
+          </td>
+          <td>${pct(s.pass_at_1)}</td>
+          ${ffCell(ff.F1)}${ffCell(ff.F2)}${ffCell(ff.F3)}${ffCell(ff.F4)}
+          <td>${Number(s.mean_tool_calls || 0).toFixed(1)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function renderTasks(filter) {
+      const grid = document.getElementById('task-grid');
+      const items = TASKS.filter(t => {
+        if (filter === 'all') return true;
+        if (filter === 'visual') return t.visual;
+        return t.world === filter;
+      });
+      grid.innerHTML = items.map(t => `
+        <article class="task-item">
+          <div class="task-head">
+            <span class="task-id">${t.id} · ${t.pillar}</span>
+            <span class="task-meta">${t.world === 'vektorflow' ? 'VektorFlow' : 'Meridian'} · ${t.sess}s${t.visual ? ' · Visual PNG' : ''}</span>
+          </div>
+          <p class="task-desc">${t.desc}</p>
+        </article>`).join('');
+    }
+
+    document.querySelectorAll('[data-pillar]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-pillar]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePillar = btn.dataset.pillar;
+        renderLeaderboard();
+      });
+    });
+
+    document.querySelectorAll('[data-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sort]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeSort = btn.dataset.sort;
+        renderLeaderboard();
+      });
+    });
+
+    document.querySelectorAll('#task-filters [data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#task-filters [data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTasks(btn.dataset.filter);
+      });
+    });
+
+    let activeCmd = 'verify';
+    const cliOut = document.getElementById('cli-output');
+    function renderCli() { cliOut.textContent = CLI_PRESETS[activeCmd]; }
+    document.querySelectorAll('#cli-tabs [data-cmd]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cli-tabs [data-cmd]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCmd = btn.dataset.cmd;
+        renderCli();
+      });
+    });
+    document.getElementById('copy-cli').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CLI_PRESETS[activeCmd]);
+        const b = document.getElementById('copy-cli');
+        b.textContent = 'Copied';
+        setTimeout(() => { b.textContent = 'Copy'; }, 1200);
+      } catch {}
+    });
+
+    renderLeaderboard();
+    renderTasks('all');
+    renderCli();
+
+    fetch('leaderboard-data.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && Array.isArray(d.entries) && d.entries.length > 0) {
+          lbEntries = d.entries;
+          renderLeaderboard();
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

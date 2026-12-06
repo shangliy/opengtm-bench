@@ -1,0 +1,42 @@
+name: Leaderboard Submission
+about: Submit a verified OpenGTM-Bench model evaluation run (`leaderboard/runs/<slug>.json`)
+title: "[Leaderboard] <Model Name> — OpenGTM-Bench v0.7"
+labels: ["leaderboard"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model / Agent Name & Version
+      placeholder: "e.g., GPT-5 (Vision MCP, temp=0, k=3)"
+    validations:
+      required: true
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: MCP Adapter & Vision Mode
+      options:
+        - "eval/adapters/openai-compatible.cjs (Vision ON)"
+        - "eval/adapters/anthropic.cjs (Vision ON)"
+        - "eval/adapters/gemini.cjs (Vision ON)"
+        - "Vision OFF Ablation (OPENGMT_DISABLE_VISION=1)"
+        - "Custom MCP Agent"
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Summary Metrics & Cost
+      description: Paste the summary JSON from `eval/run.cjs` or `eval/run-live-ablation.cjs` (including `overall_score`, `pass_at_1`, `pass_pow_k`, `F1-F4`, `api_fail`, `parse_fail`, and `estimated_usd`).
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Reproducibility Checklist
+      options:
+        - label: Ran all 14 `public-dev` tasks with zero code modifications to `tasks/` or `runtime/`
+          required: true
+        - label: Attached `leaderboard/runs/<slug>.json` and raw trajectory log (no API keys or PII)
+          required: true
+        - label: Verified `npm run verify:all` passes cleanly
+          required: true

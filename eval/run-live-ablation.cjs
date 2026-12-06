@@ -42,6 +42,11 @@ async function runArm(taskIds, adapterPath, disableVision, k, armName) {
   const perTask = [];
   let apiFail = 0;
   let parseFail = 0;
+  let maxStepsHits = 0;
+  let inputTokens = 0;
+  let outputTokens = 0;
+  let estimatedUsd = 0;
+  let imagesAttached = 0;
   const rawRecords = [];
 
   for (const tid of taskIds) {
@@ -50,6 +55,13 @@ async function runArm(taskIds, adapterPath, disableVision, k, armName) {
     for (let t = 0; t < k; t++) {
       try {
         const res = await runTask({ taskDir, agentFn, runPrefix: `${armName}-k${t + 1}` });
+        const u = res.usage || {};
+        parseFail += u.parse_fail || 0;
+        maxStepsHits += u.max_steps_hits || 0;
+        inputTokens += u.input_tokens || 0;
+        outputTokens += u.output_tokens || 0;
+        estimatedUsd = Math.round((estimatedUsd + (u.estimated_usd || 0)) * 1e6) / 1e6;
+        imagesAttached += u.images_attached || 0;
         trials.push(res);
         rawRecords.push({ arm: armName, task_id: tid, trial: t + 1, ok: true, res });
       } catch (err) {
@@ -69,7 +81,7 @@ async function runArm(taskIds, adapterPath, disableVision, k, armName) {
       trials,
     });
   }
-  return { perTask, apiFail, parseFail, rawRecords };
+  return { perTask, apiFail, parseFail, maxStepsHits, inputTokens, outputTokens, estimatedUsd, imagesAttached, rawRecords };
 }
 
 async function main() {
@@ -93,11 +105,13 @@ async function main() {
   const jsonlPath = cfg.outTxt.replace(/\.txt$/, '_raw.jsonl');
   fs.writeFileSync(jsonlPath, [...on.rawRecords, ...off.rawRecords].map(r => JSON.stringify(r)).join('\n') + '\n');
 
+  const totalUsd = Math.round((on.estimatedUsd + off.estimatedUsd) * 1e6) / 1e6;
   const lines = [
     `=== OpenGTM-Bench Live Vision ON vs OFF Ablation (${cfg.label}) ===`,
     `tasks=${taskIds.length} k=${cfg.k} adapter=${cfg.adapter}`,
-    `vision_on_mean=${round4(mean(onScores))} api_fail=${on.apiFail} parse_fail=${on.parseFail}`,
-    `vision_off_mean=${round4(mean(offScores))} api_fail=${off.apiFail} parse_fail=${off.parseFail}`,
+    `vision_on_mean=${round4(mean(onScores))} images=${on.imagesAttached} tokens=${on.inputTokens}/${on.outputTokens} usd=$${on.estimatedUsd.toFixed(4)} api_fail=${on.apiFail} parse_fail=${on.parseFail} max_steps=${on.maxStepsHits}`,
+    `vision_off_mean=${round4(mean(offScores))} images=${off.imagesAttached} tokens=${off.inputTokens}/${off.outputTokens} usd=$${off.estimatedUsd.toFixed(4)} api_fail=${off.apiFail} parse_fail=${off.parseFail} max_steps=${off.maxStepsHits}`,
+    `total_estimated_usd=$${totalUsd.toFixed(4)}`,
     `paired_delta=${ci.mean_diff} ci95=[${ci.ci_lo}, ${ci.ci_hi}] p_raw=${pRaw} p_holm=${pHolm}`,
     `raw_jsonl=${path.relative(ROOT, jsonlPath)}`,
     'SUMMARY_COMPLETE',

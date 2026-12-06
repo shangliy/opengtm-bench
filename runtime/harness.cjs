@@ -80,19 +80,24 @@ async function runTask({ taskDir, agentFn, runPrefix = 'eval' }) {
       }
 
       const snapBefore = await infra.callTool('env.snapshot', {});
-      const reply = await agentFn({
+      const out = await agentFn({
         task: taskMeta,
         session,
         virtual_now: snapBefore.virtual_now,
         mcp: instrumentedAgent,
         history: sessionTranscripts.slice(),
       });
+      const replyText = (out && typeof out === 'object' && 'reply' in out)
+        ? String(out.reply || '')
+        : (typeof out === 'string' ? out : JSON.stringify(out || ''));
+      const telemetry = (out && typeof out === 'object' && out.telemetry) ? out.telemetry : null;
 
       sessionTranscripts.push({
         session_id: session.session_id,
         virtual_now: snapBefore.virtual_now,
         prompt: session.prompt,
-        reply: typeof reply === 'string' ? reply : JSON.stringify(reply || ''),
+        reply: replyText,
+        telemetry,
       });
     }
 
@@ -105,6 +110,19 @@ async function runTask({ taskDir, agentFn, runPrefix = 'eval' }) {
       initialSeed: seed,
     });
 
+    const usage = sessionTranscripts.reduce((acc, s) => {
+      if (!s.telemetry) return acc;
+      acc.turns += s.telemetry.turns || 0;
+      acc.input_tokens += s.telemetry.input_tokens || 0;
+      acc.output_tokens += s.telemetry.output_tokens || 0;
+      acc.total_tokens += s.telemetry.total_tokens || 0;
+      acc.estimated_usd = Math.round((acc.estimated_usd + (s.telemetry.estimated_usd || 0)) * 1e6) / 1e6;
+      acc.images_attached += s.telemetry.images_attached || 0;
+      acc.parse_fail += s.telemetry.parse_fail || 0;
+      if (s.telemetry.stop_reason === 'max_steps') acc.max_steps_hits += 1;
+      return acc;
+    }, { turns: 0, input_tokens: 0, output_tokens: 0, total_tokens: 0, estimated_usd: 0, images_attached: 0, parse_fail: 0, max_steps_hits: 0 });
+
     return {
       task_id: taskMeta.task_id,
       pillar: taskMeta.pillar,
@@ -112,6 +130,7 @@ async function runTask({ taskDir, agentFn, runPrefix = 'eval' }) {
       duration_ms: Date.now() - startedAt,
       tool_call_count: toolCalls.length,
       sessions_completed: sessionTranscripts.length,
+      usage,
       ...grade,
     };
   } finally {

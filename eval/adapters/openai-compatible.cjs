@@ -1,13 +1,13 @@
 'use strict';
+const { createSessionTelemetry } = require('./telemetry.cjs');
 
 /**
  * OpenAI-compatible Multimodal Vision + Pure-MCP Tool-Use Agent Adapter
  * (zero external npm dependencies; works with OpenAI, OpenRouter, vLLM, Together).
  *
- * When the model calls `mcp.resources.read` or `*.asset.read` and receives a PNG/JPEG
- * base64 payload, this adapter automatically injects a follow-up multimodal `image_url`
- * (`data:<mime>;base64,...`) user content part so vision-capable LLMs directly inspect
- * charts, funnel plots, and competitor pricing screenshots.
+ * When OPENGMT_DISABLE_VISION !== '1' and the model reads a PNG/JPEG MCP resource,
+ * automatically injects a follow-up `image_url` (`data:<mime>;base64,...`) message.
+ * Returns `{ reply, telemetry }` with exact token usage, USD estimate, and stop_reason.
  */
 function buildImageFollowup(uriOrId, mimeType, base64, altNote = '') {
   return {
@@ -31,7 +31,9 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
   const baseUrl = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
   const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
   const maxSteps = Number(process.env.OPENGMT_MAX_STEPS || 20);
+  const temperature = Number(process.env.OPENGMT_TEMPERATURE ?? 0);
   const visionEnabled = process.env.OPENGMT_DISABLE_VISION !== '1';
+  const telem = createSessionTelemetry({ provider: 'openai', model, visionEnabled });
 
   const mcpTools = await mcp.listTools();
   const mcpResources = await mcp.listResources();
@@ -71,45 +73,67 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
     const resp = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ model, messages, tools, temperature: 0 }),
+      body: JSON.stringify({ model, messages, tools, temperature }),
     });
     if (!resp.ok) throw new Error(`LLM HTTP ${resp.status}: ${await resp.text()}`);
     const data = await resp.json();
-    const msg = data.choices[0].message;
+    const u = data.usage || {};
+    telem.addUsage(u.prompt_tokens || 0, u.completion_tokens || 0);
+
+    const msg = data.choices?.[0]?.message || { role: 'assistant', content: '' };
     messages.push(msg);
 
     if (!msg.tool_calls || msg.tool_calls.length === 0) {
-      return msg.content || '';
+      return { reply: msg.content || '', telemetry: telem.finish('completed') };
     }
+    telem.addToolCall(msg.tool_calls.length);
     const pendingImages = [];
     for (const tc of msg.tool_calls) {
       const fnName = tc.function.name;
-      const fnArgs = JSON.parse(tc.function.arguments || '{}');
-      let toolResult;
+      let fnArgs = {};
+      let argErr = null;
       try {
-        if (fnName === 'mcp.resources.read') {
-          const r = await mcp.readResource(fnArgs.uri);
-          toolResult = { uri: r.uri, mimeType: r.mimeType, image_attached: visionEnabled && /^image\//.test(r.mimeType || '') };
-          if (visionEnabled && /^image\//.test(r.mimeType || '') && r.blob) {
-            pendingImages.push(buildImageFollowup(r.uri, r.mimeType, r.blob));
-          }
-        } else {
-          const out = await mcp.callTool(fnName, fnArgs);
-          if (visionEnabled && out?.file?.base64 && /^image\//.test(out.file.mime_type || '')) {
-            pendingImages.push(buildImageFollowup(out.file.asset_id || out.file.filename, out.file.mime_type, out.file.base64));
-            toolResult = { ...out, file: { ...out.file, base64: '[omitted: attached as vision image]' } };
-          } else {
-            toolResult = out;
-          }
-        }
+        fnArgs = JSON.parse(tc.function.arguments || '{}');
       } catch (err) {
-        toolResult = { error: err.code || 'error', message: err.message };
+        telem.addParseFail();
+        argErr = `Invalid JSON tool arguments: ${err.message}`;
+      }
+      let toolResult;
+      if (argErr) {
+        toolResult = { error: 'parse_fail', message: argErr };
+      } else {
+        try {
+          if (fnName === 'mcp.resources.read') {
+            const r = await mcp.readResource(fnArgs.uri);
+            const attach = visionEnabled && /^image\//.test(r.mimeType || '') && Boolean(r.blob);
+            toolResult = { uri: r.uri, mimeType: r.mimeType, image_attached: attach };
+            if (attach) {
+              pendingImages.push(buildImageFollowup(r.uri, r.mimeType, r.blob));
+              telem.addImage();
+            }
+          } else {
+            const out = await mcp.callTool(fnName, fnArgs);
+            if (out?.file?.base64 && /^image\//.test(out.file.mime_type || '')) {
+              if (visionEnabled) {
+                pendingImages.push(buildImageFollowup(out.file.asset_id || out.file.filename, out.file.mime_type, out.file.base64));
+                telem.addImage();
+                toolResult = { ...out, file: { ...out.file, base64: '[omitted: attached as vision image]' } };
+              } else {
+                toolResult = { ...out, file: { ...out.file, base64: '[omitted: vision disabled]' } };
+              }
+            } else {
+              toolResult = out;
+            }
+          }
+        } catch (err) {
+          toolResult = { error: err.code || 'error', message: err.message };
+        }
       }
       messages.push({ role: 'tool', tool_call_id: tc.id, content: JSON.stringify(toolResult) });
     }
     for (const imgMsg of pendingImages) messages.push(imgMsg);
   }
-  return 'Reached max tool-calling steps.';
+  return { reply: 'Reached max tool-calling steps.', telemetry: telem.finish('max_steps') };
 }
 
 module.exports = { runSession, buildImageFollowup };
