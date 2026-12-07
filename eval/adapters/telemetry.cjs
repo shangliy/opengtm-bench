@@ -10,8 +10,9 @@ const PRICING_PER_M = [
   [/claude-haiku-4|claude-3-5-haiku/i, 0.80, 4.00],
   [/claude-sonnet-4|claude-3-7-sonnet|claude-3-5-sonnet/i, 3.00, 15.00],
   [/claude-opus-4/i, 15.00, 75.00],
-  [/gemini-2\.5-flash|gemini-2\.0-flash/i, 0.15, 0.60],
-  [/gemini-2\.5-pro/i, 1.25, 10.00],
+  [/gemini-3\.5-flash-lite|gemini-3\.1-flash-lite|gemini-2\.5-flash-lite/i, 0.075, 0.30],
+  [/gemini-3\.5-flash|gemini-3-flash|gemini-2\.5-flash|gemini-2\.0-flash/i, 0.15, 0.60],
+  [/gemini-3\.1-pro|gemini-3-pro|gemini-2\.5-pro/i, 1.25, 10.00],
 ];
 
 function lookupPricePerM(model) {

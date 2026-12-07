@@ -22,10 +22,24 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
   const mcpResources = await mcp.listResources();
   const safeName = n => n.replace(/\./g, '__');
   const origBySafe = new Map();
+  const sanitizeSchema = (s) => {
+    if (!s || typeof s !== 'object') return s;
+    if (Array.isArray(s)) return s.map(sanitizeSchema);
+    const out = {};
+    for (const [k, v] of Object.entries(s)) {
+      if (['$schema', 'additionalProperties', 'default', 'examples', 'minItems', 'maxItems', 'uniqueItems', 'minLength', 'maxLength', 'pattern', 'format', 'minimum', 'maximum'].includes(k)) continue;
+      if (k === 'type' && Array.isArray(v)) {
+        out.type = v.find(x => x !== 'null') || 'string';
+        continue;
+      }
+      out[k] = sanitizeSchema(v);
+    }
+    return out;
+  };
   const fnDecls = mcpTools.map(t => {
     const sn = safeName(t.name);
     origBySafe.set(sn, t.name);
-    return { name: sn, description: t.description, parameters: t.inputSchema || { type: 'object', properties: {} } };
+    return { name: sn, description: t.description, parameters: sanitizeSchema(t.inputSchema || { type: 'object', properties: {} }) };
   });
   origBySafe.set('mcp__resources__read', 'mcp.resources.read');
   fnDecls.push({
@@ -53,20 +67,25 @@ async function runSession({ task, session, virtual_now, mcp, history }) {
   contents.push({ role: 'user', parts: [{ text: `[Current Session ${session.session_id} @ ${virtual_now}]\n${session.prompt}` }] });
 
   for (let step = 0; step < maxSteps; step++) {
-    const resp = await fetch(`${baseUrl}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction,
-        contents,
-        tools: [{ functionDeclarations: fnDecls }],
-        generationConfig: { temperature },
-      }),
-    });
+    let resp;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      resp = await fetch(`${baseUrl}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction,
+          contents,
+          tools: [{ functionDeclarations: fnDecls }],
+          generationConfig: { temperature },
+        }),
+      });
+      if (resp.ok || (resp.status !== 429 && resp.status < 500) || attempt === 3) break;
+      await new Promise(r => setTimeout(r, 1500 * (attempt + 1)));
+    }
     if (!resp.ok) throw new Error(`Gemini HTTP ${resp.status}: ${await resp.text()}`);
     const data = await resp.json();
     const um = data.usageMetadata || {};
-    telem.addUsage(um.promptTokenCount || 0, um.candidatesTokenCount || 0);
+    telem.addUsage(um.promptTokenCount || 0, (um.candidatesTokenCount || 0) + (um.thoughtsTokenCount || 0));
 
     const cand = data.candidates?.[0]?.content || { role: 'model', parts: [] };
     contents.push(cand);
