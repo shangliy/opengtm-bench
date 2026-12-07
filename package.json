@@ -1,6 +1,6 @@
 {
   "name": "opengtm-bench",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "OpenGTM-Bench: A Stateful, Multi-Session, Pure-MCP Benchmark for Full-Stack Go-To-Market Agents (B2B Sales, Growth, and Product Marketing)",
   "license": "MIT",
   "private": false,

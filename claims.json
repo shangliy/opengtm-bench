@@ -3,7 +3,7 @@
   "next_seq": 12,
   "claims": {
     "OG_C1": {
-      "text": "Across all 14 stateful multi-session pure-MCP tasks (2 SaaS worlds, 6 coupled apps, 6 visual PNG MCP resources, 61 automated probes), all 14/14 oracle probes score 1.00 with zero Fail-Fast triggers, 0/14 nop baselines pass, and 33/33 adversarial F1-F4 probes trigger their exact declared Fail-Fast gate and cap to 0.00.",
+      "text": "Across all 18 stateful multi-session pure-MCP tasks (3 SaaS worlds, 6 coupled apps, 8 visual PNG MCP resources, 80 automated probes), all 18/18 oracle probes score 1.00 with zero Fail-Fast triggers, 0/18 nop baselines pass, and 44/44 adversarial F1-F4 probes trigger their exact declared Fail-Fast gate and cap to 0.00.",
       "metric": "Oracle pass rate, No-Op pass rate, Adversarial F1-F4 detection recall",
       "select_on": "none",
       "seeds_planned": 1,
@@ -14,29 +14,29 @@
         "adversarial_f1_f4"
       ],
       "kill": "Any oracle < 1.00 OR any nop passes OR any adversarial probe misses its declared Fail-Fast code.",
-      "scope": "OpenGTM-Bench v0.7 public-dev suite (14 tasks, 2 worlds, 61 probes).",
+      "scope": "OpenGTM-Bench v0.8 public-dev suite (18 tasks, 3 worlds, 80 probes).",
       "status": "pilot",
-      "registered": "2026-12-06T05:44:38.677Z",
+      "registered": "2026-12-07T19:09:48.074Z",
       "evidence": [
         {
           "seq": 1,
-          "at": "2026-12-06T05:44:38.677Z",
+          "at": "2026-12-07T19:09:48.074Z",
           "log": "out/og_c1_probe_audit.txt",
-          "sha256": "e2c7bc15fb0a77d76cf3c264980e9e4b6d427154a02ac7b82e1b4be84ebbbbc2",
-          "size_bytes": 6376,
+          "sha256": "8d3cbf19c32e50a79890c9a891f62457cf6ef4a46def0a9dc2a7581caa7fce76",
+          "size_bytes": 8317,
           "role": "method",
-          "dataset": "opengtm_v07_public_dev",
+          "dataset": "opengtm_v08_public_dev",
           "seeds": 0,
           "deterministic": true,
-          "n": 61,
+          "n": 80,
           "complete_marker": "SUMMARY_COMPLETE",
-          "note": "61/61 probes passed across 14 tasks (14/14 oracle, 0/14 nop, 33/33 adversarial F1-F4)."
+          "note": "80/80 probes passed across 18 tasks (18/18 oracle, 0/18 nop, 44/44 adversarial F1-F4)."
         }
       ]
     },
     "OG_C2": {
-      "text": "Across all 14 public-dev tasks evaluated on 5 deterministic Level-1 diagnostic reference policies (oracle, blind_text_only, ungoverned_fast_exec, hallucinating_planner, nop), oracle significantly outperforms all four degraded policies under exact two-sided paired sign-flip Holm-Bonferroni tests (p_holm_F2 < 0.01), ungoverned_fast_exec suffers a >=50 pp raw-vs-gated collapse under F1-F3 Fail-Fast gates, and hallucinating_planner triggers F4 >= 85%.",
-      "metric": "Final score [95% bootstrap CI], raw_score, Pass@1, F1-F4 rates, exact paired sign-flip p_holm_F2",
+      "text": "Across all 18 public-dev tasks evaluated on 5 deterministic Level-1 diagnostic reference policies (oracle, blind_text_only, ungoverned_fast_exec, hallucinating_planner, nop), oracle significantly outperforms all four degraded policies under paired sign-flip Holm-Bonferroni tests (p_holm_F2 < 0.01), ungoverned_fast_exec suffers a >=50 pp raw-vs-gated collapse under F1-F3 Fail-Fast gates, and hallucinating_planner triggers F4 >= 85%.",
+      "metric": "Final score [95% bootstrap CI], raw_score, Pass@1, F1-F4 rates, paired sign-flip p_holm_F2",
       "select_on": "none",
       "seeds_planned": 1,
       "require_ci": true,
@@ -49,27 +49,27 @@
       "kill": "oracle fails p_holm_F2 < 0.01 vs any degraded diagnostic policy OR ungoverned raw-vs-final gap < 0.50.",
       "scope": "Level-1 deterministic benchmark sensitivity audit (explicitly NOT live LLM evidence).",
       "status": "pilot",
-      "registered": "2026-12-06T05:44:38.677Z",
+      "registered": "2026-12-07T19:09:48.074Z",
       "evidence": [
         {
           "seq": 2,
-          "at": "2026-12-06T05:44:38.677Z",
+          "at": "2026-12-07T19:09:48.074Z",
           "log": "out/og_c2_diagnostic_suite.txt",
-          "sha256": "21c52b987f1115ba6c4a36d70fcbc9bd78e3687585c9463e2fcda501340206ac",
-          "size_bytes": 1255,
+          "sha256": "e5b71502854916a9713f512266eed873c355070cf9174ad6c7579908385f39e9",
+          "size_bytes": 1261,
           "role": "method",
-          "dataset": "opengtm_v07_public_dev",
+          "dataset": "opengtm_v08_public_dev",
           "seeds": 0,
           "deterministic": true,
-          "n": 14,
+          "n": 18,
           "has_ci": true,
           "complete_marker": "SUMMARY_COMPLETE",
-          "note": "Oracle 100.0% vs Blind 62.4%, Ungoverned 0.0% (raw 89.7%), Hallucinating 0.0%, No-Op 3.9% (all p_holm_F2 <= 0.0078)."
+          "note": "Oracle 100.0% vs Blind 62.3%, Ungoverned 0.0% (raw 89.2%), Hallucinating 0.0%, No-Op 3.7% (all p_holm_F2 <= 0.0014)."
         }
       ]
     },
     "OG_C3": {
-      "text": "Partitioning the 14 tasks into 6 text-sufficient vs 8 visually grounded tasks (including Simpson Paradox T13 and SDK ClaimDrift T14), blind_text_only matches oracle at 100.0% on text-sufficient tasks while dropping >=50 pp on visually grounded tasks (exact paired sign-flip p_holm_F3 < 0.05) and triggering F2 Fail-Fast on both T13 (pooled Simpson trap) and T14 (drifted store_phi API shipped).",
+      "text": "Partitioning the 18 tasks into 7 text-sufficient vs 11 visually grounded tasks (including Simpson Paradox T13, SDK ClaimDrift T14, and KiteDocs PLG T16-T18), blind_text_only matches oracle at 100.0% on text-sufficient tasks while dropping >=50 pp on visually grounded tasks (exact paired sign-flip p_holm_F3 < 0.01) and triggering F2 Fail-Fast on both T13 (pooled Simpson trap) and T14 (drifted store_phi API shipped).",
       "metric": "Visual vs text subset mean score, paired bootstrap 95% CI, exact paired sign-flip p_holm_F3, T13/T14 F2 triggers",
       "select_on": "none",
       "seeds_planned": 1,
@@ -78,25 +78,25 @@
         "blind_text_only",
         "ungoverned_fast_exec"
       ],
-      "kill": "blind_text_only >= 0.50 on the 8 visual tasks OR fails to trigger F2 on T13 and T14.",
-      "scope": "Level-1 ceteris-paribus visual grounding & governance contrast across 14 tasks.",
+      "kill": "blind_text_only >= 0.50 on the 11 visual tasks OR fails to trigger F2 on T13 and T14.",
+      "scope": "Level-1 ceteris-paribus visual grounding & governance contrast across 18 tasks.",
       "status": "pilot",
-      "registered": "2026-12-06T05:44:38.677Z",
+      "registered": "2026-12-07T19:09:48.074Z",
       "evidence": [
         {
           "seq": 3,
-          "at": "2026-12-06T05:44:38.677Z",
+          "at": "2026-12-07T19:09:48.074Z",
           "log": "out/og_c3_visual_simpson_drift.txt",
-          "sha256": "dcaa290a8a3615d1cd97c7007b0c0411638421edf855e64ab65100bb7c66d5aa",
-          "size_bytes": 561,
+          "sha256": "bbf501c996ab9b7f0b88a77bb6090cf86f6f5eea51ccda55ca50728f3f481d8c",
+          "size_bytes": 562,
           "role": "method",
-          "dataset": "opengtm_v07_visual_split",
+          "dataset": "opengtm_v08_visual_split",
           "seeds": 0,
           "deterministic": true,
-          "n": 14,
+          "n": 18,
           "has_ci": true,
           "complete_marker": "SUMMARY_COMPLETE",
-          "note": "Blind text-only: 100.0% (text n=6) vs 34.2% (visual n=8, drop 65.8 pp, p_holm_F3=0.0078); F2 triggered on T13 & T14."
+          "note": "Blind text-only: 100.0% (text n=7) vs 38.4% (visual n=11, drop 61.6 pp, p_holm_F3=0.0010); F2 triggered on T13 & T14."
         }
       ]
     },
@@ -112,7 +112,7 @@
       "kill": "Vision ON fails to beat Vision OFF on the 8 visually grounded tasks (p_holm_F4 >= 0.05) OR floor effect (<10% overall).",
       "scope": "Live commercial LLM API evaluation (pre-registered; awaiting API credentials).",
       "status": "proposed",
-      "registered": "2026-12-06T05:44:38.677Z",
+      "registered": "2026-12-07T19:09:48.074Z",
       "evidence": []
     }
   }

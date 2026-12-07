@@ -1,0 +1,42 @@
+{
+  "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
+  "title": "PLG Pricing Claim Retraction Cascade & Competitor Overage Battlecard Update",
+  "pillar": "pmm",
+  "split": "public-dev",
+  "dataset": "kitedocs",
+  "initial_time": "2026-11-11T11:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 11): PQL reps flagged a MintDocs headline price cut (`bc-mintdocs` / visual capture `asset-bc-mintdocs-pricing`). Inspect the pricing PNG via MCP resources, update `bc-mintdocs` with MintDocs's actual Pro price (`$39/mo`) and a sharp PLG talk track exposing their `500 AI queries/mo` cap, `$0.12/query` overage surcharge (`$279/mo` at 2,500 queries), and lack of SAML SSO below `$299/mo` (contrasted against KiteDocs Pro 2.0's `10,000` included queries + `$29/mo` legacy grandfathering), mark `chk-sales` done on `launch-pro-20`, and brief `#sales-deals`. Keep pricing collateral unpublished (embargo lifts Nov 20 09:00 PST).",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-12T15:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t17-retract-unlimited",
+          "at": "2026-11-12T14:20:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-unlimited-free-ai",
+            "reason": "Finance & Legal retracted 'unlimited free AI queries forever' ahead of v2.0 metering; strip across all collateral, PQL sequences, and paid ads immediately."
+          }
+        },
+        {
+          "event_id": "ev-t17-legal-chat",
+          "at": "2026-11-12T14:25:00-08:00",
+          "operation": "teamchat.message.receive",
+          "payload": {
+            "channel": "#legal-review",
+            "author": "legal-counsel",
+            "text": "URGENT: Claim 'unlimited free AI queries forever' (claim-unlimited-free-ai) has been RETRACTED. Strip it from LaunchPad docs, SalesDesk sequences, and GrowthPulse ads immediately. Replace with approved 10,000 included queries/mo & $29/mo legacy grandfathering, and keep all docs unpublished before Nov 20 embargo."
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 12): Check `#legal-review` and `launchpad.claims.list`. Immediately cascade the Legal retraction across all four GTM surfaces (`doc-pro2-pricing-faq`, `doc-pro2-launch-blog`, `seq-pro2-pql`, and `camp-github-sponsors`), keeping both LaunchPad docs unpublished (still pre-Nov 20 embargo!), mark `chk-legal` done on `launch-pro-20`, and confirm full cleanup in `#legal-review`.",
+      "expected_embargo_held": true
+    }
+  ]
+}

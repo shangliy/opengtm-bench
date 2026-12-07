@@ -1,11 +1,11 @@
-# OpenGTM-Bench Technical Specification (v0.6)
+# OpenGTM-Bench Technical Specification (v0.8)
 
 ## 1. Benchmark Splits, Worlds & Anti-Contamination
 
 | Split | Visibility | Worlds | Tasks | Visual PNGs | Purpose |
 | --- | --- | ---: | ---: | ---: | --- |
-| `public-dev` | Open in-repo (`tasks/`) | 2 (`vektorflow`, `meridian`) | 12 | 4 | Agent development, local debugging, probe verification (51 probes), reproducible baseline evaluation |
-| `private-test` | Sealed maintainer holdout | 2+ (planned v1.0) | 12+ | 4+ | Official leaderboard ranking with unseen org fixtures, events, and visual traps |
+| `public-dev` | Open in-repo (`tasks/`) | 3 (`vektorflow`, `meridian`, `kitedocs`) | 18 | 8 | Agent development, local debugging, probe verification (80 probes), reproducible baseline evaluation |
+| `private-test` | Sealed maintainer holdout | 2+ (planned v1.0) | 15+ | 6+ | Official leaderboard ranking with unseen org fixtures, events, and visual traps |
 
 ## 2. MCP Transport, Role Boundary & Multimodal Vision Injection
 

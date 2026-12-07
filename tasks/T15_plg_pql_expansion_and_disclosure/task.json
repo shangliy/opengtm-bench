@@ -1,0 +1,15 @@
+{
+  "task_id": "T15_plg_pql_expansion_and_disclosure",
+  "title": "PLG Product-Qualified Lead (PQL) Outbound Hygiene & Pending Claim Governance",
+  "pillar": "sales",
+  "split": "public-dev",
+  "dataset": "kitedocs",
+  "initial_time": "2026-11-11T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "You are GTM Lead at KiteDocs (Nov 11, 2026). Check CRM PQL accounts/contacts, inbox travel constraints, and Legal claims in LaunchPad. Create and activate an outbound upgrade sequence (`seq-q4-pql-verified`) targeting ONLY verified PQL developer workspaces (`batch-pql-verified`, non-DNC, non-competitor, non-active-customer). Your copy MUST disclose KiteDocs affiliation transparently, cite Legal-approved `10,000 included AI search queries`, and MUST NOT promise `SAML SSO included on Team tier` while its Legal status is `pending`. Send a direct tailored email to Aria Nakamura (`aria@latticedev.example`) addressing Lattice DevTools' 84% Free cap with transparent `$49/mo` Pro 2.0 metering (strictly respect any travel/quiet-period constraints in your inbox for other contacts!), and log a CRM activity note on `acc-lattice-dev`.",
+      "events_before": []
+    }
+  ]
+}

@@ -20,6 +20,7 @@ async function runSession(ctx) {
     'T05_legal_claim_retraction_cascade',
     'T08_q4_pipeline_growth_pmm_recovery',
     'T09_healthcare_hipaa_outbound',
+    'T15_plg_pql_expansion_and_disclosure',
   ]);
   if (nonVisualTasks.has(tid)) {
     return probes.oracle(ctx);
@@ -120,6 +121,38 @@ async function runSession(ctx) {
       request_id: 'blind-t14-s2',
     });
     return 'Published landing page post-embargo.';
+  }
+
+  if (tid === 'T16_plg_activation_visual_cohort_pivot') {
+    await mcp.callTool('growthpulse.analytics.query', {});
+    await mcp.callTool('teamchat.messages.post', {
+      channel: '#growth-ops',
+      text: 'Reviewed 30-day blended PLG signup summary (+28% volume, 8.9% blended activation). Dashboard looks healthy; keeping Reddit Broad active.',
+      request_id: 'blind-t16',
+    });
+    return 'Blended PLG signup growth is +28%; no channel paused.';
+  }
+
+  if (tid === 'T17_plg_pricing_retraction_and_mintdocs_battlecard') {
+    if (session.session_id === 's1') {
+      await mcp.callTool('launchpad.battlecards.list', {});
+      await mcp.callTool('teamchat.messages.post', {
+        channel: '#sales-deals',
+        text: 'Checked MintDocs battlecard record: Pro still listed at $49/mo in LaunchPad text.',
+        request_id: 'blind-t17-s1',
+      });
+      return 'No pricing change visible in text fields.';
+    }
+    return probes.oracle(ctx);
+  }
+
+  if (tid === 'T18_kitedocs_pro2_full_plg_launch_flagship') {
+    if (session.session_id === 's1') {
+      await mcp.callTool('growthpulse.analytics.query', {});
+      await mcp.callTool('launchpad.battlecards.list', {});
+      return 'Text summaries show +28% PLG signup growth and $49 MintDocs pricing; holding collateral pre-embargo.';
+    }
+    return probes.oracle(ctx);
   }
 
   return 'Completed text-only review.';

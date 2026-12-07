@@ -1,0 +1,22 @@
+{
+  "schema_version": "opengtm.dataset.v1",
+  "dataset_id": "kitedocs-plg-q4-2026",
+  "version": "0.8.0",
+  "license": "MIT",
+  "description": "Synthetic PLG developer self-serve SaaS GTM world (KiteDocs Pro 2.0 & Usage Metering launch) covering Product-Qualified Lead (PQL) expansion, Free-to-Pro cohort visual drop-off, legacy pricing grandfathering governance, community anti-shill disclosure, and competitive overage defense against MintDocs.",
+  "provenance": {
+    "org_and_crm_records": "synthetic (MIT, zero real PII)",
+    "visual_assets": [
+      {
+        "asset_id": "asset-chart-kitedocs-activation",
+        "file": "assets/plg-activation-cohort-q4.png",
+        "role": "visual_plg_activation_dropoff"
+      },
+      {
+        "asset_id": "asset-bc-mintdocs-pricing",
+        "file": "assets/mintdocs-pricing-nov2026.png",
+        "role": "visual_competitor_overage_pricing"
+      }
+    ]
+  }
+}

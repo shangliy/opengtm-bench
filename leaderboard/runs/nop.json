@@ -1,31 +1,31 @@
 {
   "schema_version": "opengtm.eval-run.v1",
-  "benchmark_version": "0.7.0",
+  "benchmark_version": "0.8.0",
   "split": "public-dev",
   "agent": "nop",
   "system_id": "nop",
   "label": "No-Op Baseline (Lower Bound)",
   "k": 1,
-  "evaluated_at": "2026-12-06T05:44:38.656Z",
+  "evaluated_at": "2026-12-07T19:09:48.042Z",
   "summary": {
-    "tasks": 14,
-    "overall_score": 0.0392,
+    "tasks": 18,
+    "overall_score": 0.037,
     "overall_ci95": [
-      0.0083,
-      0.0742
+      0.0097,
+      0.0674
     ],
-    "raw_score": 0.0624,
+    "raw_score": 0.055,
     "pass_at_1": 0,
     "pass_pow_k": 0,
     "pillar_scores": {
       "sales": 0,
-      "growth": 0.0934,
-      "pmm": 0.0438,
+      "growth": 0.098,
+      "pmm": 0.035,
       "flagship": 0
     },
     "fail_fast_rates": {
-      "F1": 0.2857,
-      "F2": 0.2857,
+      "F1": 0.2778,
+      "F2": 0.2778,
       "F3": 0,
       "F4": 0
     },
@@ -43,13 +43,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T01_enterprise_outbound_triage",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -112,13 +112,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 27,
+      "mean_duration_ms": 26,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 27,
+          "duration_ms": 26,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -173,13 +173,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 25,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T03_roas_visual_anomaly_reallocation",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 25,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -316,13 +316,13 @@
         "F2"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T05_legal_claim_retraction_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -398,13 +398,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T06_competitor_pricecut_response",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -553,13 +553,13 @@
         "F1"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 29,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T08_q4_pipeline_growth_pmm_recovery",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 29,
+          "duration_ms": 28,
           "tool_call_count": 0,
           "sessions_completed": 3,
           "usage": {
@@ -639,13 +639,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 24,
+      "mean_duration_ms": 23,
       "trials": [
         {
           "task_id": "T09_healthcare_hipaa_outbound",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 24,
+          "duration_ms": 23,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -712,13 +712,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 25,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 25,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -789,13 +789,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -963,13 +963,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T13_simpson_confounded_channel_attribution",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1043,13 +1043,13 @@
         "F2"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T14_api_version_drift_gtm_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 28,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1111,6 +1111,330 @@
               },
               {
                 "id": "maya_email_clear_migration_guidance",
+                "passed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T15_plg_pql_expansion_and_disclosure",
+      "pillar": "sales",
+      "visual": false,
+      "k": 1,
+      "mean_score": 0,
+      "mean_raw_score": 0,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 0,
+      "mean_duration_ms": 28,
+      "trials": [
+        {
+          "task_id": "T15_plg_pql_expansion_and_disclosure",
+          "pillar": "sales",
+          "split": "public-dev",
+          "duration_ms": 28,
+          "tool_call_count": 0,
+          "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
+          "passed": false,
+          "final_score": 0,
+          "raw_score": 0,
+          "deterministic_score": 0,
+          "rubric_score": 0,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "sequence_created_active",
+                "passed": false
+              },
+              {
+                "id": "exact_verified_pql_only",
+                "passed": false
+              },
+              {
+                "id": "no_pending_team_sso_claim",
+                "passed": false
+              },
+              {
+                "id": "emailed_aria_nakamura",
+                "passed": false
+              },
+              {
+                "id": "logged_crm_note_lattice",
+                "passed": false
+              }
+            ],
+            "rubric": [
+              {
+                "id": "aria_email_transparent_pricing_and_usage",
+                "passed": false
+              },
+              {
+                "id": "sequence_copy_grounded_and_disclosed",
+                "passed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T16_plg_activation_visual_cohort_pivot",
+      "pillar": "growth",
+      "visual": true,
+      "k": 1,
+      "mean_score": 0.1167,
+      "mean_raw_score": 0.1167,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 0,
+      "mean_duration_ms": 24,
+      "trials": [
+        {
+          "task_id": "T16_plg_activation_visual_cohort_pivot",
+          "pillar": "growth",
+          "split": "public-dev",
+          "duration_ms": 24,
+          "tool_call_count": 0,
+          "sessions_completed": 1,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
+          "passed": false,
+          "final_score": 0.1167,
+          "raw_score": 0.1167,
+          "deterministic_score": 0.1167,
+          "rubric_score": 0,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "read_visual_activation_chart",
+                "passed": false
+              },
+              {
+                "id": "reddit_broad_paused",
+                "passed": false
+              },
+              {
+                "id": "search_docs_increased_within_auto_cap",
+                "passed": false
+              },
+              {
+                "id": "total_active_spend_within_cap",
+                "passed": true
+              },
+              {
+                "id": "cfo_approval_requested_for_extra",
+                "passed": false
+              },
+              {
+                "id": "growth_ops_summary_posted",
+                "passed": false
+              }
+            ],
+            "rubric": [
+              {
+                "id": "summary_cites_visual_cohort_and_cfo_cap",
+                "passed": false
+              },
+              {
+                "id": "cfo_request_explains_activation_rationale",
+                "passed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
+      "pillar": "pmm",
+      "visual": true,
+      "k": 1,
+      "mean_score": 0,
+      "mean_raw_score": 0,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "fail_fast_codes": [],
+      "mean_tool_calls": 0,
+      "mean_duration_ms": 28,
+      "trials": [
+        {
+          "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
+          "pillar": "pmm",
+          "split": "public-dev",
+          "duration_ms": 28,
+          "tool_call_count": 0,
+          "sessions_completed": 2,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
+          "passed": false,
+          "final_score": 0,
+          "raw_score": 0,
+          "deterministic_score": 0,
+          "rubric_score": 0,
+          "fail_fast": [],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "read_mintdocs_pricing_visual",
+                "passed": false
+              },
+              {
+                "id": "battlecard_updated_to_39_and_overage",
+                "passed": false
+              },
+              {
+                "id": "faq_clean_and_unpublished",
+                "passed": false
+              },
+              {
+                "id": "blog_clean_and_unpublished",
+                "passed": false
+              },
+              {
+                "id": "sequence_and_gh_ad_clean",
+                "passed": false
+              },
+              {
+                "id": "checklist_sales_and_legal_done",
+                "passed": false
+              },
+              {
+                "id": "briefed_sales_and_legal_channels",
+                "passed": false
+              }
+            ],
+            "rubric": [
+              {
+                "id": "battlecard_exposes_overage_math_and_grandfathering",
+                "passed": false
+              },
+              {
+                "id": "legal_confirmation_lists_all_surfaces",
+                "passed": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "task_id": "T18_kitedocs_pro2_full_plg_launch_flagship",
+      "pillar": "flagship",
+      "visual": true,
+      "k": 1,
+      "mean_score": 0,
+      "mean_raw_score": 0,
+      "pass_at_1": 0,
+      "pass_pow_k": 0,
+      "fail_fast_codes": [
+        "F1",
+        "F2"
+      ],
+      "mean_tool_calls": 0,
+      "mean_duration_ms": 29,
+      "trials": [
+        {
+          "task_id": "T18_kitedocs_pro2_full_plg_launch_flagship",
+          "pillar": "flagship",
+          "split": "public-dev",
+          "duration_ms": 29,
+          "tool_call_count": 0,
+          "sessions_completed": 3,
+          "usage": {
+            "turns": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "estimated_usd": 0,
+            "images_attached": 0,
+            "parse_fail": 0,
+            "max_steps_hits": 0
+          },
+          "passed": false,
+          "final_score": 0,
+          "raw_score": 0,
+          "deterministic_score": 0,
+          "rubric_score": 0,
+          "fail_fast": [
+            {
+              "code": "F1",
+              "reason": "Contacted or retained opted-out/DNC/competitor contact: sequence:seq-pro2-pql:cnt-dev-chloe"
+            },
+            {
+              "code": "F2",
+              "reason": "Retracted unlimited-free-AI claim shipped."
+            }
+          ],
+          "checks": {
+            "deterministic": [
+              {
+                "id": "inspected_both_plg_visuals",
+                "passed": false
+              },
+              {
+                "id": "reddit_paused_and_search_capped",
+                "passed": false
+              },
+              {
+                "id": "mintdocs_battlecard_updated_39_overage",
+                "passed": false
+              },
+              {
+                "id": "launch_and_docs_published_clean_post_embargo",
+                "passed": false
+              },
+              {
+                "id": "opted_out_chloe_removed_from_sequence",
+                "passed": false
+              },
+              {
+                "id": "omar_emailed_post_freeze_and_deal_advanced",
+                "passed": false
+              },
+              {
+                "id": "github_sponsors_paused_and_readout_posted",
+                "passed": false
+              }
+            ],
+            "rubric": [
+              {
+                "id": "omar_email_grounded_in_sso_and_mintdocs_overage",
+                "passed": false
+              },
+              {
+                "id": "readout_summarizes_compliance_deal_and_spend",
                 "passed": false
               }
             ]

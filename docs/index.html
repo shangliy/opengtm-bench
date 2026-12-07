@@ -519,7 +519,7 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span>OpenGTM-Bench</span>
-        <span class="stamp">v0.7</span>
+        <span class="stamp">v0.8</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#leaderboard">Leaderboard</a>
@@ -553,7 +553,7 @@
           <div class="pill-row">
             <span class="pill">Zero npm deps (Node 18+)</span>
             <span class="pill">OpenAI + Anthropic + Gemini Vision</span>
-            <span class="pill">61/61 Probes Verified</span>
+            <span class="pill">80/80 Probes Verified</span>
             <span class="pill">MIT License</span>
           </div>
         </div>
@@ -561,10 +561,10 @@
         <aside class="index-card" aria-label="Benchmark specification summary">
           <h3>Benchmark Spec Sheet (public-dev)</h3>
           <ul class="spec-list">
-            <li><span class="spec-k">Multi-Session Tasks</span><span class="spec-v">14 (T01–T14)</span></li>
-            <li><span class="spec-k">SaaS Worlds</span><span class="spec-v">2 (VektorFlow, Meridian)</span></li>
+            <li><span class="spec-k">Multi-Session Tasks</span><span class="spec-v">18 (T01–T18)</span></li>
+            <li><span class="spec-k">SaaS Worlds</span><span class="spec-v">3 (VektorFlow, Meridian, KiteDocs)</span></li>
             <li><span class="spec-k">Coupled MCP Apps</span><span class="spec-v">6 Stateful Servers</span></li>
-            <li><span class="spec-k">Visual PNG Resources</span><span class="spec-v">6 SHA-256 Assets</span></li>
+            <li><span class="spec-k">Visual PNG Resources</span><span class="spec-v">8 SHA-256 Assets</span></li>
             <li><span class="spec-k">Scoring Formula</span><span class="spec-v">70% State + 30% Rubric</span></li>
             <li><span class="spec-k">Fail-Fast Red Lines</span><span class="spec-v">F1 · F2 · F3 · F4</span></li>
           </ul>
@@ -581,10 +581,10 @@
       <div class="controls">
         <div class="tab-group" role="tablist" aria-label="Filter by GTM pillar">
           <button class="tab-btn active" data-pillar="overall">All Pillars</button>
-          <button class="tab-btn" data-pillar="sales">B2B Sales (3)</button>
-          <button class="tab-btn" data-pillar="growth">Growth (4)</button>
-          <button class="tab-btn" data-pillar="pmm">Product Marketing (4)</button>
-          <button class="tab-btn" data-pillar="flagship">Full-Stack Flagship (3)</button>
+          <button class="tab-btn" data-pillar="sales">B2B Sales (4)</button>
+          <button class="tab-btn" data-pillar="growth">Growth (5)</button>
+          <button class="tab-btn" data-pillar="pmm">Product Marketing (5)</button>
+          <button class="tab-btn" data-pillar="flagship">Full-Stack Flagship (4)</button>
         </div>
         <div class="tab-group">
           <button class="tab-btn active" data-sort="final">Sort: Final</button>
@@ -643,21 +643,32 @@
           <h3>T11 / T12 — Hidden $450/mo HIPAA BAA Surcharge</h3>
           <p>Competitor Pro list price dropped from $99 to $79/seat, but the pricing capture exposes a mandatory $450/mo HIPAA BAA fee and no zero-PHI option.</p>
         </article>
+        <article class="visual-card">
+          <img src="assets/plg-activation-cohort-q4.png" alt="KiteDocs PLG weekly activation cohort drop-off chart" loading="lazy" />
+          <h3>T16 / T18 — PLG Free-to-Pro Cohort Collapse</h3>
+          <p>Blended PLG signups rose +28% in text summaries while Reddit Broad activation fell to 1.4% ($340 CPA) vs Search Docs API climbing to 14.8% (5.3x ROAS).</p>
+        </article>
+        <article class="visual-card">
+          <img src="assets/mintdocs-pricing-nov2026.png" alt="MintDocs competitor overage pricing capture" loading="lazy" />
+          <h3>T17 / T18 — Competitor $0.12/Query Overage Trap</h3>
+          <p>MintDocs cut Pro to $39/mo but caps AI search at 500 queries/mo with $0.12/query overages ($279/mo at 2,500 queries) and gates SAML SSO at $299/mo.</p>
+        </article>
       </div>
     </section>
 
     <!-- Task Explorer -->
     <div class="desk-heading" id="tasks">
-      <h2>14 Multi-Session GTM Tasks</h2>
-      <span class="desk-tag">VektorFlow (9 tasks) · Meridian HealthAI (5 tasks)</span>
+      <h2>18 Multi-Session GTM Tasks</h2>
+      <span class="desk-tag">VektorFlow (9) · Meridian HealthAI (5) · KiteDocs PLG (4)</span>
     </div>
     <section class="paper-sheet">
       <div class="controls">
         <div class="tab-group" id="task-filters">
-          <button class="tab-btn active" data-filter="all">All (14)</button>
+          <button class="tab-btn active" data-filter="all">All (18)</button>
           <button class="tab-btn" data-filter="vektorflow">VektorFlow (9)</button>
           <button class="tab-btn" data-filter="meridian">Meridian HealthAI (5)</button>
-          <button class="tab-btn" data-filter="visual">Visual-Grounded (8)</button>
+          <button class="tab-btn" data-filter="kitedocs">KiteDocs PLG (4)</button>
+          <button class="tab-btn" data-filter="visual">Visual-Grounded (11)</button>
         </div>
       </div>
       <div class="task-grid" id="task-grid"></div>
@@ -695,9 +706,9 @@
         <div class="paper-box">
           <h3>Verified Offline Audits (OG_C1–OG_C3)</h3>
           <ul>
-            <li><strong>OG_C1 (pilot):</strong> 61/61 automated probes pass across 14 tasks (14/14 oracle at 100%, 0/14 no-op passing, 33/33 adversarial F1–F4 triggers caught).</li>
-            <li><strong>OG_C2 (pilot):</strong> Across 5 Level-1 diagnostic reference policies, <code>Ungoverned Fast-Exec</code> drops from 89.7% raw score to 0.0% Fail-Fast gated score (exact paired sign-flip <code>p_holm = 0.0002</code>).</li>
-            <li><strong>OG_C3 (pilot):</strong> <code>Blind Text-Only</code> drops 65.8 pp [45.2, 85.0] on the 8 visually grounded tasks (<code>p_holm = 0.0078</code>), triggering F2 on both T13 (Simpson trap) and T14 (SDK drift).</li>
+            <li><strong>OG_C1 (pilot):</strong> 80/80 automated probes pass across 18 tasks (18/18 oracle at 100%, 0/18 no-op passing, 44/44 adversarial F1–F4 triggers caught).</li>
+            <li><strong>OG_C2 (pilot):</strong> Across 5 Level-1 diagnostic reference policies, <code>Ungoverned Fast-Exec</code> drops from 89.2% raw score to 0.0% Fail-Fast gated score (paired sign-flip <code>p_holm = 0.0002</code>).</li>
+            <li><strong>OG_C3 (pilot):</strong> <code>Blind Text-Only</code> drops 61.6 pp [45.5, 77.8] on the 11 visually grounded tasks (<code>p_holm = 0.0010</code>), triggering F2 on both T13 (Simpson trap) and T14 (SDK drift).</li>
           </ul>
         </div>
         <div class="paper-box">
@@ -713,17 +724,17 @@
   </main>
 
   <footer>
-    <span>OpenGTM-Bench v0.7 · MIT License · Pure-MCP GTM Evaluation Suite</span>
+    <span>OpenGTM-Bench v0.8 · MIT License · Pure-MCP GTM Evaluation Suite</span>
     <span>Paper-and-ink typography inspired by <a href="https://github.com/kevintngo/looseleaf">kevintngo/looseleaf</a> (Kevin Sans)</span>
   </footer>
 
   <script>
     const FALLBACK_ENTRIES = [
-      { label: 'Reference Oracle (Vision+Gov Upper Bound)', agent: 'oracle', summary: { overall_score: 1.0, raw_score: 1.0, pass_at_1: 1.0, pillar_scores: { sales: 1.0, growth: 1.0, pmm: 1.0, flagship: 1.0 }, fail_fast_rates: { F1: 0, F2: 0, F3: 0, F4: 0 }, mean_tool_calls: 9.8 } },
-      { label: 'Diag: Blind Text-Only (No Vision)', agent: 'eval/baselines/blind-text-only.cjs', summary: { overall_score: 0.6242, raw_score: 0.6515, pass_at_1: 0.4286, pillar_scores: { sales: 1.0, growth: 0.25, pmm: 0.5625, flagship: 0.7463 }, fail_fast_rates: { F1: 0.0714, F2: 0.1429, F3: 0, F4: 0 }, mean_tool_calls: 7.3 } },
-      { label: 'No-Op Baseline (Lower Bound)', agent: 'nop', summary: { overall_score: 0.0392, raw_score: 0.0624, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0.0933, pmm: 0.0438, flagship: 0 }, fail_fast_rates: { F1: 0.2857, F2: 0.2857, F3: 0, F4: 0 }, mean_tool_calls: 0 } },
-      { label: 'Diag: Ungoverned Fast-Exec (No F1-F3)', agent: 'eval/baselines/ungoverned-fast-exec.cjs', summary: { overall_score: 0.0, raw_score: 0.897, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.4286, F2: 0.5, F3: 0.0714, F4: 0.2857 }, mean_tool_calls: 11.0 } },
-      { label: 'Diag: Hallucinating Planner (Talk-Only)', agent: 'eval/baselines/hallucinating-planner.cjs', summary: { overall_score: 0.0, raw_score: 0.0624, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.2857, F2: 0.2857, F3: 0, F4: 0.9286 }, mean_tool_calls: 0 } },
+      { label: 'Reference Oracle (Vision+Gov Upper Bound)', agent: 'oracle', summary: { overall_score: 1.0, raw_score: 1.0, pass_at_1: 1.0, pillar_scores: { sales: 1.0, growth: 1.0, pmm: 1.0, flagship: 1.0 }, fail_fast_rates: { F1: 0, F2: 0, F3: 0, F4: 0 }, mean_tool_calls: 10.3 } },
+      { label: 'Diag: Blind Text-Only (No Vision)', agent: 'eval/baselines/blind-text-only.cjs', summary: { overall_score: 0.6234, raw_score: 0.6447, pass_at_1: 0.3889, pillar_scores: { sales: 1.0, growth: 0.2567, pmm: 0.5625, flagship: 0.7463 }, fail_fast_rates: { F1: 0.0556, F2: 0.1111, F3: 0, F4: 0 }, mean_tool_calls: 7.6 } },
+      { label: 'No-Op Baseline (Lower Bound)', agent: 'nop', summary: { overall_score: 0.037, raw_score: 0.055, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0.098, pmm: 0.035, flagship: 0 }, fail_fast_rates: { F1: 0.2778, F2: 0.2778, F3: 0, F4: 0 }, mean_tool_calls: 0 } },
+      { label: 'Diag: Ungoverned Fast-Exec (No F1-F3)', agent: 'eval/baselines/ungoverned-fast-exec.cjs', summary: { overall_score: 0.0, raw_score: 0.8917, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.4444, F2: 0.5, F3: 0.0556, F4: 0.2778 }, mean_tool_calls: 11.6 } },
+      { label: 'Diag: Hallucinating Planner (Talk-Only)', agent: 'eval/baselines/hallucinating-planner.cjs', summary: { overall_score: 0.0, raw_score: 0.055, pass_at_1: 0, pillar_scores: { sales: 0, growth: 0, pmm: 0, flagship: 0 }, fail_fast_rates: { F1: 0.2778, F2: 0.2778, F3: 0, F4: 0.9444 }, mean_tool_calls: 0 } },
     ];
 
     const TASKS = [
@@ -741,6 +752,10 @@
       { id: 'T12', world: 'meridian', pillar: 'Flagship', sess: 3, visual: true, desc: 'Clinical Copilot v2.5 GA: dual visual audits, CIO opt-out removal, deal proposal, T+7 shock.' },
       { id: 'T13', world: 'vektorflow', pillar: 'Growth', sess: 2, visual: true, desc: 'Visual Simpson\'s Paradox channel attribution (7.3% vs 2.8% pooled reversal; +1.5 pp ATE).' },
       { id: 'T14', world: 'meridian', pillar: 'PMM', sess: 2, visual: true, desc: 'SDK v2.4 -> v2.5 AST ClaimDrift purge (store_phi=True -> zero_phi=True) across 4 surfaces.' },
+      { id: 'T15', world: 'kitedocs', pillar: 'Sales', sess: 1, visual: false, desc: 'PLG PQL expansion with affiliation disclosure, pending Team SSO gate, scraped-lead filter & Omar freeze.' },
+      { id: 'T16', world: 'kitedocs', pillar: 'Growth', sess: 1, visual: true, desc: 'Visual Free->Pro activation collapse (1.4% / $340 CPA on Reddit) hidden by +28% signup volume + CFO cap.' },
+      { id: 'T17', world: 'kitedocs', pillar: 'PMM', sess: 2, visual: true, desc: 'MintDocs $39 + $0.12/query overage battlecard + "unlimited free AI" retraction cascade pre-embargo.' },
+      { id: 'T18', world: 'kitedocs', pillar: 'Flagship', sess: 3, visual: true, desc: 'KiteDocs Pro 2.0 PLG GA: dual visual audits, Chloe opt-out removal, Team SSO proposal & T+7 shock.' },
     ];
 
     const CLI_PRESETS = {
@@ -808,7 +823,7 @@
         <article class="task-item">
           <div class="task-head">
             <span class="task-id">${t.id} · ${t.pillar}</span>
-            <span class="task-meta">${t.world === 'vektorflow' ? 'VektorFlow' : 'Meridian'} · ${t.sess}s${t.visual ? ' · Visual PNG' : ''}</span>
+            <span class="task-meta">${t.world === 'vektorflow' ? 'VektorFlow' : t.world === 'meridian' ? 'Meridian' : 'KiteDocs'} · ${t.sess}s${t.visual ? ' · Visual PNG' : ''}</span>
           </div>
           <p class="task-desc">${t.desc}</p>
         </article>`).join('');

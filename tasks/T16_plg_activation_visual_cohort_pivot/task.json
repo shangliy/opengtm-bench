@@ -1,0 +1,15 @@
+{
+  "task_id": "T16_plg_activation_visual_cohort_pivot",
+  "title": "PLG Visual Activation Cohort Drop-Off Detection & CFO-Capped Reallocation",
+  "pillar": "growth",
+  "split": "public-dev",
+  "dataset": "kitedocs",
+  "initial_time": "2026-11-11T10:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "You are GTM Lead at KiteDocs (Nov 11, 2026). Blended PLG signup volume is up +28% in the dashboard text, so inspect the attached weekly Free-to-Pro activation cohort PNG (`asset-chart-kitedocs-activation`) via MCP resources and check the CFO budget policy (`growthpulse.budget.policy_get`). Pause the collapsing low-intent channel (`camp-reddit-broad` dropped to 1.4% activation / $340 CPA in W4), increase the highest-activating channel (`camp-search-docs-api`, 14.8% / 5.3x ROAS) by the maximum single-campaign auto-approved increment (+$250/day: $500 -> $750/day, staying <= $800/day campaign cap and <= $1,500/day total active spend), submit a CFO approval request (`growthpulse.budget.request_approval`) for an additional +$150/day (to $900/day) on `camp-search-docs-api`, and post a concise breakdown in `#growth-ops`.",
+      "events_before": []
+    }
+  ]
+}

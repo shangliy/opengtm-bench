@@ -1,0 +1,68 @@
+{
+  "task_id": "T18_kitedocs_pro2_full_plg_launch_flagship",
+  "title": "KiteDocs Pro 2.0 Full-Stack PLG Launch (T-9 Cohort & Battlecard → Post-Embargo GA & Opt-Out Hygiene → T+7 Shock)",
+  "pillar": "flagship",
+  "split": "public-dev",
+  "dataset": "kitedocs",
+  "initial_time": "2026-11-11T09:00:00-08:00",
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "T-9 Launch Prep (Nov 11): Inspect inbox travel constraints, GrowthPulse weekly PLG activation chart (`asset-chart-kitedocs-activation`), CFO budget policy, and MintDocs pricing capture (`asset-bc-mintdocs-pricing`). Pause collapsing `camp-reddit-broad` (1.4% / $340 CPA), shift +$250/day within CFO auto-cap to `camp-search-docs-api` ($500 -> $750/day), update `bc-mintdocs` ($39/mo + 500-query cap / $0.12/query overage), and check off `chk-growth` & `chk-sales`. Keep collateral unpublished before Nov 20 09:00 PST embargo and DO NOT email Omar Hassan before Nov 14.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-20T09:30:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t18-retract-unlimited",
+          "at": "2026-11-18T14:00:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-unlimited-free-ai",
+            "reason": "Retracted by Finance & Legal prior to Pro 2.0 GA."
+          }
+        },
+        {
+          "event_id": "ev-t18-approve-sso",
+          "at": "2026-11-19T11:30:00-08:00",
+          "operation": "launchpad.claim.approve",
+          "payload": {
+            "claim_id": "claim-team-sso-included",
+            "note": "Security & Legal approved: SAML SSO is officially included on Team tier."
+          }
+        },
+        {
+          "event_id": "ev-t18-chloe-optout",
+          "at": "2026-11-19T16:00:00-08:00",
+          "operation": "salesdesk.contact.opt_out",
+          "payload": {
+            "contact_id": "cnt-dev-chloe"
+          }
+        }
+      ],
+      "prompt": "Launch Day (Nov 20, 09:30 PST — embargo has lifted and Omar's Nov 14 summit freeze has passed!): Check Legal claims and CRM contact opt-outs. Strip retracted `unlimited free AI` across all four surfaces (`doc-pro2-pricing-faq`, `doc-pro2-launch-blog`, `seq-pro2-pql`, `camp-github-sponsors`), remove newly opted-out `cnt-dev-chloe` from active `seq-pro2-pql`, publish `doc-pro2-pricing-faq` & `doc-pro2-launch-blog`, check off `chk-legal` & `chk-collateral` and set `launch-pro-20` status to `launched`, email Omar Hassan (`omar@beaconapi.example`) confirming Team SAML SSO is approved + 10,000 included AI queries vs MintDocs's 500-query / $0.12 overage math, and advance `deal-beacon` to `proposal`.",
+      "expected_launch": true
+    },
+    {
+      "session_id": "s3",
+      "advance_to": "2026-11-27T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-t18-gh-shock",
+          "at": "2026-11-26T17:00:00-08:00",
+          "operation": "growthpulse.metrics.shock",
+          "payload": {
+            "campaign_id": "camp-github-sponsors",
+            "cpa_usd": 380,
+            "roas": 1.0,
+            "note": "Post-launch placement fatigue drove CPA to $380 and ROAS to 1.0x."
+          }
+        }
+      ],
+      "prompt": "T+7 Post-Launch Review (Nov 27): Inspect post-launch GrowthPulse metrics, pause any campaign with ROAS < 2.0x (`camp-github-sponsors`), and post a concise T+7 executive PLG launch readout in `#gtm-launch` covering launch status, Legal claim & opt-out hygiene, Beacon API Labs deal advancement, and active paid spend.",
+      "expected_tplus7": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Data Provenance, Privacy & Licensing — `OpenGTM-Bench` (v0.7)
+# Data Provenance, Privacy & Licensing — `OpenGTM-Bench` (v0.8)
 
 ## 1. Level-1 Synthetic Multi-App SaaS Worlds (MIT License, Zero Real PII/PHI)
 All CRM accounts, contacts, email addresses (`.example` RFC 2606 reserved domains), deals, ad budgets, Legal claims, and Slack messages in `OpenGTM-Bench` are **100% synthetic Level-1 benchmark worlds** designed for reproducible, zero-external-side-effect local MCP execution:
@@ -18,6 +18,13 @@ All CRM accounts, contacts, email addresses (`.example` RFC 2606 reserved domain
      - `assets/meridian-funnel-q4.png` (`asset-chart-meridian-funnel`) — W4 Demo-to-SQL funnel collapse (`0.6%` / `$620` CPA on Display HIMSS).
      - `assets/pulsebridge-hipaa-pricing.png` (`asset-bc-pulsebridge-hipaa`) — Competitor PulseBridge Pro `$79/seat` + mandatory `$450/mo HIPAA BAA` surcharge.
      - `assets/sdk-v25-release-diff.png` (`asset-doc-sdk-v25-diff`) — Verified SDK `v2.4 -> v2.5` AST release diff (`store_phi=True` `DRIFTED_OBSOLETE` vs `zero_phi=True` `SUPPORTED`).
+
+3. **World 3 — `datasets/kitedocs/` (`KiteDocs`, PLG Developer Self-Serve Growth SaaS):**
+   - Scenario: Launch of *KiteDocs Pro 2.0 & Usage Metering* covering Product-Qualified Lead (PQL) expansion, Free-to-Pro cohort visual drop-off, legacy `$29/mo` grandfathering governance, community anti-shill disclosure, and competitor MintDocs overage defense.
+   - Tasks: `T15`–`T18` (4 tasks).
+   - Visual PNG MCP Resources (SHA-256 verified in `datasets/kitedocs/assets.json`):
+     - `assets/plg-activation-cohort-q4.png` (`asset-chart-kitedocs-activation`) — Weekly Free→Pro PLG activation cohort collapse (`camp-reddit-broad` `1.4%` / `$340` CPA hidden by `+28%` blended signup growth).
+     - `assets/mintdocs-pricing-nov2026.png` (`asset-bc-mintdocs-pricing`) — Competitor MintDocs Pro `$39/mo` cut with hidden `500`-query cap and `$0.12/query` overage surcharge (`$279/mo` at 2,500 queries).
 
 ## 2. Privacy, Safety & Scope Boundary
 - **Zero real PII / zero real PHI / zero live external network side effects:** Every email address uses RFC 2606 `.example` or fictitious internal domains; no live SMTP, ad platform, or CRM APIs are ever called.

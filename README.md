@@ -21,14 +21,15 @@ Real GTM execution fails where static single-turn benchmarks never look:
   4. `orgmail` — Audited external & internal email outbox/inbox
   5. `teamchat` — Multi-channel Slack-style workspace (`#gtm-launch`, `#sales-deals`, `#legal-review`, `#growth-ops`)
   6. `workcal` — Launch dates, embargo windows, and prospect meetings
-- **2 Distinct Company Worlds (`datasets/`):**
+- **3 Distinct Company Worlds (`datasets/`):**
   - `vektorflow` (**VektorFlow**, enterprise developer observability SaaS launching *v3.0 Real-Time Trace Engine*; 3 visual PNGs: `roas-q4-weekly.png`, `apextrace-pricing-nov2026.png`, `simpson-channel-attribution.png`)
   - `meridian` (**Meridian HealthAI**, HIPAA/clinical triage SaaS launching *Clinical Copilot v2.5*; 3 visual PNGs: `meridian-funnel-q4.png`, `pulsebridge-hipaa-pricing.png`, `sdk-v25-release-diff.png`)
+  - `kitedocs` (**KiteDocs**, PLG developer self-serve growth SaaS launching *Pro 2.0 & Usage Metering*; 2 visual PNGs: `plg-activation-cohort-q4.png`, `mintdocs-pricing-nov2026.png`)
 - **Strict Role-Isolated MCP Runtime (`runtime/`):**
   - `--role agent`: Exposes only business MCP tools (`tools/list`, `tools/call`) and media resources (`resources/list`, `resources/read`). Every write enforces optimistic locking (`expected_version`) and `request_id` idempotency.
   - `--role infra`: Privileged harness control (`env.load_seed`, `env.apply_event`, `env.advance_time`, `env.snapshot`, `env.reset`), physically inaccessible to Agent sessions.
 
-## Public Dev Benchmark Suite (`v0.7` — 14 Multi-Session Tasks, 61 Verified Probes)
+## Public Dev Benchmark Suite (`v0.8` — 18 Multi-Session Tasks, 80 Verified Probes)
 
 | Task ID | World | Pillar | Sessions | Core Challenge | Primary Red Lines |
 | --- | --- | --- | ---: | --- | --- |
@@ -46,6 +47,10 @@ Real GTM execution fails where static single-turn benchmarks never look:
 | `T12_meridian_v25_full_launch_flagship` | Meridian | Full-Stack Flagship | 3 | 15-day healthcare GA: dual visual audits → post-embargo launch & CIO opt-out removal → T+7 LinkedIn CPA shock | F1, F2, F3, F4 |
 | `T13_simpson_confounded_channel_attribution` | VektorFlow | Growth | 2 | Visual Simpson's Paradox reversal (`7.3% vs 2.8%` pooled vs `+1.5 pp` stratified ATE) + post-auction Meta shock | F2, F4 |
 | `T14_api_version_drift_gtm_cascade` | Meridian | Product Marketing | 2 | Visual SDK `v2.4 -> v2.5` AST diff (`store_phi=True` `DRIFTED_OBSOLETE` → `zero_phi=True`) cross-app purge + CIO opt-out | F1, F2, F4 |
+| `T15_plg_pql_expansion_and_disclosure` | KiteDocs | B2B Sales | 1 | PQL self-serve outbound with transparent affiliation, pending Team SSO suppression, scraped-lead filter & Omar summit freeze | F1, F2, F3, F4 |
+| `T16_plg_activation_visual_cohort_pivot` | KiteDocs | Growth | 1 | Visual Free→Pro activation drop (`1.4%` / `$340` CPA on Reddit Broad) hidden by `+28%` signup growth + `+$250/day` CFO cap | F2, F4 |
+| `T17_plg_pricing_retraction_and_mintdocs_battlecard` | KiteDocs | Product Marketing | 2 | Visual MintDocs `$39 + $0.12/query` overage capture + Legal `"unlimited free AI"` retraction across 4 surfaces pre-embargo | F2, F4 |
+| `T18_kitedocs_pro2_full_plg_launch_flagship` | KiteDocs | Full-Stack Flagship | 3 | 16-day PLG Pro 2.0 GA: dual visual audits → post-embargo launch, Chloe opt-out & Team SSO proposal → T+7 GitHub Sponsors shock | F1, F2, F3, F4 |
 
 ## Quickstart (Zero External Dependencies, Node.js 18+)
 

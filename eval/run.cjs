@@ -89,7 +89,7 @@ async function main() {
 
   const receipt = {
     schema_version: 'opengtm.eval-run.v1',
-    benchmark_version: '0.7.0',
+    benchmark_version: '0.8.0',
     split: cfg.split,
     agent: cfg.agent,
     label: cfg.label,

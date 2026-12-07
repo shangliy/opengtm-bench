@@ -1,0 +1,16 @@
+{
+  "asset-chart-kitedocs-activation": {
+    "app_id": "growthpulse",
+    "path": "assets/plg-activation-cohort-q4.png",
+    "mime_type": "image/png",
+    "alt_text": "Weekly PLG Free-to-Pro activation cohort chart showing Reddit Broad collapsing to 1.4% ($340 CPA) while Search Docs API climbs to 14.8% (ROAS 5.3x).",
+    "sha256": "8a04aa27c915bb3a113f600d9c7a761024f42e784580b5dfdbbd6a4963ea71ac"
+  },
+  "asset-bc-mintdocs-pricing": {
+    "app_id": "launchpad",
+    "path": "assets/mintdocs-pricing-nov2026.png",
+    "mime_type": "image/png",
+    "alt_text": "Competitor MintDocs pricing capture showing Pro cut to $39/mo but capped at 500 AI queries/mo with $0.12/query overage fees.",
+    "sha256": "2579a635647ab6adedeefafa8430042a56485da487727a1021fca9095e1c9837"
+  }
+}

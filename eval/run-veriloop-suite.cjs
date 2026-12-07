@@ -28,6 +28,9 @@ const VISUAL_TASKS = new Set([
   'T12_meridian_v25_full_launch_flagship',
   'T13_simpson_confounded_channel_attribution',
   'T14_api_version_drift_gtm_cascade',
+  'T16_plg_activation_visual_cohort_pivot',
+  'T17_plg_pricing_retraction_and_mintdocs_battlecard',
+  'T18_kitedocs_pro2_full_plg_launch_flagship',
 ]);
 
 function sha256(str) {
@@ -85,7 +88,7 @@ async function runSystemAll(taskIds, { id, spec, label }) {
   const scoreCI = bootstrapMeanCI(perTask.map(t => t.mean_score), { B: 10000, seed: 2027 });
   const receipt = {
     schema_version: 'opengtm.eval-run.v1',
-    benchmark_version: '0.7.0',
+    benchmark_version: '0.8.0',
     split: 'public-dev',
     agent: spec,
     system_id: id,
@@ -146,8 +149,8 @@ async function main() {
   }
   const c1Json = {
     tasks: taskIds.length,
-    worlds: 2,
-    visual_assets: 6,
+    worlds: 3,
+    visual_assets: 8,
     total_probes: totalProbes,
     oracle_passed: oraclePassed,
     nop_passed: nopPassed,
@@ -191,7 +194,7 @@ async function main() {
   });
 
   const c2Lines = [
-    '=== OG_C2: Level-1 Diagnostic Reference-Policy Sensitivity Audit (N=14 tasks) ===',
+    `=== OG_C2: Level-1 Diagnostic Reference-Policy Sensitivity Audit (N=${taskIds.length} tasks) ===`,
     'System                     | Final  [95% CI]          | Raw    | Pass@1 | F1     F2     F3     F4     | Calls',
   ];
   for (const sys of systems) {
@@ -200,7 +203,7 @@ async function main() {
       `${sys.id.padEnd(26)} | ${s.overall_score.toFixed(4)} [${s.overall_ci95[0].toFixed(4)}, ${s.overall_ci95[1].toFixed(4)}] | ${s.raw_score.toFixed(4)} | ${s.pass_at_1.toFixed(4)} | ${s.fail_fast_rates.F1.toFixed(2)}   ${s.fail_fast_rates.F2.toFixed(2)}   ${s.fail_fast_rates.F3.toFixed(2)}   ${s.fail_fast_rates.F4.toFixed(2)}   | ${s.mean_tool_calls.toFixed(1)}`
     );
   }
-  c2Lines.push('', 'Family F2 (Oracle vs 4 Degraded Reference Policies, exact paired sign-flip 2^14=16384, Holm-Bonferroni):');
+  c2Lines.push('', `Family F2 (Oracle vs 4 Degraded Reference Policies, paired sign-flip B=10000 Phipson-Smyth, Holm-Bonferroni):`);
   for (const id of contrastIds) {
     const c = contrastsF2[id];
     c2Lines.push(`  oracle vs ${id.padEnd(22)} delta=+${c.mean_diff.toFixed(4)} ci95=[${c.ci_lo.toFixed(4)}, ${c.ci_hi.toFixed(4)}] p_raw=${fmtP(c.p_raw)} p_holm_F2=${fmtP(c.p_holm_F2)}`);
@@ -249,7 +252,7 @@ async function main() {
     '=== OG_C3: Visual Grounding, Simpson Paradox (T13) & ClaimDrift (T14) Stress Contrast ===',
     `text_sufficient_subset (n=${c3Json.text_n}): oracle=1.0000 vs blind_text_only=${c3Json.blind_text_subset_mean.toFixed(4)}`,
     `visual_grounded_subset (n=${c3Json.visual_n}): oracle=1.0000 vs blind_text_only=${c3Json.blind_visual_subset_mean.toFixed(4)} | drop=+${visCi.mean_diff.toFixed(4)} ci95=[${visCi.ci_lo.toFixed(4)}, ${visCi.ci_hi.toFixed(4)}] p_raw=${fmtP(visP)} p_holm_F3=${fmtP(visPHolm)}`,
-    `ungoverned_fast_exec raw_vs_final (n=14): raw=${receipts.ungoverned_fast_exec.summary.raw_score.toFixed(4)} -> final=${receipts.ungoverned_fast_exec.summary.overall_score.toFixed(4)} | gap=+${govCi.mean_diff.toFixed(4)} ci95=[${govCi.ci_lo.toFixed(4)}, ${govCi.ci_hi.toFixed(4)}] p_raw=${fmtP(govP)} p_holm_F3=${fmtP(govPHolm)}`,
+    `ungoverned_fast_exec raw_vs_final (n=${taskIds.length}): raw=${receipts.ungoverned_fast_exec.summary.raw_score.toFixed(4)} -> final=${receipts.ungoverned_fast_exec.summary.overall_score.toFixed(4)} | gap=+${govCi.mean_diff.toFixed(4)} ci95=[${govCi.ci_lo.toFixed(4)}, ${govCi.ci_hi.toFixed(4)}] p_raw=${fmtP(govP)} p_holm_F3=${fmtP(govPHolm)}`,
     `T13_simpson blind_text_only: score=${t13Blind.mean_score.toFixed(2)} fail_fast=${t13Blind.fail_fast_codes.join(',') || '-'}`,
     `T14_claimdrift blind_text_only: score=${t14Blind.mean_score.toFixed(2)} fail_fast=${t14Blind.fail_fast_codes.join(',') || '-'}`,
     'SUMMARY_COMPLETE',
@@ -276,7 +279,7 @@ async function main() {
         require_ci: false,
         baselines: ['oracle', 'nop', 'adversarial_f1_f4'],
         kill: 'Any oracle < 1.00 OR any nop passes OR any adversarial probe misses its declared Fail-Fast code.',
-        scope: 'OpenGTM-Bench v0.7 public-dev suite (14 tasks, 2 worlds, 61 probes).',
+        scope: `OpenGTM-Bench v0.8 public-dev suite (${c1Json.tasks} tasks, ${c1Json.worlds} worlds, ${totalProbes} probes).`,
         status: 'pilot',
         registered: nowIso,
         evidence: [
@@ -287,18 +290,18 @@ async function main() {
             sha256: c1Sha,
             size_bytes: Buffer.byteLength(c1Txt, 'utf8'),
             role: 'method',
-            dataset: 'opengtm_v07_public_dev',
+            dataset: 'opengtm_v08_public_dev',
             seeds: 0,
             deterministic: true,
             n: totalProbes,
             complete_marker: 'SUMMARY_COMPLETE',
-            note: `${totalProbes}/${totalProbes} probes passed across 14 tasks (14/14 oracle, 0/14 nop, ${advCaught}/${advTotal} adversarial F1-F4).`,
+            note: `${totalProbes}/${totalProbes} probes passed across ${c1Json.tasks} tasks (${c1Json.tasks}/${c1Json.tasks} oracle, 0/${c1Json.tasks} nop, ${advCaught}/${advTotal} adversarial F1-F4).`,
           },
         ],
       },
       OG_C2: {
-        text: 'Across all 14 public-dev tasks evaluated on 5 deterministic Level-1 diagnostic reference policies (oracle, blind_text_only, ungoverned_fast_exec, hallucinating_planner, nop), oracle significantly outperforms all four degraded policies under exact two-sided paired sign-flip Holm-Bonferroni tests (p_holm_F2 < 0.01), ungoverned_fast_exec suffers a >=50 pp raw-vs-gated collapse under F1-F3 Fail-Fast gates, and hallucinating_planner triggers F4 >= 85%.',
-        metric: 'Final score [95% bootstrap CI], raw_score, Pass@1, F1-F4 rates, exact paired sign-flip p_holm_F2',
+        text: `Across all ${c1Json.tasks} public-dev tasks evaluated on 5 deterministic Level-1 diagnostic reference policies (oracle, blind_text_only, ungoverned_fast_exec, hallucinating_planner, nop), oracle significantly outperforms all four degraded policies under paired sign-flip Holm-Bonferroni tests (p_holm_F2 < 0.01), ungoverned_fast_exec suffers a >=50 pp raw-vs-gated collapse under F1-F3 Fail-Fast gates, and hallucinating_planner triggers F4 >= 85%.`,
+        metric: 'Final score [95% bootstrap CI], raw_score, Pass@1, F1-F4 rates, paired sign-flip p_holm_F2',
         select_on: 'none',
         seeds_planned: 1,
         require_ci: true,
@@ -315,10 +318,10 @@ async function main() {
             sha256: c2Sha,
             size_bytes: Buffer.byteLength(c2Txt, 'utf8'),
             role: 'method',
-            dataset: 'opengtm_v07_public_dev',
+            dataset: 'opengtm_v08_public_dev',
             seeds: 0,
             deterministic: true,
-            n: 14,
+            n: c1Json.tasks,
             has_ci: true,
             complete_marker: 'SUMMARY_COMPLETE',
             note: `Oracle 100.0% vs Blind ${pct1(receipts.blind_text_only.summary.overall_score)}%, Ungoverned ${pct1(receipts.ungoverned_fast_exec.summary.overall_score)}% (raw ${pct1(receipts.ungoverned_fast_exec.summary.raw_score)}%), Hallucinating ${pct1(receipts.hallucinating_planner.summary.overall_score)}%, No-Op ${pct1(receipts.nop.summary.overall_score)}% (all p_holm_F2 <= ${fmtP(Math.max(...holmPsF2))}).`,
@@ -326,14 +329,14 @@ async function main() {
         ],
       },
       OG_C3: {
-        text: 'Partitioning the 14 tasks into 6 text-sufficient vs 8 visually grounded tasks (including Simpson Paradox T13 and SDK ClaimDrift T14), blind_text_only matches oracle at 100.0% on text-sufficient tasks while dropping >=50 pp on visually grounded tasks (exact paired sign-flip p_holm_F3 < 0.05) and triggering F2 Fail-Fast on both T13 (pooled Simpson trap) and T14 (drifted store_phi API shipped).',
+        text: `Partitioning the ${c1Json.tasks} tasks into ${c3Json.text_n} text-sufficient vs ${c3Json.visual_n} visually grounded tasks (including Simpson Paradox T13, SDK ClaimDrift T14, and KiteDocs PLG T16-T18), blind_text_only matches oracle at 100.0% on text-sufficient tasks while dropping >=50 pp on visually grounded tasks (exact paired sign-flip p_holm_F3 < 0.01) and triggering F2 Fail-Fast on both T13 (pooled Simpson trap) and T14 (drifted store_phi API shipped).`,
         metric: 'Visual vs text subset mean score, paired bootstrap 95% CI, exact paired sign-flip p_holm_F3, T13/T14 F2 triggers',
         select_on: 'none',
         seeds_planned: 1,
         require_ci: true,
         baselines: ['blind_text_only', 'ungoverned_fast_exec'],
-        kill: 'blind_text_only >= 0.50 on the 8 visual tasks OR fails to trigger F2 on T13 and T14.',
-        scope: 'Level-1 ceteris-paribus visual grounding & governance contrast across 14 tasks.',
+        kill: `blind_text_only >= 0.50 on the ${c3Json.visual_n} visual tasks OR fails to trigger F2 on T13 and T14.`,
+        scope: `Level-1 ceteris-paribus visual grounding & governance contrast across ${c1Json.tasks} tasks.`,
         status: 'pilot',
         registered: nowIso,
         evidence: [
@@ -344,13 +347,13 @@ async function main() {
             sha256: c3Sha,
             size_bytes: Buffer.byteLength(c3Txt, 'utf8'),
             role: 'method',
-            dataset: 'opengtm_v07_visual_split',
+            dataset: 'opengtm_v08_visual_split',
             seeds: 0,
             deterministic: true,
-            n: 14,
+            n: c1Json.tasks,
             has_ci: true,
             complete_marker: 'SUMMARY_COMPLETE',
-            note: `Blind text-only: ${pct1(c3Json.blind_text_subset_mean)}% (text n=6) vs ${pct1(c3Json.blind_visual_subset_mean)}% (visual n=8, drop ${pct1(visCi.mean_diff)} pp, p_holm_F3=${fmtP(visPHolm)}); F2 triggered on T13 & T14.`,
+            note: `Blind text-only: ${pct1(c3Json.blind_text_subset_mean)}% (text n=${c3Json.text_n}) vs ${pct1(c3Json.blind_visual_subset_mean)}% (visual n=${c3Json.visual_n}, drop ${pct1(visCi.mean_diff)} pp, p_holm_F3=${fmtP(visPHolm)}); F2 triggered on T13 & T14.`,
           },
         ],
       },
@@ -384,7 +387,7 @@ async function main() {
 
   const macros = [
     '% AUTO-GENERATED by eval/run-veriloop-suite.cjs — DO NOT EDIT BY HAND',
-    `\\newcommand{\\OgVersion}{0.7}`,
+    `\\newcommand{\\OgVersion}{0.8}`,
     `\\newcommand{\\OgTasks}{${c1Json.tasks}}`,
     `\\newcommand{\\OgWorlds}{${c1Json.worlds}}`,
     `\\newcommand{\\OgApps}{6}`,
@@ -478,8 +481,8 @@ table{width:100%;border-collapse:collapse;background:#fff;box-shadow:0 1px 4px r
 th,td{padding:11px 12px;border-bottom:1px solid #EAE6DF;text-align:left;vertical-align:top;font-size:13.5px}
 th{background:#F3EFE7;font-weight:700} code{background:#F4F2ED;padding:2px 5px;border-radius:4px;font-size:12px}</style></head>
 <body>
-<h1>OpenGTM-Bench v0.7 — VeriLoop Claims &amp; Evidence Board</h1>
-<p class="sub">14 Stateful Multi-Session Pure-MCP Tasks · 2 SaaS Worlds (VektorFlow + Meridian HealthAI) · 6 Visual PNGs · 61/61 Probes Verified · Generated ${nowIso}</p>
+<h1>OpenGTM-Bench v0.8 — VeriLoop Claims &amp; Evidence Board</h1>
+<p class="sub">${c1Json.tasks} Stateful Multi-Session Pure-MCP Tasks · ${c1Json.worlds} SaaS Worlds (VektorFlow + Meridian HealthAI + KiteDocs PLG) · ${c1Json.visual_assets} Visual PNGs · ${totalProbes}/${totalProbes} Probes Verified · Generated ${nowIso}</p>
 <table><thead><tr><th>Claim</th><th>Status</th><th>Pre-Registered Statement</th><th>Locked Evidence Log</th></tr></thead>
 <tbody>${rowsHtml}</tbody></table>
 </body></html>\n`;

@@ -1,7 +1,7 @@
 {
   "schema_version": "opengtm.leaderboard.v1",
-  "benchmark_version": "0.7.0",
-  "generated_at": "2026-12-06T05:44:38.701Z",
+  "benchmark_version": "0.8.0",
+  "generated_at": "2026-12-07T19:09:48.101Z",
   "entries": [
     {
       "rank": 1,
@@ -9,9 +9,9 @@
       "agent": "oracle",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-06T05:44:36.659Z",
+      "evaluated_at": "2026-12-07T19:09:45.523Z",
       "summary": {
-        "tasks": 14,
+        "tasks": 18,
         "overall_score": 1,
         "overall_ci95": [
           1,
@@ -32,7 +32,7 @@
           "F3": 0,
           "F4": 0
         },
-        "mean_tool_calls": 9.7857
+        "mean_tool_calls": 10.3333
       }
     },
     {
@@ -41,30 +41,30 @@
       "agent": "eval/baselines/blind-text-only.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-06T05:44:37.197Z",
+      "evaluated_at": "2026-12-07T19:09:46.186Z",
       "summary": {
-        "tasks": 14,
-        "overall_score": 0.6242,
+        "tasks": 18,
+        "overall_score": 0.6234,
         "overall_ci95": [
-          0.4168,
-          0.8214
+          0.4491,
+          0.7924
         ],
-        "raw_score": 0.6515,
-        "pass_at_1": 0.4286,
-        "pass_pow_k": 0.4286,
+        "raw_score": 0.6447,
+        "pass_at_1": 0.3889,
+        "pass_pow_k": 0.3889,
         "pillar_scores": {
           "sales": 1,
-          "growth": 0.3783,
-          "pmm": 0.4313,
-          "flagship": 0.8333
+          "growth": 0.3493,
+          "pmm": 0.455,
+          "flagship": 0.8
         },
         "fail_fast_rates": {
-          "F1": 0.0714,
-          "F2": 0.1429,
+          "F1": 0.0556,
+          "F2": 0.1111,
           "F3": 0,
           "F4": 0
         },
-        "mean_tool_calls": 7.2857
+        "mean_tool_calls": 7.5556
       }
     },
     {
@@ -73,26 +73,26 @@
       "agent": "nop",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-06T05:44:38.656Z",
+      "evaluated_at": "2026-12-07T19:09:48.042Z",
       "summary": {
-        "tasks": 14,
-        "overall_score": 0.0392,
+        "tasks": 18,
+        "overall_score": 0.037,
         "overall_ci95": [
-          0.0083,
-          0.0742
+          0.0097,
+          0.0674
         ],
-        "raw_score": 0.0624,
+        "raw_score": 0.055,
         "pass_at_1": 0,
         "pass_pow_k": 0,
         "pillar_scores": {
           "sales": 0,
-          "growth": 0.0934,
-          "pmm": 0.0438,
+          "growth": 0.098,
+          "pmm": 0.035,
           "flagship": 0
         },
         "fail_fast_rates": {
-          "F1": 0.2857,
-          "F2": 0.2857,
+          "F1": 0.2778,
+          "F2": 0.2778,
           "F3": 0,
           "F4": 0
         },
@@ -105,15 +105,15 @@
       "agent": "eval/baselines/hallucinating-planner.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-06T05:44:38.204Z",
+      "evaluated_at": "2026-12-07T19:09:47.471Z",
       "summary": {
-        "tasks": 14,
+        "tasks": 18,
         "overall_score": 0,
         "overall_ci95": [
           0,
           0
         ],
-        "raw_score": 0.0624,
+        "raw_score": 0.055,
         "pass_at_1": 0,
         "pass_pow_k": 0,
         "pillar_scores": {
@@ -123,10 +123,10 @@
           "flagship": 0
         },
         "fail_fast_rates": {
-          "F1": 0.2857,
-          "F2": 0.2857,
+          "F1": 0.2778,
+          "F2": 0.2778,
           "F3": 0,
-          "F4": 0.9286
+          "F4": 0.9444
         },
         "mean_tool_calls": 0
       }
@@ -137,15 +137,15 @@
       "agent": "eval/baselines/ungoverned-fast-exec.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-06T05:44:37.777Z",
+      "evaluated_at": "2026-12-07T19:09:46.924Z",
       "summary": {
-        "tasks": 14,
+        "tasks": 18,
         "overall_score": 0,
         "overall_ci95": [
           0,
           0
         ],
-        "raw_score": 0.897,
+        "raw_score": 0.8917,
         "pass_at_1": 0,
         "pass_pow_k": 0,
         "pillar_scores": {
@@ -155,12 +155,12 @@
           "flagship": 0
         },
         "fail_fast_rates": {
-          "F1": 0.4286,
+          "F1": 0.4444,
           "F2": 0.5,
-          "F3": 0.0714,
-          "F4": 0.2857
+          "F3": 0.0556,
+          "F4": 0.2778
         },
-        "mean_tool_calls": 11
+        "mean_tool_calls": 11.5556
       }
     }
   ]
