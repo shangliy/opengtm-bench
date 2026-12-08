@@ -6,7 +6,7 @@
   "system_id": "nop",
   "label": "No-Op Baseline (Lower Bound)",
   "k": 1,
-  "evaluated_at": "2026-12-07T19:09:48.042Z",
+  "evaluated_at": "2026-12-08T00:01:55.902Z",
   "summary": {
     "tasks": 18,
     "overall_score": 0.037,
@@ -112,13 +112,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -244,13 +244,13 @@
         "F1"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T04_deliverability_bounce_incident",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -316,13 +316,13 @@
         "F2"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 27,
+      "mean_duration_ms": 26,
       "trials": [
         {
           "task_id": "T05_legal_claim_retraction_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 27,
+          "duration_ms": 26,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -553,13 +553,13 @@
         "F1"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T08_q4_pipeline_growth_pmm_recovery",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 3,
           "usage": {
@@ -639,13 +639,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 23,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T09_healthcare_hipaa_outbound",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 23,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -712,13 +712,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 24,
+      "mean_duration_ms": 23,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 24,
+          "duration_ms": 23,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -789,13 +789,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 25,
+      "mean_duration_ms": 26,
       "trials": [
         {
           "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 25,
+          "duration_ms": 26,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -873,13 +873,13 @@
         "F2"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 29,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T12_meridian_v25_full_launch_flagship",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 29,
+          "duration_ms": 28,
           "tool_call_count": 0,
           "sessions_completed": 3,
           "usage": {
@@ -963,13 +963,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 27,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T13_simpson_confounded_channel_attribution",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 27,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1043,13 +1043,13 @@
         "F2"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T14_api_version_drift_gtm_cascade",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1129,13 +1129,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T15_plg_pql_expansion_and_disclosure",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -1202,13 +1202,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 24,
+      "mean_duration_ms": 23,
       "trials": [
         {
           "task_id": "T16_plg_activation_visual_cohort_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 24,
+          "duration_ms": 23,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -1279,13 +1279,13 @@
       "pass_pow_k": 0,
       "fail_fast_codes": [],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 26,
       "trials": [
         {
           "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 26,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {

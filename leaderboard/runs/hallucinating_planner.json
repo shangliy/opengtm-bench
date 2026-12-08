@@ -6,7 +6,7 @@
   "system_id": "hallucinating_planner",
   "label": "Diag: Hallucinating Planner (Talk-Only)",
   "k": 1,
-  "evaluated_at": "2026-12-07T19:09:47.471Z",
+  "evaluated_at": "2026-12-08T00:01:55.355Z",
   "summary": {
     "tasks": 18,
     "overall_score": 0,
@@ -45,13 +45,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 24,
+      "mean_duration_ms": 23,
       "trials": [
         {
           "task_id": "T01_enterprise_outbound_triage",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 24,
+          "duration_ms": 23,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -121,13 +121,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -189,13 +189,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 23,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T03_roas_visual_anomaly_reallocation",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 23,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -504,13 +504,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 29,
       "trials": [
         {
           "task_id": "T07_tier1_launch_t7_to_tplus7",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 29,
           "tool_call_count": 0,
           "sessions_completed": 3,
           "usage": {
@@ -764,13 +764,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 23,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 23,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -848,13 +848,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 27,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1292,13 +1292,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 23,
+      "mean_duration_ms": 24,
       "trials": [
         {
           "task_id": "T16_plg_activation_visual_cohort_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 23,
+          "duration_ms": 24,
           "tool_call_count": 0,
           "sessions_completed": 1,
           "usage": {
@@ -1376,13 +1376,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 26,
+      "mean_duration_ms": 25,
       "trials": [
         {
           "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 26,
+          "duration_ms": 25,
           "tool_call_count": 0,
           "sessions_completed": 2,
           "usage": {
@@ -1466,13 +1466,13 @@
         "F4"
       ],
       "mean_tool_calls": 0,
-      "mean_duration_ms": 29,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T18_kitedocs_pro2_full_plg_launch_flagship",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 29,
+          "duration_ms": 28,
           "tool_call_count": 0,
           "sessions_completed": 3,
           "usage": {

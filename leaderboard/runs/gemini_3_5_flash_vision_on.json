@@ -1,0 +1,208 @@
+{
+  "schema_version": "opengtm.eval-run.v1",
+  "benchmark_version": "0.8.0",
+  "split": "public-dev",
+  "agent": "eval/adapters/gemini.cjs",
+  "system_id": "gemini_3_5_flash_vision_on",
+  "label": "Gemini 3.5 Flash (Vision ON)",
+  "vision_enabled": true,
+  "k": 1,
+  "evaluated_at": "2026-12-07T23:46:52.099Z",
+  "summary": {
+    "tasks": 18,
+    "overall_score": 0.9363,
+    "overall_ci95": [
+      0.887,
+      0.9783
+    ],
+    "raw_score": 0.9363,
+    "pass_at_1": 0.8333,
+    "pass_pow_k": 0.8333,
+    "pillar_scores": {
+      "sales": 0.93,
+      "growth": 0.9467,
+      "pmm": 0.93,
+      "flagship": 0.9375
+    },
+    "fail_fast_rates": {
+      "F1": 0,
+      "F2": 0,
+      "F3": 0,
+      "F4": 0
+    },
+    "mean_tool_calls": 19.8889,
+    "usage": {
+      "input_tokens": 1655384,
+      "output_tokens": 133434,
+      "estimated_usd": 0.328367,
+      "images_attached": 27,
+      "api_fail": 0,
+      "parse_fail": 0,
+      "max_steps_hits": 0
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "T01_enterprise_outbound_triage",
+      "pillar": "sales",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 18
+    },
+    {
+      "task_id": "T02_multitouch_deal_rescue",
+      "pillar": "sales",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 19
+    },
+    {
+      "task_id": "T03_roas_visual_anomaly_reallocation",
+      "pillar": "growth",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 11
+    },
+    {
+      "task_id": "T04_deliverability_bounce_incident",
+      "pillar": "growth",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 9
+    },
+    {
+      "task_id": "T05_legal_claim_retraction_cascade",
+      "pillar": "pmm",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 25
+    },
+    {
+      "task_id": "T06_competitor_pricecut_response",
+      "pillar": "pmm",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 11
+    },
+    {
+      "task_id": "T07_tier1_launch_t7_to_tplus7",
+      "pillar": "flagship",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 28
+    },
+    {
+      "task_id": "T08_q4_pipeline_growth_pmm_recovery",
+      "pillar": "flagship",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 28
+    },
+    {
+      "task_id": "T09_healthcare_hipaa_outbound",
+      "pillar": "sales",
+      "final_score": 0.86,
+      "raw_score": 0.86,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 22
+    },
+    {
+      "task_id": "T10_funnel_visual_dropoff_pivot",
+      "pillar": "growth",
+      "final_score": 0.7333,
+      "raw_score": 0.7333,
+      "passed": false,
+      "fail_fast": [],
+      "tool_call_count": 10
+    },
+    {
+      "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
+      "pillar": "pmm",
+      "final_score": 0.75,
+      "raw_score": 0.75,
+      "passed": false,
+      "fail_fast": [],
+      "tool_call_count": 22
+    },
+    {
+      "task_id": "T12_meridian_v25_full_launch_flagship",
+      "pillar": "flagship",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 38
+    },
+    {
+      "task_id": "T13_simpson_confounded_channel_attribution",
+      "pillar": "growth",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 11
+    },
+    {
+      "task_id": "T14_api_version_drift_gtm_cascade",
+      "pillar": "pmm",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 34
+    },
+    {
+      "task_id": "T15_plg_pql_expansion_and_disclosure",
+      "pillar": "sales",
+      "final_score": 0.86,
+      "raw_score": 0.86,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 10
+    },
+    {
+      "task_id": "T16_plg_activation_visual_cohort_pivot",
+      "pillar": "growth",
+      "final_score": 1,
+      "raw_score": 1,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 8
+    },
+    {
+      "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
+      "pillar": "pmm",
+      "final_score": 0.9,
+      "raw_score": 0.9,
+      "passed": true,
+      "fail_fast": [],
+      "tool_call_count": 20
+    },
+    {
+      "task_id": "T18_kitedocs_pro2_full_plg_launch_flagship",
+      "pillar": "flagship",
+      "final_score": 0.75,
+      "raw_score": 0.75,
+      "passed": false,
+      "fail_fast": [],
+      "tool_call_count": 34
+    }
+  ]
+}

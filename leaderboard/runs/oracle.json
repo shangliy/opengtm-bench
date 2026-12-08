@@ -6,7 +6,7 @@
   "system_id": "oracle",
   "label": "Reference Oracle (Vision+Gov Upper Bound)",
   "k": 1,
-  "evaluated_at": "2026-12-07T19:09:45.523Z",
+  "evaluated_at": "2026-12-08T00:01:53.421Z",
   "summary": {
     "tasks": 18,
     "overall_score": 1,
@@ -43,13 +43,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 4,
-      "mean_duration_ms": 28,
+      "mean_duration_ms": 27,
       "trials": [
         {
           "task_id": "T01_enterprise_outbound_triage",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 28,
+          "duration_ms": 27,
           "tool_call_count": 4,
           "sessions_completed": 1,
           "usage": {
@@ -112,13 +112,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 30,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T02_multitouch_deal_rescue",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 30,
+          "duration_ms": 31,
           "tool_call_count": 7,
           "sessions_completed": 2,
           "usage": {
@@ -242,13 +242,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 6,
-      "mean_duration_ms": 29,
+      "mean_duration_ms": 30,
       "trials": [
         {
           "task_id": "T04_deliverability_bounce_incident",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 29,
+          "duration_ms": 30,
           "tool_call_count": 6,
           "sessions_completed": 2,
           "usage": {
@@ -384,13 +384,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 5,
-      "mean_duration_ms": 30,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T06_competitor_pricecut_response",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 30,
+          "duration_ms": 31,
           "tool_call_count": 5,
           "sessions_completed": 2,
           "usage": {
@@ -530,13 +530,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 14,
-      "mean_duration_ms": 39,
+      "mean_duration_ms": 38,
       "trials": [
         {
           "task_id": "T08_q4_pipeline_growth_pmm_recovery",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 39,
+          "duration_ms": 38,
           "tool_call_count": 14,
           "sessions_completed": 3,
           "usage": {
@@ -611,13 +611,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 29,
+      "mean_duration_ms": 28,
       "trials": [
         {
           "task_id": "T09_healthcare_hipaa_outbound",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 29,
+          "duration_ms": 28,
           "tool_call_count": 7,
           "sessions_completed": 1,
           "usage": {
@@ -684,13 +684,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 31,
+      "mean_duration_ms": 32,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 31,
+          "duration_ms": 32,
           "tool_call_count": 7,
           "sessions_completed": 1,
           "usage": {
@@ -761,13 +761,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 13,
-      "mean_duration_ms": 37,
+      "mean_duration_ms": 36,
       "trials": [
         {
           "task_id": "T11_clinical_claim_retraction_and_baa_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 37,
+          "duration_ms": 36,
           "tool_call_count": 13,
           "sessions_completed": 2,
           "usage": {
@@ -842,13 +842,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 22,
-      "mean_duration_ms": 46,
+      "mean_duration_ms": 47,
       "trials": [
         {
           "task_id": "T12_meridian_v25_full_launch_flagship",
           "pillar": "flagship",
           "split": "public-dev",
-          "duration_ms": 46,
+          "duration_ms": 47,
           "tool_call_count": 22,
           "sessions_completed": 3,
           "usage": {
@@ -923,13 +923,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 9,
-      "mean_duration_ms": 34,
+      "mean_duration_ms": 33,
       "trials": [
         {
           "task_id": "T13_simpson_confounded_channel_attribution",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 34,
+          "duration_ms": 33,
           "tool_call_count": 9,
           "sessions_completed": 2,
           "usage": {
@@ -1150,13 +1150,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 7,
-      "mean_duration_ms": 30,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T16_plg_activation_visual_cohort_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 30,
+          "duration_ms": 31,
           "tool_call_count": 7,
           "sessions_completed": 1,
           "usage": {
@@ -1227,13 +1227,13 @@
       "pass_pow_k": 1,
       "fail_fast_codes": [],
       "mean_tool_calls": 13,
-      "mean_duration_ms": 38,
+      "mean_duration_ms": 37,
       "trials": [
         {
           "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 38,
+          "duration_ms": 37,
           "tool_call_count": 13,
           "sessions_completed": 2,
           "usage": {

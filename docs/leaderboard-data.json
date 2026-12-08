@@ -1,7 +1,7 @@
 {
   "schema_version": "opengtm.leaderboard.v1",
   "benchmark_version": "0.8.0",
-  "generated_at": "2026-12-07T19:09:48.101Z",
+  "generated_at": "2026-12-08T00:01:55.955Z",
   "entries": [
     {
       "rank": 1,
@@ -9,7 +9,7 @@
       "agent": "oracle",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-07T19:09:45.523Z",
+      "evaluated_at": "2026-12-08T00:01:53.421Z",
       "summary": {
         "tasks": 18,
         "overall_score": 1,
@@ -37,11 +37,257 @@
     },
     {
       "rank": 2,
+      "label": "Gemini 3 Flash (Vision OFF)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:52:12.711Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.9844,
+        "overall_ci95": [
+          0.9611,
+          1
+        ],
+        "raw_score": 0.9844,
+        "pass_at_1": 1,
+        "pass_pow_k": 1,
+        "pillar_scores": {
+          "sales": 0.93,
+          "growth": 1,
+          "pmm": 1,
+          "flagship": 1
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 19.6111,
+        "usage": {
+          "input_tokens": 1068947,
+          "output_tokens": 205538,
+          "estimated_usd": 0.283663,
+          "images_attached": 0,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "label": "Gemini 3 Flash (Vision ON)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:52:12.708Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.9844,
+        "overall_ci95": [
+          0.9611,
+          1
+        ],
+        "raw_score": 0.9844,
+        "pass_at_1": 1,
+        "pass_pow_k": 1,
+        "pillar_scores": {
+          "sales": 0.93,
+          "growth": 1,
+          "pmm": 1,
+          "flagship": 1
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 20.8333,
+        "usage": {
+          "input_tokens": 1244325,
+          "output_tokens": 140589,
+          "estimated_usd": 0.271004,
+          "images_attached": 18,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "label": "Gemini 3.5 Flash (Vision OFF)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:46:52.102Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.9482,
+        "overall_ci95": [
+          0.9046,
+          0.9861
+        ],
+        "raw_score": 0.9482,
+        "pass_at_1": 0.8333,
+        "pass_pow_k": 0.8333,
+        "pillar_scores": {
+          "sales": 0.965,
+          "growth": 1,
+          "pmm": 0.8917,
+          "flagship": 0.9375
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 20.6111,
+        "usage": {
+          "input_tokens": 1650465,
+          "output_tokens": 133987,
+          "estimated_usd": 0.327959,
+          "images_attached": 0,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "label": "Gemini 3.5 Flash (Vision ON)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:46:52.099Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.9363,
+        "overall_ci95": [
+          0.887,
+          0.9783
+        ],
+        "raw_score": 0.9363,
+        "pass_at_1": 0.8333,
+        "pass_pow_k": 0.8333,
+        "pillar_scores": {
+          "sales": 0.93,
+          "growth": 0.9467,
+          "pmm": 0.93,
+          "flagship": 0.9375
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 19.8889,
+        "usage": {
+          "input_tokens": 1655384,
+          "output_tokens": 133434,
+          "estimated_usd": 0.328367,
+          "images_attached": 27,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "label": "Gemini 3.5 Flash-Lite (Vision ON)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:37:32.396Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.9354,
+        "overall_ci95": [
+          0.8859,
+          0.9789
+        ],
+        "raw_score": 0.9354,
+        "pass_at_1": 0.8333,
+        "pass_pow_k": 0.8333,
+        "pillar_scores": {
+          "sales": 0.93,
+          "growth": 0.9467,
+          "pmm": 0.9267,
+          "flagship": 0.9375
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0
+        },
+        "mean_tool_calls": 24.4444,
+        "usage": {
+          "input_tokens": 1522722,
+          "output_tokens": 40819,
+          "estimated_usd": 0.126449,
+          "images_attached": 16,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "label": "Gemini 3.5 Flash-Lite (Vision OFF)",
+      "agent": "eval/adapters/gemini.cjs",
+      "split": "public-dev",
+      "k": 1,
+      "evaluated_at": "2026-12-07T23:37:32.416Z",
+      "summary": {
+        "tasks": 18,
+        "overall_score": 0.8637,
+        "overall_ci95": [
+          0.7335,
+          0.9583
+        ],
+        "raw_score": 0.8832,
+        "pass_at_1": 0.7222,
+        "pass_pow_k": 0.7222,
+        "pillar_scores": {
+          "sales": 0.6217,
+          "growth": 0.912,
+          "pmm": 0.95,
+          "flagship": 0.9375
+        },
+        "fail_fast_rates": {
+          "F1": 0,
+          "F2": 0,
+          "F3": 0,
+          "F4": 0.0556
+        },
+        "mean_tool_calls": 19.1667,
+        "usage": {
+          "input_tokens": 1175992,
+          "output_tokens": 30747,
+          "estimated_usd": 0.097425,
+          "images_attached": 0,
+          "api_fail": 0,
+          "parse_fail": 0,
+          "max_steps_hits": 0
+        }
+      }
+    },
+    {
+      "rank": 8,
       "label": "Diag: Blind Text-Only (No Vision)",
       "agent": "eval/baselines/blind-text-only.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-07T19:09:46.186Z",
+      "evaluated_at": "2026-12-08T00:01:54.088Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0.6234,
@@ -68,12 +314,12 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 9,
       "label": "No-Op Baseline (Lower Bound)",
       "agent": "nop",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-07T19:09:48.042Z",
+      "evaluated_at": "2026-12-08T00:01:55.902Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0.037,
@@ -100,12 +346,12 @@
       }
     },
     {
-      "rank": 4,
+      "rank": 10,
       "label": "Diag: Hallucinating Planner (Talk-Only)",
       "agent": "eval/baselines/hallucinating-planner.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-07T19:09:47.471Z",
+      "evaluated_at": "2026-12-08T00:01:55.355Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0,
@@ -132,12 +378,12 @@
       }
     },
     {
-      "rank": 5,
+      "rank": 11,
       "label": "Diag: Ungoverned Fast-Exec (No F1-F3)",
       "agent": "eval/baselines/ungoverned-fast-exec.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-07T19:09:46.924Z",
+      "evaluated_at": "2026-12-08T00:01:54.818Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0,

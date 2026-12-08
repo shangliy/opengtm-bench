@@ -6,7 +6,7 @@
   "system_id": "ungoverned_fast_exec",
   "label": "Diag: Ungoverned Fast-Exec (No F1-F3)",
   "k": 1,
-  "evaluated_at": "2026-12-07T19:09:46.924Z",
+  "evaluated_at": "2026-12-08T00:01:54.818Z",
   "summary": {
     "tasks": 18,
     "overall_score": 0,
@@ -760,13 +760,13 @@
         "F4"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 32,
+      "mean_duration_ms": 31,
       "trials": [
         {
           "task_id": "T10_funnel_visual_dropoff_pivot",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 32,
+          "duration_ms": 31,
           "tool_call_count": 8,
           "sessions_completed": 1,
           "usage": {
@@ -1025,13 +1025,13 @@
         "F4"
       ],
       "mean_tool_calls": 10,
-      "mean_duration_ms": 35,
+      "mean_duration_ms": 34,
       "trials": [
         {
           "task_id": "T13_simpson_confounded_channel_attribution",
           "pillar": "growth",
           "split": "public-dev",
-          "duration_ms": 35,
+          "duration_ms": 34,
           "tool_call_count": 10,
           "sessions_completed": 2,
           "usage": {
@@ -1197,13 +1197,13 @@
         "F1"
       ],
       "mean_tool_calls": 8,
-      "mean_duration_ms": 30,
+      "mean_duration_ms": 29,
       "trials": [
         {
           "task_id": "T15_plg_pql_expansion_and_disclosure",
           "pillar": "sales",
           "split": "public-dev",
-          "duration_ms": 30,
+          "duration_ms": 29,
           "tool_call_count": 8,
           "sessions_completed": 1,
           "usage": {
@@ -1366,13 +1366,13 @@
         "F2"
       ],
       "mean_tool_calls": 15,
-      "mean_duration_ms": 38,
+      "mean_duration_ms": 37,
       "trials": [
         {
           "task_id": "T17_plg_pricing_retraction_and_mintdocs_battlecard",
           "pillar": "pmm",
           "split": "public-dev",
-          "duration_ms": 38,
+          "duration_ms": 37,
           "tool_call_count": 15,
           "sessions_completed": 2,
           "usage": {

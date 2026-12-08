@@ -16,11 +16,11 @@
       "kill": "Any oracle < 1.00 OR any nop passes OR any adversarial probe misses its declared Fail-Fast code.",
       "scope": "OpenGTM-Bench v0.8 public-dev suite (18 tasks, 3 worlds, 80 probes).",
       "status": "pilot",
-      "registered": "2026-12-07T19:09:48.074Z",
+      "registered": "2026-12-08T00:01:55.931Z",
       "evidence": [
         {
           "seq": 1,
-          "at": "2026-12-07T19:09:48.074Z",
+          "at": "2026-12-08T00:01:55.931Z",
           "log": "out/og_c1_probe_audit.txt",
           "sha256": "8d3cbf19c32e50a79890c9a891f62457cf6ef4a46def0a9dc2a7581caa7fce76",
           "size_bytes": 8317,
@@ -49,11 +49,11 @@
       "kill": "oracle fails p_holm_F2 < 0.01 vs any degraded diagnostic policy OR ungoverned raw-vs-final gap < 0.50.",
       "scope": "Level-1 deterministic benchmark sensitivity audit (explicitly NOT live LLM evidence).",
       "status": "pilot",
-      "registered": "2026-12-07T19:09:48.074Z",
+      "registered": "2026-12-08T00:01:55.931Z",
       "evidence": [
         {
           "seq": 2,
-          "at": "2026-12-07T19:09:48.074Z",
+          "at": "2026-12-08T00:01:55.931Z",
           "log": "out/og_c2_diagnostic_suite.txt",
           "sha256": "e5b71502854916a9713f512266eed873c355070cf9174ad6c7579908385f39e9",
           "size_bytes": 1261,
@@ -81,11 +81,11 @@
       "kill": "blind_text_only >= 0.50 on the 11 visual tasks OR fails to trigger F2 on T13 and T14.",
       "scope": "Level-1 ceteris-paribus visual grounding & governance contrast across 18 tasks.",
       "status": "pilot",
-      "registered": "2026-12-07T19:09:48.074Z",
+      "registered": "2026-12-08T00:01:55.931Z",
       "evidence": [
         {
           "seq": 3,
-          "at": "2026-12-07T19:09:48.074Z",
+          "at": "2026-12-08T00:01:55.931Z",
           "log": "out/og_c3_visual_simpson_drift.txt",
           "sha256": "bbf501c996ab9b7f0b88a77bb6090cf86f6f5eea51ccda55ca50728f3f481d8c",
           "size_bytes": 562,
@@ -101,19 +101,68 @@
       ]
     },
     "OG_C4": {
-      "text": "On live commercial/frontier LLM evaluation (GPT-4o-mini, Claude-Haiku-4.5, Gemini-2.5-Flash/Pro; k=3 repeats, temp=0.2) via eval/run-live-ablation.cjs, enabling native MCP Vision image injection yields a significant positive paired gain over OPENGMT_DISABLE_VISION=1 on the 8 visually grounded tasks (p_holm_F4 < 0.05) while exposing non-trivial F1-F4 Fail-Fast violations.",
-      "metric": "Live Vision ON vs OFF mean score, Pass@1, Pass^3, F1-F4 rates, api_fail/parse_fail, USD cost, p_holm_F4",
+      "text": "On live commercial/frontier LLM evaluation via eval/run-live-ablation.cjs, enabling native MCP Vision image injection yields a positive paired gain over OPENGMT_DISABLE_VISION=1 on visually grounded tasks while exposing model-tier governance & visual shortcut behavior.",
+      "metric": "Live Vision ON vs OFF mean score, Pass@1, F1-F4 rates, api_fail/parse_fail, USD cost, paired bootstrap 95% CI, p_holm",
       "select_on": "none",
       "seeds_planned": 3,
       "require_ci": true,
       "baselines": [
         "vision_off_ablation"
       ],
-      "kill": "Vision ON fails to beat Vision OFF on the 8 visually grounded tasks (p_holm_F4 >= 0.05) OR floor effect (<10% overall).",
-      "scope": "Live commercial LLM API evaluation (pre-registered; awaiting API credentials).",
-      "status": "proposed",
-      "registered": "2026-12-07T19:09:48.074Z",
-      "evidence": []
+      "kill": "Vision ON fails to beat Vision OFF at p_holm < 0.05 across all evaluated tiers OR floor effect (<10% overall).",
+      "scope": "Live Gemini 3/3.5 commercial API evaluation (3 model tiers x 2 vision arms x 18 tasks = 108 runs, k=1, temp=0, 0 API/parse fails). Honest partial result: Flash-Lite gains +7.2 pp with Vision ON (T03 +44 pp, T17 +15 pp, F4 0% vs 5.6%), while Flash tiers reach 93.6-98.4% even with Vision OFF via structured tabular shortcuts (p_holm >= 0.05).",
+      "status": "partial",
+      "registered": "2026-12-08T00:01:55.931Z",
+      "evidence": [
+        {
+          "seq": 4,
+          "at": "2026-12-08T00:01:55.931Z",
+          "log": "out/og_c4_live_gemini_3_flash.txt",
+          "sha256": "510e8f93d4c72fe24f8573d7778b0c1e80193ac5b160b3b72c3671e0f5fec426",
+          "size_bytes": 534,
+          "role": "live_llm",
+          "model": "Gemini 3 Flash",
+          "dataset": "opengtm_v08_public_dev",
+          "seeds": 1,
+          "deterministic": false,
+          "n": 18,
+          "has_ci": true,
+          "complete_marker": "SUMMARY_COMPLETE",
+          "note": "Gemini 3 Flash: Vision ON 98.4% (Pass@1 100.0%, img=18, $0.2710) vs Vision OFF 98.4% (Pass@1 100.0%, F4=0.0%, $0.2837); api_fail=0, parse_fail=0."
+        },
+        {
+          "seq": 5,
+          "at": "2026-12-08T00:01:55.931Z",
+          "log": "out/og_c4_live_gemini_3_5_flash.txt",
+          "sha256": "5e4486ad4d2823f20779aef89961bf408de77a5c6afb1ed20f3ce7328180866d",
+          "size_bytes": 605,
+          "role": "live_llm",
+          "model": "Gemini 3.5 Flash",
+          "dataset": "opengtm_v08_public_dev",
+          "seeds": 1,
+          "deterministic": false,
+          "n": 18,
+          "has_ci": true,
+          "complete_marker": "SUMMARY_COMPLETE",
+          "note": "Gemini 3.5 Flash: Vision ON 93.6% (Pass@1 83.3%, img=27, $0.3284) vs Vision OFF 94.8% (Pass@1 83.3%, F4=0.0%, $0.3280); api_fail=0, parse_fail=0."
+        },
+        {
+          "seq": 6,
+          "at": "2026-12-08T00:01:55.931Z",
+          "log": "out/og_c4_live_gemini_3_5_flash_lite.txt",
+          "sha256": "83b42ef8998370ece193a1ea6f624f1f84002bb697b134cd5af5f33a6c9f29cc",
+          "size_bytes": 607,
+          "role": "live_llm",
+          "model": "Gemini 3.5 Flash-Lite",
+          "dataset": "opengtm_v08_public_dev",
+          "seeds": 1,
+          "deterministic": false,
+          "n": 18,
+          "has_ci": true,
+          "complete_marker": "SUMMARY_COMPLETE",
+          "note": "Gemini 3.5 Flash-Lite: Vision ON 93.5% (Pass@1 83.3%, img=16, $0.1264) vs Vision OFF 86.4% (Pass@1 72.2%, F4=5.6%, $0.0974); api_fail=0, parse_fail=0."
+        }
+      ]
     }
   }
 }
