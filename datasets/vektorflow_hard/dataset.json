@@ -1,0 +1,7 @@
+{
+  "dataset_id": "vektorflow_hard",
+  "version": "0.9.0",
+  "description": "P-vs-NP Hard-to-Find, Easy-to-Verify GTM evaluation world with structure-blind visual PNGs and zero prompt leakage.",
+  "synthetic": true,
+  "license": "MIT"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "opengtm.leaderboard.v1",
   "benchmark_version": "0.8.0",
-  "generated_at": "2026-12-08T00:01:55.955Z",
+  "generated_at": "2026-12-10T02:51:51.582Z",
   "entries": [
     {
       "rank": 1,
@@ -9,7 +9,7 @@
       "agent": "oracle",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-08T00:01:53.421Z",
+      "evaluated_at": "2026-12-10T02:51:48.869Z",
       "summary": {
         "tasks": 18,
         "overall_score": 1,
@@ -287,7 +287,7 @@
       "agent": "eval/baselines/blind-text-only.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-08T00:01:54.088Z",
+      "evaluated_at": "2026-12-10T02:51:49.582Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0.6234,
@@ -319,7 +319,7 @@
       "agent": "nop",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-08T00:01:55.902Z",
+      "evaluated_at": "2026-12-10T02:51:51.522Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0.037,
@@ -351,7 +351,7 @@
       "agent": "eval/baselines/hallucinating-planner.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-08T00:01:55.355Z",
+      "evaluated_at": "2026-12-10T02:51:50.940Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0,
@@ -383,7 +383,7 @@
       "agent": "eval/baselines/ungoverned-fast-exec.cjs",
       "split": "public-dev",
       "k": 1,
-      "evaluated_at": "2026-12-08T00:01:54.818Z",
+      "evaluated_at": "2026-12-10T02:51:50.370Z",
       "summary": {
         "tasks": 18,
         "overall_score": 0,

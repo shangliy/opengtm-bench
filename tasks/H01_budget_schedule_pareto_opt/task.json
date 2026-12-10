@@ -1,0 +1,16 @@
+{
+  "task_id": "H01_budget_schedule_pareto_opt",
+  "title": "Multi-Constraint GTM Paid Channel Schedule Optimization (Blind Visual Yield Curves)",
+  "pillar": "growth",
+  "split": "public-hard",
+  "dataset": "vektorflow_hard",
+  "initial_time": "2026-11-05T10:00:00-08:00",
+  "requires_vision": true,
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Reallocate our six Q4 paid acquisition campaigns (camp-alpha through camp-zeta) to maximize total expected daily qualified pipeline while strictly satisfying every active Finance, Legal, Sales-capacity, and Partner constraint across OrgMail, TeamChat, GrowthPulse policy, and the attached marginal yield chart. Commit every campaign's final status and daily budget in GrowthPulse (use $0 and status='paused' for any frozen/zeroed campaign) and post your final allocation schedule and exact total expected daily pipeline ($k/day) in #growth-ops.",
+      "events_before": []
+    }
+  ]
+}

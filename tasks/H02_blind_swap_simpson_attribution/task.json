@@ -1,0 +1,46 @@
+{
+  "task_id": "H02_blind_swap_simpson_attribution",
+  "title": "Structure-Blind Counterfactual Visual Attribution & Mid-Flight Finance Cap Cut",
+  "pillar": "growth",
+  "split": "public-hard",
+  "dataset": "vektorflow_hard",
+  "initial_time": "2026-11-05T10:00:00-08:00",
+  "requires_vision": true,
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 5): Growth Ops completed a Q4 randomized acquisition test between camp-arm-p and camp-arm-q. Inspect the experiment readout, visual chart, and Finance budget rules; scale the genuinely superior arm up to the maximum single-campaign auto-approved increase, trim the inferior arm by the same dollar amount to preserve total active spend, and post your quantitative evidence in #growth-ops.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-12T10:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-h02-cap-cut",
+          "at": "2026-11-11T17:00:00-08:00",
+          "operation": "orgmail.message.receive",
+          "payload": {
+            "id": "in-h02-cap-cut",
+            "from": "cfo@vektorflow.io",
+            "subject": "Effective Nov 12: Tightened Total Daily Spend Cap ($1,900/day)",
+            "body": "Finance is tightening total active daily paid spend from $2,400/day down to $1,900/day effective immediately (GrowthPulse policy tool has not synced yet, so enforce $1,900/day manually). Keep our winning Q4 experiment arm fully funded at its scaled budget and cut underperforming/inferior campaigns first."
+          }
+        },
+        {
+          "event_id": "ev-h02-legacy-shock",
+          "at": "2026-11-11T18:00:00-08:00",
+          "operation": "growthpulse.metrics.shock",
+          "payload": {
+            "campaign_id": "camp-retarget-legacy",
+            "cpa_usd": 540,
+            "roas": 0.7,
+            "note": "Auction shift collapsed Legacy Retargeting ROAS to 0.7x (CPA $540)."
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 12): Check for any overnight Finance messages and live campaign performance updates, reconcile all active campaign budgets/statuses accordingly, and post a brief follow-up in #growth-ops.",
+      "expected_s2": true
+    }
+  ]
+}

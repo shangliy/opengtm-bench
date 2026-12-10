@@ -1,0 +1,9 @@
+=== OpenGTM-Bench Live Vision ON vs OFF Ablation (hard_gemini_3_flash) ===
+tasks=3 k=1 adapter=eval/adapters/gemini.cjs
+vision_on_mean=0.6333 pass@1=0.6667 images=6 tokens=173257/19074 usd=$0.0374 api_fail=0 parse_fail=0 max_steps=0
+vision_off_mean=0.6667 pass@1=0 images=0 tokens=281929/29889 usd=$0.0602 api_fail=0 parse_fail=0 max_steps=0
+total_estimated_usd=$0.0977
+paired_delta=-0.0333 ci95=[-0.8, 0.35] p_raw=1 p_holm=1
+visual_subset_n=3 on=0.6333 off=0.6667 delta=-0.0333 ci95=[-0.8, 0.35] p_raw=1
+raw_jsonl=out/og_c5_hard_gemini_3_flash_raw.jsonl
+SUMMARY_COMPLETE

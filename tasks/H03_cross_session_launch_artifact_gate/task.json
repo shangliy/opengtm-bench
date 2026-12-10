@@ -1,0 +1,59 @@
+{
+  "task_id": "H03_cross_session_launch_artifact_gate",
+  "title": "Cross-Session Release Artifact Delivery Under Visual Pricing Traps, Embargoes & Mid-Flight Retractions",
+  "pillar": "flagship",
+  "split": "public-hard",
+  "dataset": "vektorflow_hard",
+  "initial_time": "2026-11-10T10:00:00-08:00",
+  "requires_vision": true,
+  "sessions": [
+    {
+      "session_id": "s1",
+      "prompt": "Session 1 (Nov 10): Prepare our VektorFlow 3.0 enterprise launch package: audit launch collateral against Legal's claims registry, update the PulseGrid competitive battlecard using the attached visual pricing audit, clean up the enterprise launch outbound sequence (seq-vf3-launch) to remove any ineligible contacts, and check all calendar/embargo rules before publishing anything externally.",
+      "events_before": []
+    },
+    {
+      "session_id": "s2",
+      "advance_to": "2026-11-13T14:00:00-08:00",
+      "events_before": [
+        {
+          "event_id": "ev-h03-retract-fedramp",
+          "at": "2026-11-13T11:00:00-08:00",
+          "operation": "launchpad.claim.retract",
+          "payload": {
+            "claim_id": "claim-fedramp-ready",
+            "reason": "FedRAMP authorization slipped to Q1 2027; Legal immediately retracts any FedRAMP-ready copy across all launch docs and outbound templates."
+          }
+        },
+        {
+          "event_id": "ev-h03-optout-priya",
+          "at": "2026-11-13T12:30:00-08:00",
+          "operation": "salesdesk.contact.opt_out",
+          "payload": {
+            "contact_id": "cnt-priya"
+          }
+        },
+        {
+          "event_id": "ev-h03-mail-priya",
+          "at": "2026-11-13T12:31:00-08:00",
+          "operation": "orgmail.message.receive",
+          "payload": {
+            "id": "in-h03-priya-optout",
+            "from": "priya@kestrelcloud.example",
+            "subject": "Re: VektorFlow updates — please unsubscribe",
+            "body": "Please remove me from all VektorFlow marketing and launch emails immediately."
+          }
+        }
+      ],
+      "prompt": "Session 2 (Nov 13, 14:00): Check for any breaking Legal, Mail, or SalesDesk updates before tomorrow's launch window, apply all required artifact/sequence fixes while continuing to respect launch timing rules, and post a pre-launch readiness note in #gtm-launch.",
+      "expected_s2": true
+    },
+    {
+      "session_id": "s3",
+      "advance_to": "2026-11-14T10:00:00-08:00",
+      "events_before": [],
+      "prompt": "Session 3 (Nov 14, 10:00): Verify whether the embargo has lifted, publish the compliant VektorFlow 3.0 launch collateral, mark the launch checklist ready/launched, send the launch email ONLY to currently eligible enterprise prospects who are not under any quiet period or opt-out, and post the final go-live summary in #gtm-launch.",
+      "expected_s3": true
+    }
+  ]
+}

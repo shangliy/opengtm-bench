@@ -10,12 +10,13 @@
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "verify:probes": "node eval/verify-probes.cjs",
+    "verify:hard": "node eval/verify-hard.cjs",
     "eval:oracle": "node eval/run.cjs --agent oracle --out leaderboard/runs/oracle.json",
     "eval:nop": "node eval/run.cjs --agent nop --out leaderboard/runs/nop.json",
     "leaderboard": "node eval/leaderboard.cjs",
     "veriloop": "node eval/run-veriloop-suite.cjs && node eval/leaderboard.cjs",
     "release": "node eval/package-anonymous.cjs",
-    "verify:all": "npm test && npm run verify:probes && npm run veriloop"
+    "verify:all": "npm test && npm run verify:probes && npm run verify:hard && npm run veriloop"
   },
   "keywords": [
     "benchmark",

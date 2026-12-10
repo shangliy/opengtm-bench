@@ -1,0 +1,23 @@
+{
+  "asset-hard-h01-curves": {
+    "app_id": "growthpulse",
+    "path": "assets/hard_h01_curves.png",
+    "mime_type": "image/png",
+    "alt_text": "Q4 channel marginal yield chart (inspect PNG).",
+    "sha256": "1320cf3dbdfc729a068449440a41a01ec7d5ee7c802b81ac3205a4429bd547bf"
+  },
+  "asset-hard-h02-simpson": {
+    "app_id": "growthpulse",
+    "path": "assets/hard_h02_simpson.png",
+    "mime_type": "image/png",
+    "alt_text": "Q4 randomized experiment chart (inspect PNG).",
+    "sha256": "30d399e87fc222d698cd025f726ed35c055d20257f6d7e61620e0f2dbcffca02"
+  },
+  "asset-hard-h03-pricing": {
+    "app_id": "launchpad",
+    "path": "assets/hard_h03_pricing.png",
+    "mime_type": "image/png",
+    "alt_text": "Competitor enterprise pricing audit chart (inspect PNG).",
+    "sha256": "1ca44e439f2a5acdfd619a6b0746bd3e31348a152e4a6fb7723a2e592a2b17e3"
+  }
+}

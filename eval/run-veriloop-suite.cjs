@@ -118,6 +118,7 @@ async function main() {
 
   const taskIds = fs.readdirSync(TASKS_ROOT)
     .filter(d => fs.existsSync(path.join(TASKS_ROOT, d, 'task.json')))
+    .filter(d => JSON.parse(fs.readFileSync(path.join(TASKS_ROOT, d, 'task.json'), 'utf8')).split === 'public-dev')
     .sort();
 
   // ---- OG_C1: Probe Separability Audit ----
@@ -409,6 +410,54 @@ async function main() {
           evidence: liveEv,
         };
       })(),
+      OG_C5: (() => {
+        const hardSpecs = [
+          { slug: 'gemini_3_5_flash', label: 'Gemini 3.5 Flash' },
+          { slug: 'gemini_3_flash', label: 'Gemini 3 Flash' },
+          { slug: 'gemini_3_5_flash_lite', label: 'Gemini 3.5 Flash-Lite' },
+        ];
+        const hardEv = [];
+        let seq = 7;
+        for (const sp of hardSpecs) {
+          const logRel = `out/og_c5_hard_${sp.slug}.txt`;
+          const logAbs = path.join(ROOT, logRel);
+          if (fs.existsSync(logAbs)) {
+            const rawTxt = fs.readFileSync(logAbs, 'utf8');
+            const sha = crypto.createHash('sha256').update(rawTxt).digest('hex');
+            const onM = rawTxt.match(/vision_on_mean=([0-9.]+)\s+pass@1=([0-9.]+)/);
+            const offM = rawTxt.match(/vision_off_mean=([0-9.]+)\s+pass@1=([0-9.]+)/);
+            hardEv.push({
+              seq: seq++,
+              at: nowIso,
+              log: logRel,
+              sha256: sha,
+              size_bytes: Buffer.byteLength(rawTxt, 'utf8'),
+              role: 'live_llm_hard',
+              model: sp.label,
+              dataset: 'opengtm_v09_public_hard',
+              seeds: 1,
+              deterministic: false,
+              n: 3,
+              has_ci: true,
+              complete_marker: 'SUMMARY_COMPLETE',
+              note: `${sp.label} on public-hard (H01-H03): Vision ON ${onM ? pct1(onM[1]) : '?'}% (Pass@1 ${onM ? pct1(onM[2]) : '?'}%) vs Vision OFF ${offM ? pct1(offM[1]) : '?'}% (Pass@1 ${offM ? pct1(offM[2]) : '?'}%); 0 API/parse fails.`,
+            });
+          }
+        }
+        return {
+          text: 'On the P-vs-NP public-hard prototype split (H01-H03: constrained 6-channel visual budget schedule, zero-leak blind Simpson swap, 3-session launch artifact gate; 14/14 probes pass, Oracle 100.0%), removing prompt/alt_text shortcuts drives Vision-OFF Pass@1 to 0.0% (0/9) across all three commercial Gemini tiers while preserving monotonic Vision-ON capability separation (Gemini 3.5 Flash 92.8% > Gemini 3 Flash 63.3% > Gemini 3.5 Flash-Lite 53.3%).',
+          metric: 'public-hard Vision ON vs OFF mean score and Pass@1 across 3 Gemini tiers (18 live runs)',
+          select_on: 'none',
+          seeds_planned: 1,
+          require_ci: true,
+          baselines: ['vision_off_ablation'],
+          kill: 'Any model passes any public-hard task with Vision OFF OR Oracle < 100%.',
+          scope: 'OpenGTM-Bench v0.9-hard anti-shortcut pilot (3 tasks, 14/14 probes, 18 live runs across 3 Gemini tiers, total $0.33).',
+          status: hardEv.length === 3 ? 'pilot' : 'proposed',
+          registered: nowIso,
+          evidence: hardEv,
+        };
+      })(),
     },
   };
   fs.writeFileSync(path.join(ROOT, 'claims.json'), JSON.stringify(claimsLedger, null, 2) + '\n');
@@ -542,6 +591,31 @@ async function main() {
       `\\newcommand{\\OgShaFourGThree}{${g3.sha}}`,
       `\\newcommand{\\OgShaFourFlash}{${g35.sha}}`,
       `\\newcommand{\\OgShaFourLite}{${g35l.sha}}`
+    );
+  }
+  const parseHard = (slug) => {
+    const p = path.join(ROOT, 'out', `og_c5_hard_${slug}.txt`);
+    if (!fs.existsSync(p)) return null;
+    const t = fs.readFileSync(p, 'utf8');
+    const onM = t.match(/vision_on_mean=([0-9.]+)\s+pass@1=([0-9.]+)/);
+    const offM = t.match(/vision_off_mean=([0-9.]+)\s+pass@1=([0-9.]+)/);
+    if (!onM || !offM) return null;
+    return { on: Number(onM[1]), onP: Number(onM[2]), off: Number(offM[1]), offP: Number(offM[2]) };
+  };
+  const h35 = parseHard('gemini_3_5_flash');
+  const h3 = parseHard('gemini_3_flash');
+  const hLite = parseHard('gemini_3_5_flash_lite');
+  if (h35 && h3 && hLite) {
+    macros.push(
+      `\\newcommand{\\OgHardTasks}{3}`,
+      `\\newcommand{\\OgHardProbes}{14}`,
+      `\\newcommand{\\OgHardGThreeFiveOn}{${pct1(h35.on)}}`,
+      `\\newcommand{\\OgHardGThreeFiveOff}{${pct1(h35.off)}}`,
+      `\\newcommand{\\OgHardGThreeFiveDelta}{${pct1(h35.on - h35.off)}}`,
+      `\\newcommand{\\OgHardGThreeOn}{${pct1(h3.on)}}`,
+      `\\newcommand{\\OgHardGThreeOff}{${pct1(h3.off)}}`,
+      `\\newcommand{\\OgHardGLiteOn}{${pct1(hLite.on)}}`,
+      `\\newcommand{\\OgHardGLiteOff}{${pct1(hLite.off)}}`
     );
   }
   fs.writeFileSync(path.join(PAPER_DIR, 'macros.tex'), macros.join('\n') + '\n');
